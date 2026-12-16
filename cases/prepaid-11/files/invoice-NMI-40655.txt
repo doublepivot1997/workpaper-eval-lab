@@ -1,0 +1,11 @@
+INVOICE
+From: Northgate Mutual Insurance
+Bill to: Tidewater Supply Co.
+Invoice no: NMI-40655
+Invoice date: 2026-02-03
+
+Line | Description | Amount
+1 | Umbrella liability policy premium | $6,300.00
+
+Total due: $6,300.00
+Terms: Net 30

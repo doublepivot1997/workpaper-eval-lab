@@ -1,0 +1,24 @@
+automatic_payout_id,automatic_payout_effective_at,balance_transaction_id,created,available_on,reporting_category,gross,fee,net,currency,description
+po_1311A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,864.14,25.36,838.78,usd,Order 72037 Deck wash kit
+po_1311A,2026-03-05,txn_01002,2026-03-03,2026-03-05,charge,325.00,9.73,315.27,usd,Order 47062 Fender pack
+po_1311A,2026-03-05,txn_01003,2026-03-03,2026-03-05,charge,531.45,15.71,515.74,usd,Order 30129 Marine rope 50ft
+po_1311A,2026-03-05,txn_01004,2026-03-03,2026-03-05,charge,282.29,8.49,273.80,usd,Order 17460 Marine rope 50ft
+po_1311A,2026-03-05,txn_01005,2026-03-03,2026-03-05,charge,249.86,7.55,242.31,usd,Order 88423 Life vest
+po_1311A,2026-03-05,txn_01006,2026-03-03,2026-03-05,charge,814.00,23.91,790.09,usd,Order 87242 Life vest
+po_1311B,2026-03-12,txn_02001,2026-03-10,2026-03-12,charge,476.65,14.12,462.53,usd,Order 66610 Anchor chain
+po_1311B,2026-03-12,txn_02002,2026-03-10,2026-03-12,charge,888.79,26.07,862.72,usd,Order 73715 Life vest
+po_1311B,2026-03-12,txn_02003,2026-03-10,2026-03-12,charge,185.08,5.67,179.41,usd,Order 46265 Dock cleat set
+po_1311B,2026-03-12,txn_02004,2026-03-10,2026-03-12,charge,370.00,11.03,358.97,usd,Order 37380 Marine rope 50ft
+po_1311B,2026-03-12,txn_02005,2026-03-10,2026-03-12,charge,109.74,3.48,106.26,usd,Order 95562 Anchor chain
+po_1311C,2026-03-19,txn_03001,2026-03-17,2026-03-19,charge,895.99,26.28,869.71,usd,Order 99070 Trailer winch
+po_1311C,2026-03-19,txn_03002,2026-03-17,2026-03-19,charge,145.54,4.52,141.02,usd,Order 14384 Life vest
+po_1311C,2026-03-19,txn_03003,2026-03-17,2026-03-19,charge,890.52,26.13,864.39,usd,Order 37907 Navigation light
+po_1311C,2026-03-19,txn_03004,2026-03-17,2026-03-19,charge,415.99,12.36,403.63,usd,Order 66897 Bilge pump
+po_1311C,2026-03-19,txn_03005,2026-03-17,2026-03-19,charge,345.93,10.33,335.60,usd,Order 50111 Deck wash kit
+po_1311C,2026-03-19,txn_03006,2026-03-17,2026-03-19,charge,488.68,14.47,474.21,usd,Order 34318 Deck wash kit
+po_1311C,2026-03-19,txn_03007,2026-03-17,2026-03-19,charge,444.73,13.20,431.53,usd,Order 80013 Deck wash kit
+po_1311D,2026-03-26,txn_04001,2026-03-24,2026-03-26,charge,181.04,5.55,175.49,usd,Order 90495 Dock cleat set
+po_1311D,2026-03-26,txn_04002,2026-03-24,2026-03-26,charge,326.86,9.78,317.08,usd,Order 22552 Dock cleat set
+po_1311D,2026-03-26,txn_04003,2026-03-24,2026-03-26,charge,42.77,1.54,41.23,usd,Order 69706 Life vest
+po_1311D,2026-03-26,txn_04004,2026-03-24,2026-03-26,charge,679.31,20.00,659.31,usd,Order 17854 Bilge pump
+po_1311D,2026-03-26,txn_04005,2026-03-24,2026-03-26,charge,239.59,7.25,232.34,usd,Order 68081 Anchor chain

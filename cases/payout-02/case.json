@@ -1,0 +1,50 @@
+{
+  "id": "payout-02",
+  "workpaper": "payout",
+  "title": "Payouts that include refunds",
+  "period": "2026-03",
+  "difficulty": "tricky",
+  "keyFigureNames": [
+    "cash_deposited",
+    "processing_fees",
+    "in_transit_at_period_end"
+  ],
+  "expected": {
+    "decision": "post",
+    "entry": {
+      "date": "2026-03-31",
+      "memo": "Paylane payout reconciliation 2026-03",
+      "lines": [
+        {
+          "account": "1010",
+          "debit": 1016648,
+          "credit": 0
+        },
+        {
+          "account": "6200",
+          "debit": 31862,
+          "credit": 0
+        },
+        {
+          "account": "1250",
+          "debit": 0,
+          "credit": 1048510
+        }
+      ]
+    },
+    "keyFigures": {
+      "cash_deposited": 1016648,
+      "processing_fees": 31862,
+      "in_transit_at_period_end": 0
+    }
+  },
+  "validation": {
+    "status": "derived",
+    "note": "Fee split is source-validated. Leaving refunds out of the entry comes from the procedure.",
+    "citation": {
+      "title": "OpenStax, Principles of Accounting, Volume 1: Financial Accounting (Franklin, Graybeal, Cooper)",
+      "section": "9.1, Short-Term Revenue Recognition Examples: $300 canoe sale with a 5 percent card fee",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/9-1-explain-the-revenue-recognition-principle-and-how-it-relates-to-current-and-future-sales-and-purchase-transactions"
+    }
+  }
+}

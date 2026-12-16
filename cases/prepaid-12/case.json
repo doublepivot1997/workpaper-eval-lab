@@ -1,0 +1,19 @@
+{
+  "id": "prepaid-12",
+  "workpaper": "prepaid",
+  "title": "Term starts on an activation date that is not given",
+  "period": "2026-04",
+  "difficulty": "trap",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "ask",
+    "issue": "The term is stated but the start date is not: service begins on an activation date the invoice does not give."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

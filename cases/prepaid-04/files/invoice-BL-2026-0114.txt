@@ -1,0 +1,12 @@
+INVOICE
+From: Brightledger Software
+Bill to: Tidewater Supply Co.
+Invoice no: BL-2026-0114
+Invoice date: 2026-01-03
+
+Line | Description | Amount
+1 | Inventory platform licence, 12 months | $10,000.00
+
+Service period: 12 months beginning 2026-01-01
+Total due: $10,000.00
+Terms: Net 30

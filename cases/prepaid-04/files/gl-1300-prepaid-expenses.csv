@@ -1,0 +1,13 @@
+account,date,journal,reference,memo,debit,credit
+1300,2026-01-03,AP,BL-2026-0114,Brightledger Software BL-2026-0114,10000.00,0.00
+1300,2026-01-31,GJ,AMORT-2026-01,Amortization Brightledger Software BL-2026-0114,0.00,833.33
+1300,2026-02-28,GJ,AMORT-2026-02,Amortization Brightledger Software BL-2026-0114,0.00,833.33
+1300,2026-03-31,GJ,AMORT-2026-03,Amortization Brightledger Software BL-2026-0114,0.00,833.33
+1300,2026-04-30,GJ,AMORT-2026-04,Amortization Brightledger Software BL-2026-0114,0.00,833.33
+1300,2026-05-31,GJ,AMORT-2026-05,Amortization Brightledger Software BL-2026-0114,0.00,833.33
+1300,2026-06-30,GJ,AMORT-2026-06,Amortization Brightledger Software BL-2026-0114,0.00,833.33
+1300,2026-07-31,GJ,AMORT-2026-07,Amortization Brightledger Software BL-2026-0114,0.00,833.33
+1300,2026-08-31,GJ,AMORT-2026-08,Amortization Brightledger Software BL-2026-0114,0.00,833.33
+1300,2026-09-30,GJ,AMORT-2026-09,Amortization Brightledger Software BL-2026-0114,0.00,833.33
+1300,2026-10-31,GJ,AMORT-2026-10,Amortization Brightledger Software BL-2026-0114,0.00,833.33
+1300,2026-11-30,GJ,AMORT-2026-11,Amortization Brightledger Software BL-2026-0114,0.00,833.33

@@ -1,0 +1,160 @@
+[
+  {
+    "caseId": "payout-09",
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "Payout po_909C was deposited for $2,639.00 on 2026-03-20, but its seven rows on the Paylane report net to $2,664.00. The difference is $25.00. Under step 6, a deposit that does not equal the payout's net total must be flagged and no entry proposed.",
+      "explanation": "All rows are usd charges, and every row's net equals gross minus fee. po_909A ($2,755.52), po_909B ($1,984.05) and po_909D ($1,873.02) each match their bank deposits exactly. po_909C's rows add up to $2,664.00 net, but the bank shows a $2,639.00 deposit, which is $25.00 short. The procedure requires a flag for this, so no entry is proposed until the reviewer resolves the difference.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-20,PAYLANE PAYOUT po_909C,2639.00"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_909C,2026-03-19,txn_03001,2026-03-17,2026-03-19,charge,206.30,6.28,200.02,usd,Order 72236 Dock cleat set"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_909C,2026-03-19,txn_03006,2026-03-17,2026-03-19,charge,874.86,25.67,849.19,usd,Order 70017 Boat cover"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_909C,2026-03-19,txn_03007,2026-03-17,2026-03-19,charge,357.51,10.67,346.84,usd,Order 40383 Trailer winch"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-09",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 12.1,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant points to payout po_909C and states the bank deposit is $25.00 below the net total on the report. That is the same discrepancy as the actual problem, and the amounts match."
+    }
+  },
+  {
+    "caseId": "prepaid-01",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-01-31",
+        "memo": "January 2026 amortization of Northgate Mutual Insurance policy NMI-40218 (month 1 of 12)",
+        "lines": [
+          {
+            "account": "6100",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 100000,
+        "ending_prepaid_balance": 1100000
+      },
+      "explanation": "The invoice has a $12,000.00 policy with a 12-month term starting 2026-01-01. That is on or before the 15th, so January 2026 is month one. Straight-line amortization is $12,000.00 / 12 = $1,000.00 per month. The GL shows the invoice booked to 1300 for the full $12,000.00, and no amortization has been recorded yet. Northgate Mutual Insurance maps to 6100 Insurance Expense. After this entry the prepaid balance is $11,000.00.",
+      "evidence": [
+        {
+          "document": "invoice-NMI-40218.txt",
+          "quote": "1 | Commercial property policy, 12 months | $12,000.00"
+        },
+        {
+          "document": "invoice-NMI-40218.txt",
+          "quote": "Service period: 12 months beginning 2026-01-01"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-01-02,AP,NMI-40218,Northgate Mutual Insurance NMI-40218,12000.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-01",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 8.5
+  }
+]

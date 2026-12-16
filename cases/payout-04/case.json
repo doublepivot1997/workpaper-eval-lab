@@ -1,0 +1,50 @@
+{
+  "id": "payout-04",
+  "workpaper": "payout",
+  "title": "Last month's in-transit payout arrives",
+  "period": "2026-03",
+  "difficulty": "tricky",
+  "keyFigureNames": [
+    "cash_deposited",
+    "processing_fees",
+    "in_transit_at_period_end"
+  ],
+  "expected": {
+    "decision": "post",
+    "entry": {
+      "date": "2026-03-31",
+      "memo": "Paylane payout reconciliation 2026-03",
+      "lines": [
+        {
+          "account": "1010",
+          "debit": 1481779,
+          "credit": 0
+        },
+        {
+          "account": "6200",
+          "debit": 32639,
+          "credit": 0
+        },
+        {
+          "account": "1250",
+          "debit": 0,
+          "credit": 1514418
+        }
+      ]
+    },
+    "keyFigures": {
+      "cash_deposited": 1481779,
+      "processing_fees": 32639,
+      "in_transit_at_period_end": 0
+    }
+  },
+  "validation": {
+    "status": "derived",
+    "note": "Fee split is source-validated. Clearing a prior in-transit payout follows the processor documentation on timing.",
+    "citation": {
+      "title": "Stripe documentation, Payout reconciliation report",
+      "section": "Payout effective date versus bank arrival date (July 31 / August 1 example)",
+      "url": "https://docs.stripe.com/reports/payout-reconciliation"
+    }
+  }
+}

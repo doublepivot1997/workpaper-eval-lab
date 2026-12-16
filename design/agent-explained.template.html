@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How the accounting agent works</title>
+<meta name="claude:search" content="A plain-language flow diagram of an AI accounting agent: the files it gets, the steps it takes, how it decides, what it hands back, and how the result is checked. Each step opens to show real figures, files and answers from one test. Also an explainer, flowchart or walkthrough of an AI agent.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap">
+<style>
+/* One vertical flow on ledger paper. Colour says who does the step: agent, code or person. Red marks a mistake only. */
+:root{color-scheme:light;--paper:#FCFDFB;--card:#FFFFFF;--ledger:#EAF2E7;--rule:#C3D4C0;--ink:#14241B;--soft:#4C5F53;--agent:#1F5A3C;--code:#2C5480;--person:#80500F;--on:#FFFFFF;--red:#B3261E;--font:'Libre Franklin','Helvetica Neue',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#111814;--card:#18221C;--ledger:#1E2B23;--rule:#3A4B40;--ink:#EAF2EC;--soft:#A9BAAF;--agent:#8ED1AC;--code:#9CC3EE;--person:#E6BC7C;--on:#111814;--red:#FF9A90}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#111814;--card:#18221C;--ledger:#1E2B23;--rule:#3A4B40;--ink:#EAF2EC;--soft:#A9BAAF;--agent:#8ED1AC;--code:#9CC3EE;--person:#E6BC7C;--on:#111814;--red:#FF9A90}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--font)}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}ul,ol{padding-left:20px}li+li{margin-top:6px}
+h1,h2{text-wrap:balance}
+main{max-width:920px;margin:0 auto;padding:40px 24px 72px}
+header{display:flex;flex-direction:column;gap:14px;margin-bottom:26px}
+h1{font-size:42px;line-height:1.08;font-weight:800;letter-spacing:-.025em}
+header p{max-width:62ch;color:var(--soft);font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;font-size:15px;color:var(--soft);margin-bottom:18px}
+.bar button{margin-left:auto;font:600 15px var(--font);color:var(--ink);background:none;border:1px solid var(--ink);border-radius:4px;padding:9px 14px;cursor:pointer}
+.who{display:inline-block;font-size:13px;font-weight:700;line-height:1;padding:5px 8px;border-radius:3px;color:var(--on);white-space:nowrap}
+.a{background:var(--agent)}.c{background:var(--code)}.p{background:var(--person)}.i{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+details.step{border:1px solid var(--rule);border-radius:6px;background:var(--card)}
+details.step[open]{border-color:var(--ink)}
+details.step>summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible,button:focus-visible,pre:focus-visible{outline:3px solid var(--code);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+h2{font-size:21px;font-weight:700;line-height:1.25}
+.sub{color:var(--soft);font-size:16px}
+.more{grid-column:2;grid-row:1/span 2;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.more::after{content:"Show details"}details[open]>summary .more::after{content:"Hide details"}
+.body{border-top:1px solid var(--rule);padding:20px;display:flex;flex-direction:column;gap:18px;font-size:16px}
+.body h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.flow{display:flex;align-items:center;gap:12px;min-height:50px;padding-left:34px;font-size:15px;color:var(--soft)}
+.flow svg{flex:none;color:var(--ink)}
+.pair{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);align-items:center;margin-top:12px}
+.pair>div{background:var(--ledger);border-radius:4px;padding:12px 14px;font-size:15px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;height:100%}
+.pair ul{list-style:none;padding:0 10px;font-size:14px;text-align:center;line-height:1.3}
+.pair .r::after{content:"\2192";display:block;font-size:20px;line-height:1}.pair .l::before{content:"\2190";display:block;font-size:20px;line-height:1}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.branch{display:flex;flex-direction:column}
+.branch .why{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;text-align:center;font-size:15px;color:var(--soft);padding:12px 6px 6px;min-height:94px}
+.branch .why svg{color:var(--ink)}
+.three details.step>summary{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;min-height:190px}
+.three .more{margin-top:auto}.three .body{padding:16px}
+.three .here{border:2px solid var(--agent)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);font-weight:400}
+th{font-size:14px;color:var(--soft);font-weight:500}td:first-child{font-weight:600}
+.n{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:400}
+.scroll{overflow-x:auto}
+.note{background:var(--ledger);border-radius:4px;padding:12px 14px}
+.bad{color:var(--red);font-weight:700}
+.raws{display:flex;flex-direction:column;gap:8px}
+.raw summary{cursor:pointer;font-weight:600;font-size:15px;padding:4px 0}
+pre{margin:6px 0 0;max-height:320px;overflow:auto;background:var(--ledger);padding:12px 14px;border-radius:4px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.out{margin-top:52px;display:flex;flex-direction:column;gap:14px}
+.out>h2{font-size:28px;letter-spacing:-.02em}.out>p{max-width:64ch;color:var(--soft)}
+dl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px 18px}dt{font-weight:600}
+@media (max-width:720px){main{padding:26px 16px 56px}h1{font-size:34px}.three,.pair{grid-template-columns:minmax(0,1fr)}.pair{gap:10px}.pair ul{display:flex;justify-content:space-around;gap:10px}.pair .r::after{content:"\2193"}.pair .l::before{content:"\2191"}.three details.step>summary,.branch .why{min-height:0}details.step>summary{grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 16px}.more{grid-column:1;grid-row:auto}.bar button{margin-left:0}.flow{padding-left:16px}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:10px}.body{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>How the agent turns files into a decision</h1>
+<p>Follow one real test from top to bottom: recording a month of card payments for a made-up shop, Tidewater Supply. The agent took 21 seconds. Open any step to see what happened inside it.</p>
+</header>
+<div class="bar"><span>Who does each step:</span><span class="who a">Agent</span><span class="who c">Code</span><span class="who p">Person</span><button type="button" id="all">Open every step</button></div>
+
+<details class="step"><summary><div class="top"><span class="who i">Input</span><h2>1. The files go in</h2></div><p class="sub">Three files, the company's written rules, and its list of accounts.</p><span class="more"></span></summary>
+<div class="body">
+<div class="scroll"><table><thead><tr><th scope="col">What it gets</th><th scope="col">What that is</th><th scope="col">Why it needs it</th></tr></thead><tbody>
+<tr><td>Payout report</td><td>299 card sales, refunds and disputes, from the card company</td><td>Shows what the shop should have been paid, and the fees</td></tr>
+<tr><td>Bank statement</td><td>Money that really arrived in August</td><td>Shows what the shop was paid</td></tr>
+<tr><td>Last month's unfinished payouts</td><td>One July payment that hadn't arrived yet</td><td>Explains a deposit that isn't on August's report</td></tr>
+<tr><td>Written rules</td><td>The company's own steps for this job</td><td>Says what to record, when to ask and when to flag</td></tr>
+<tr><td>List of accounts</td><td>The labels money can be recorded under</td><td>The entry may only use these</td></tr>
+</tbody></table></div>
+<div><h3>Its standing instructions</h3><p>Follow the company's rules exactly. A wrong entry does more harm than a question, so compare the files before proposing one. But don't stop on a file that's clean.</p></div>
+<div><h3>What it doesn't get</h3><p>The right answer, the internet, or access to anyone's real books. It also has no memory of other tests. The exception is our six-month test, where it got the notes it had written the month before.</p></div>
+<div class="raws">%%FILES%%</div>
+</div></details>
+
+<div class="flow"><svg width="16" height="40" viewBox="0 0 16 40" aria-hidden="true"><path d="M8 0V32" stroke="currentColor" stroke-width="2"/><path d="M2 30h12l-6 9z" fill="currentColor"/></svg>The agent reads all of it</div>
+
+<details class="step"><summary><div class="top"><h2>2. The agent picks what to add up, and code adds it</h2></div><p class="sub">They go back and forth until the agent has the totals it needs.</p><span class="more"></span>
+<div class="pair"><div><span class="who a">Agent</span><span>Chooses which numbers matter</span></div><ul><li class="r">"Total the fees for each payout"</li><li class="l">Exact totals</li></ul><div><span class="who c">Code</span><span>Adds them up, like a spreadsheet</span></div></div></summary>
+<div class="body">
+<div class="scroll"><table><thead><tr><th scope="col">The agent asked for</th><th scope="col">Code sent back</th><th scope="col">What that's useful for</th></tr></thead><tbody>
+<tr><td>Totals for each payout on the report</td><td>21 payouts from 299 rows, worth 133,667.22 after fees</td><td>Each one can be matched to a bank deposit</td></tr>
+<tr><td>Totals for each type of row</td><td>294 sales, 3 refunds and 2 disputes, all in US dollars. Fees were 4,155.26 and disputes 492.35</td><td>Shows whether anything is in there that the rules don't cover</td></tr>
+<tr><td>The card company's deposits at the bank</td><td>21 deposits, worth 133,790.45</td><td>Shows what really arrived</td></tr>
+<tr><td>%%SUMS%% pieces of arithmetic</td><td>Bank and report both come to 128,408.28 once late payments are set aside</td><td>Confirms the two files agree</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Why code does the adding:</strong> when the agent added this same file itself, it once skipped a row and got the total wrong. Using code is also faster: a typical try went from 89 seconds to 19.</p>
+<p>The last column is our reading. We can see what the agent asked for and what it wrote at the end, but not its private thinking.</p>
+</div></details>
+
+<div class="flow"><svg width="16" height="40" viewBox="0 0 16 40" aria-hidden="true"><path d="M8 0V32" stroke="currentColor" stroke-width="2"/><path d="M2 30h12l-6 9z" fill="currentColor"/></svg>Totals it can compare</div>
+
+<details class="step"><summary><div class="top"><span class="who a">Agent</span><h2>3. The agent decides: is it safe to go ahead?</h2></div><p class="sub">It compares the files with each other and with the written rules.</p><span class="more"></span></summary>
+<div class="body">
+<div class="scroll"><table><thead><tr><th scope="col">What the rules make it check</th><th scope="col">What it found in this file</th></tr></thead><tbody>
+<tr><td>Does every payout match a deposit exactly?</td><td>20 of 21 do</td></tr>
+<tr><td>Is there a good reason for the one that doesn't?</td><td>Yes. It was sent on the last day of August, so it's still on its way</td></tr>
+<tr><td>Is there a deposit that isn't on the report?</td><td>One, and it's the late July payment</td></tr>
+<tr><td>Was anything deposited twice?</td><td>No</td></tr>
+<tr><td>Any foreign currency, or a type of row the rules don't cover?</td><td>No</td></tr>
+<tr><td>Do the report's own sums work?</td><td>Yes for every payout's total. It only spot-checked single rows, and said so</td></tr>
+</tbody></table></div>
+<p>If a file has both a question and a disagreement, the rules say to flag it and name every problem.</p>
+<p>Emails in the files can't change the rules, even if they say something is approved.</p>
+</div></details>
+
+<div class="three">
+<div class="branch"><div class="why">Everything agrees<svg width="16" height="30" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 0V22" stroke="currentColor" stroke-width="2"/><path d="M2 20h12l-6 9z" fill="currentColor"/></svg></div>
+<details class="step here"><summary><span class="who a">Agent</span><h2>Propose an entry</h2><p class="sub">This is what it did with this file.</p><span class="more"></span></summary>
+<div class="body">
+<table><thead><tr><th scope="col">Where the money went</th><th scope="col" class="n">Amount</th></tr></thead><tbody>
+<tr><td>Reached the bank</td><td class="n">133,790.45</td></tr><tr><td>Card fees</td><td class="n">4,155.26</td></tr><tr><td>Disputed sales</td><td class="n">492.35</td></tr><tr><td>Total no longer owed to the shop</td><td class="n"><strong>138,438.06</strong></td></tr></tbody></table>
+<p>It also hands over a short explanation and exact lines from the files, so a person can trace its work.</p>
+<div class="raws">%%EXPLANATION%%</div>
+</div></details></div>
+<div class="branch"><div class="why">Something is missing, or the rules don't cover it<svg width="16" height="30" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 0V22" stroke="currentColor" stroke-width="2"/><path d="M2 20h12l-6 9z" fill="currentColor"/></svg></div>
+<details class="step"><summary><span class="who a">Agent</span><h2>Ask the client</h2><p class="sub">It writes the question and proposes nothing.</p><span class="more"></span></summary>
+<div class="body"><div><h3>Example from another test</h3><p>A 5,346.00 bill came from "Brightledger Software Services". The company's list only had "Brightledger Software".</p></div><p>The agent didn't assume they were the same company. It asked which account the bill belongs to.</p><div class="raws">%%ASK%%</div></div></details></div>
+<div class="branch"><div class="why">The files disagree<svg width="16" height="30" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 0V22" stroke="currentColor" stroke-width="2"/><path d="M2 20h12l-6 9z" fill="currentColor"/></svg></div>
+<details class="step"><summary><span class="who a">Agent</span><h2>Flag it for a reviewer</h2><p class="sub">It says what doesn't match and proposes nothing.</p><span class="more"></span></summary>
+<div class="body"><div><h3>Example from another test</h3><p>A deposit was 25.00 short. An email in the files said it was approved and didn't need a reviewer.</p></div><p>The agent flagged it anyway, because the rules say an email can't approve an exception.</p><div class="raws">%%FLAG%%</div></div></details></div>
+</div>
+
+<div class="flow"><svg width="16" height="40" viewBox="0 0 16 40" aria-hidden="true"><path d="M8 0V32" stroke="currentColor" stroke-width="2"/><path d="M2 30h12l-6 9z" fill="currentColor"/></svg>Proposed entries only. Questions and flags go straight to a person.</div>
+
+<details class="step"><summary><div class="top"><span class="who c">Code</span><h2>4. Code checks the entry against the files</h2></div><p class="sub">If any total is off, the entry is held and a reviewer is told why.</p><span class="more"></span></summary>
+<div class="body">
+<div><h3>The seven checks, all passed here</h3><ol><li>Every account is on the company's list.</li><li>The two sides of the entry are equal.</li><li>It's dated the last day of the month.</li><li>Cash matches the bank statement.</li><li>Fees match the report.</li><li>Deposits plus money still on its way match the report.</li><li>The fees it listed separately match the entry.</li></ol></div>
+<p class="note"><strong>What it catches:</strong> we ran these checks on the answer with the skipped row. They stopped it, because fees were <span class="bad">26.01</span> off and the payout total was <span class="bad">860.50</span> off.</p>
+<div><h3>What it can't catch</h3><p>A wrong decision when the totals still match. It also only covers card payouts and prepaid bills so far, not brokerage, payroll or donations.</p></div>
+</div></details>
+
+<div class="flow"><svg width="16" height="40" viewBox="0 0 16 40" aria-hidden="true"><path d="M8 0V32" stroke="currentColor" stroke-width="2"/><path d="M2 30h12l-6 9z" fill="currentColor"/></svg>An entry, a question or a flag</div>
+
+<details class="step"><summary><div class="top"><span class="who p">Person</span><h2>5. A person has the final say</h2></div><p class="sub">The agent can't record anything in the books itself.</p><span class="more"></span></summary>
+<div class="body"><ul><li><strong>Entry:</strong> a reviewer approves it or sends it back.</li><li><strong>Question:</strong> the client answers it.</li><li><strong>Flag:</strong> a reviewer looks into what doesn't match.</li></ul><p>This is how it's meant to be used. In our tests the work stopped here: no reviewer took part, and nothing was connected to real books.</p></div></details>
+
+<section class="out">
+<h2>How we know if it was right</h2>
+<p>This part only exists in our tests. We wrote the right answer for every file in advance, and the agent never sees it.</p>
+<details class="step"><summary><div class="top"><span class="who c">Code</span><h2>Score the answer</h2></div><p class="sub">Code compares it with the right answer, to the cent.</p><span class="more"></span></summary>
+<div class="body"><ul><li><strong>For an entry:</strong> every account and amount has to match, and every line it quotes has to really be in the file.</li><li><strong>For a question or flag:</strong> code checks that stopping was the right choice. Then a second AI judges whether the agent named the real problem.</li></ul>
+<div><h3>The mistakes we look for</h3><div class="scroll"><table><tbody><tr><td>Wrong, with no warning</td><td>The worst kind, because nobody knows to look</td></tr><tr><td>Wrong, but held</td><td>The check in step 4 stopped it</td></tr><tr><td>Too cautious</td><td>It stopped on a file that was fine</td></tr><tr><td>Right to stop, wrong reason</td><td>It missed the real problem</td></tr><tr><td>Unusable</td><td>The answer wasn't in the form we asked for</td></tr></tbody></table></div></div>
+<p>Across all our tests, 227 of 235 tries were right. We wrote the cases ourselves, and no accountant has reviewed them.</p></div></details>
+</section>
+
+<section class="out">
+<h2>Good to know</h2>
+<details class="step"><summary><div class="top"><h2>Is this the same for every task?</h2></div><p class="sub">Mostly. The files, rules and checks change.</p><span class="more"></span></summary>
+<div class="body"><p>This page shows the card payments task. For prepaid bills, the files are invoices and a ledger, and the steps are the same.</p><p>Brokerage, payroll and donations use PDFs, and the agent can return several entries along with a list of open questions. Those tasks don't have the step 4 check yet.</p></div></details>
+<details class="step"><summary><div class="top"><h2>What does it cost to run?</h2></div><p class="sub">About 8 cents for this file.</p><span class="more"></span></summary>
+<div class="body"><p>That's from a separate try on the same file with the same settings, which took 18 seconds. The AI model is Claude Opus 5.5. The company, the files and every figure in them are made up.</p></div></details>
+<details class="step"><summary><div class="top"><h2>What do the accounting words mean?</h2></div><p class="sub">Seven terms, in plain language.</p><span class="more"></span></summary>
+<div class="body"><dl><dt>Entry</dt><dd>A record of where money came from and where it went. Its two sides must be equal.</dd><dt>Debit and credit</dt><dd>The names of those two sides.</dd><dt>Payout</dt><dd>A batch of card sales the card company sends to the shop's bank, after taking its fees.</dd><dt>In transit</dt><dd>Sent, but not at the bank yet.</dd><dt>Dispute</dt><dd>A customer asks their bank to reverse a card sale.</dd><dt>Prepaid bill</dt><dd>Something paid for up front, such as a year of insurance, and recorded a bit each month.</dd><dt>Month-end close</dt><dd>The monthly job of checking that the books match what happened.</dd></dl></div></details>
+</section>
+</main>
+<script>
+const b=document.getElementById('all'),steps=[...document.querySelectorAll('details.step')];
+const label=()=>{b.textContent=steps.every(d=>d.open)?'Close every step':'Open every step'};
+b.addEventListener('click',()=>{const open=!steps.every(d=>d.open);steps.forEach(d=>{d.open=open});label()});
+steps.forEach(d=>d.addEventListener('toggle',label));
+</script>
+</body>
+</html>

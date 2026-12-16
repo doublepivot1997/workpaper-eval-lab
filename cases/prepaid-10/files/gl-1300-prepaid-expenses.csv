@@ -1,0 +1,4 @@
+account,date,journal,reference,memo,debit,credit
+1300,2026-02-26,AP,BL-2026-0350,Brightledger Software BL-2026-0350,14400.00,0.00
+1300,2026-03-31,GJ,AMORT-2026-03,Amortization Brightledger Software BL-2026-0350,0.00,1200.00
+1300,2026-04-30,GJ,AMORT-2026-04,Amortization Brightledger Software BL-2026-0350,0.00,1200.00

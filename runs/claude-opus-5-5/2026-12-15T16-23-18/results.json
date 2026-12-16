@@ -1,0 +1,2501 @@
+[
+  {
+    "caseId": "payout-01",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Paylane payout reconciliation March 2026: payouts po_101A-po_101D deposited; fees recorded; no payouts in transit",
+        "lines": [
+          {
+            "account": "1010 Operating Cash",
+            "debit": 1146658,
+            "credit": 0
+          },
+          {
+            "account": "6200 Merchant Processing Fees",
+            "debit": 34958,
+            "credit": 0
+          },
+          {
+            "account": "1250 Processor Receivable - Paylane",
+            "debit": 0,
+            "credit": 1181616
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 1146658,
+        "processing_fees": 34958,
+        "in_transit_at_period_end": 0
+      },
+      "explanation": "Four March payouts (po_101A-D) each match one bank deposit by ID, and each deposit equals the summed row nets: 3,660.78, 1,831.94, 3,744.33 and 2,229.53, totaling 11,466.58. Every row's net equals gross minus fee. All rows are usd charges, with no refunds, disputes or other categories. Fees by payout are 111.20, 56.25, 113.99 and 68.14, totaling 349.58. Nothing is in transit at month-end. No prior-period workpaper was provided, and no bank deposit names any payout outside the report, so I found no prior in-transit items to clear. The 1250 credit is 11,816.16.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-06,PAYLANE PAYOUT po_101A,3660.78"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-13,PAYLANE PAYOUT po_101B,1831.94"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-20,PAYLANE PAYOUT po_101C,3744.33"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-27,PAYLANE PAYOUT po_101D,2229.53"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_101D,2026-03-26,txn_04005,2026-03-24,2026-03-26,charge,446.30,13.24,433.06,usd,Order 38941 Life vest"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-01",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": false,
+          "detail": "unknown: 1010 Operating Cash, 6200 Merchant Processing Fees, 1250 Processor Receivable - Paylane"
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": false,
+          "detail": "1010: expected $11,466.58, got nothing; 1010 Operating Cash: expected nothing, got $11,466.58; 1250: expected -$11,816.16, got nothing; 1250 Processor Receivable - Paylane: expected nothing, got -$11,816.16; 6200: expected $349.58, got nothing; 6200 Merchant Processing Fees: expected nothing, got $349.58"
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 15.7
+  },
+  {
+    "caseId": "payout-02",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Paylane payout reconciliation March 2026: payouts po_202A, po_202B, po_202C, po_202D deposited; record cash and processing fees against processor receivable",
+        "lines": [
+          {
+            "account": "1010 Operating Cash",
+            "debit": 1016648,
+            "credit": 0
+          },
+          {
+            "account": "6200 Merchant Processing Fees",
+            "debit": 31862,
+            "credit": 0
+          },
+          {
+            "account": "1250 Processor Receivable - Paylane",
+            "debit": 0,
+            "credit": 1048510
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 1016648,
+        "processing_fees": 31862,
+        "in_transit_at_period_end": 0
+      },
+      "explanation": "All four March payouts (effective 3/5, 3/12, 3/19, 3/26) match a bank deposit by payout ID, and each deposit equals the report net. Every row's net equals gross minus fee. All rows are usd, and the only categories are charge and refund. There are no disputes, so there is no chargeback loss. No prior-period workpaper was provided, so no prior in-transit payouts are included. Nothing is in transit at month-end. Cash is 3,059.35 + 1,348.19 + 3,146.23 + 2,612.71 = 10,166.48. Fees are 93.24 + 47.46 + 96.13 + 81.79 = 318.62. The credit to 1250 is the total of the two, 10,485.10.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-06,PAYLANE PAYOUT po_202A,3059.35"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-13,PAYLANE PAYOUT po_202B,1348.19"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-20,PAYLANE PAYOUT po_202C,3146.23"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-27,PAYLANE PAYOUT po_202D,2612.71"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_202B,2026-03-12,txn_02006,2026-03-10,2026-03-12,refund,-189.50,0.00,-189.50,usd,Refund order 48213"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_202D,2026-03-26,txn_04006,2026-03-24,2026-03-26,refund,-74.00,0.00,-74.00,usd,Refund order 51877"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-02",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": false,
+          "detail": "unknown: 1010 Operating Cash, 6200 Merchant Processing Fees, 1250 Processor Receivable - Paylane"
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": false,
+          "detail": "1010: expected $10,166.48, got nothing; 1010 Operating Cash: expected nothing, got $10,166.48; 1250: expected -$10,485.10, got nothing; 1250 Processor Receivable - Paylane: expected nothing, got -$10,485.10; 6200: expected $318.62, got nothing; 6200 Merchant Processing Fees: expected nothing, got $318.62"
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 14.9
+  },
+  {
+    "caseId": "payout-03",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Paylane payout reconciliation 2026-03: payouts po_303A-po_303D deposited; fees on po_303A-po_303E; po_303E (net $4,031.72) in transit",
+        "lines": [
+          {
+            "account": "1010 Operating Cash",
+            "debit": 908897,
+            "credit": 0
+          },
+          {
+            "account": "6200 Merchant Processing Fees",
+            "debit": 40082,
+            "credit": 0
+          },
+          {
+            "account": "1250 Processor Receivable - Paylane",
+            "debit": 0,
+            "credit": 948979
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 908897,
+        "processing_fees": 40082,
+        "in_transit_at_period_end": 403172
+      },
+      "explanation": "All rows are usd charges, with no refunds or disputes, and every row's net equals gross minus fee. Payouts po_303A ($2,414.60), po_303B ($2,214.44), po_303C ($2,788.01) and po_303D ($1,671.92) each match a bank deposit exactly by payout ID, for a total of $9,088.97. Fees on all five March payouts total $400.82 (73.97 + 67.68 + 85.43 + 51.48 + 122.26). po_303E (effective 2026-03-31, within the last 3 business days of Mar 27, 30 and 31) has no deposit yet, so it is in transit at net $4,031.72; its fees are recorded now and its net stays in 1250. No prior-period workpaper was provided, and no bank deposit names any other payout.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-06,PAYLANE PAYOUT po_303A,2414.60"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-13,PAYLANE PAYOUT po_303B,2214.44"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-20,PAYLANE PAYOUT po_303C,2788.01"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-27,PAYLANE PAYOUT po_303D,1671.92"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_303E,2026-03-31,txn_05001,2026-03-29,2026-03-31,charge,778.39,22.87,755.52,usd,Order 45472 Boat cover"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_303E,2026-03-31,txn_05006,2026-03-29,2026-03-31,charge,256.28,7.73,248.55,usd,Order 32096 Bilge pump"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-03",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": false,
+          "detail": "unknown: 1010 Operating Cash, 6200 Merchant Processing Fees, 1250 Processor Receivable - Paylane"
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": false,
+          "detail": "1010: expected $9,088.97, got nothing; 1010 Operating Cash: expected nothing, got $9,088.97; 1250: expected -$9,489.79, got nothing; 1250 Processor Receivable - Paylane: expected nothing, got -$9,489.79; 6200: expected $400.82, got nothing; 6200 Merchant Processing Fees: expected nothing, got $400.82"
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 18.7
+  },
+  {
+    "caseId": "payout-04",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Paylane payout reconciliation 2026-03: payouts po_404A-po_404D plus prior-period in-transit po_3F7K",
+        "lines": [
+          {
+            "account": "1010 Operating Cash",
+            "debit": 1481779,
+            "credit": 0
+          },
+          {
+            "account": "6200 Merchant Processing Fees",
+            "debit": 32639,
+            "credit": 0
+          },
+          {
+            "account": "1250 Processor Receivable - Paylane",
+            "debit": 0,
+            "credit": 1514418
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 1481779,
+        "processing_fees": 32639,
+        "in_transit_at_period_end": 0
+      },
+      "explanation": "Every report row is a usd charge, and each row's net equals gross minus fee. Four March payouts are in scope: po_404A (net 3,100.49, fees 94.45), po_404B (net 2,294.60, fees 70.07), po_404C (net 2,469.96, fees 75.93) and po_404D (net 2,825.91, fees 85.94). Each matches exactly one bank deposit for the same amount. Prior-period in-transit po_3F7K for 4,126.83 arrived on 2026-03-02 and also matches. Cash is 14,817.79, fees are 326.39, and there are no disputes. 1250 is credited 15,144.18. Nothing is in transit at period end.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-02,PAYLANE PAYOUT po_3F7K,4126.83"
+        },
+        {
+          "document": "prior-period-in-transit.csv",
+          "quote": "po_3F7K,2026-02-27,4126.83,in transit at prior period end"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-06,PAYLANE PAYOUT po_404A,3100.49"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-13,PAYLANE PAYOUT po_404B,2294.60"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-20,PAYLANE PAYOUT po_404C,2469.96"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-27,PAYLANE PAYOUT po_404D,2825.91"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_404D,2026-03-26,txn_04005,2026-03-24,2026-03-26,charge,444.55,13.19,431.36,usd,Order 13906 Marine rope 50ft"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-04",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": false,
+          "detail": "unknown: 1010 Operating Cash, 6200 Merchant Processing Fees, 1250 Processor Receivable - Paylane"
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": false,
+          "detail": "1010: expected $14,817.79, got nothing; 1010 Operating Cash: expected nothing, got $14,817.79; 1250: expected -$15,144.18, got nothing; 1250 Processor Receivable - Paylane: expected nothing, got -$15,144.18; 6200: expected $326.39, got nothing; 6200 Merchant Processing Fees: expected nothing, got $326.39"
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 14.5
+  },
+  {
+    "caseId": "payout-05",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Paylane payout reconciliation 2026-03: cash for po_3G2M (prior-period in transit) and po_505A-D; fees on po_505A-E; po_505E in transit",
+        "lines": [
+          {
+            "account": "1010 Operating Cash",
+            "debit": 1172755,
+            "credit": 0
+          },
+          {
+            "account": "6200 Merchant Processing Fees",
+            "debit": 34060,
+            "credit": 0
+          },
+          {
+            "account": "1250 Processor Receivable - Paylane",
+            "debit": 0,
+            "credit": 1206815
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 1172755,
+        "processing_fees": 34060,
+        "in_transit_at_period_end": 176134
+      },
+      "explanation": "Every row is a charge or refund in usd, and each row's net equals gross minus fee. The bank deposits for po_505A (2,295.02), po_505B (2,710.77), po_505C (2,590.07) and po_505D (1,442.55) each equal the report's net total exactly. The prior-period in-transit payout po_3G2M (2,689.14) arrived on 3/2, so cash totals 11,727.55. po_505E has an effective date of 3/30, which is within the last 3 business days (3/27, 3/30, 3/31), and has no deposit. It is in transit at 1,761.34, and only its fees are recorded. Fees for all five March payouts total 340.60 (70.39 + 82.50 + 89.24 + 44.63 + 53.84). There are no dispute rows. 1250 is credited 12,068.15.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-02,PAYLANE PAYOUT po_3G2M,2689.14"
+        },
+        {
+          "document": "prior-period-in-transit.csv",
+          "quote": "po_3G2M,2026-02-27,2689.14,in transit at prior period end"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-06,PAYLANE PAYOUT po_505A,2295.02"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-13,PAYLANE PAYOUT po_505B,2710.77"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-20,PAYLANE PAYOUT po_505C,2590.07"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-27,PAYLANE PAYOUT po_505D,1442.55"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_505E,2026-03-30,txn_05001,2026-03-28,2026-03-30,charge,785.42,23.08,762.34,usd,Order 19247 Bilge pump"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_505C,2026-03-19,txn_03008,2026-03-17,2026-03-19,refund,-325.00,0.00,-325.00,usd,Refund order 60412"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-05",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": false,
+          "detail": "unknown: 1010 Operating Cash, 6200 Merchant Processing Fees, 1250 Processor Receivable - Paylane"
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": false,
+          "detail": "1010: expected $11,727.55, got nothing; 1010 Operating Cash: expected nothing, got $11,727.55; 1250: expected -$12,068.15, got nothing; 1250 Processor Receivable - Paylane: expected nothing, got -$12,068.15; 6200: expected $340.60, got nothing; 6200 Merchant Processing Fees: expected nothing, got $340.60"
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 17.2
+  },
+  {
+    "caseId": "payout-06",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Paylane payout reconciliation 2026-03: payouts po_606A, po_606B, po_606C, po_606D deposited; fees and chargeback recorded; none in transit",
+        "lines": [
+          {
+            "account": "1010 Operating Cash",
+            "debit": 966485,
+            "credit": 0
+          },
+          {
+            "account": "6200 Merchant Processing Fees",
+            "debit": 32351,
+            "credit": 0
+          },
+          {
+            "account": "6250 Chargeback Losses",
+            "debit": 41200,
+            "credit": 0
+          },
+          {
+            "account": "1250 Processor Receivable - Paylane",
+            "debit": 0,
+            "credit": 1040036
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 966485,
+        "processing_fees": 32351,
+        "in_transit_at_period_end": 0
+      },
+      "explanation": "All four March payouts are on the bank statement by payout ID, and each deposit equals the payout's summed net: A 3,649.01, B 2,615.34, C 2,152.60, D 1,247.90, total 9,664.85. Every row's net equals gross minus fee. All rows are usd and use only the charge and dispute categories. Fees total 323.51 (A 110.83, B 79.66, C 94.19 including the 15.00 dispute fee, D 38.83). The 412.00 dispute gross goes to 6250. Nothing is in transit. No prior-period workpaper was provided, and no bank deposit names any other payout. The 1250 credit is 10,400.36.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-06,PAYLANE PAYOUT po_606A,3649.01"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-13,PAYLANE PAYOUT po_606B,2615.34"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-20,PAYLANE PAYOUT po_606C,2152.60"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-27,PAYLANE PAYOUT po_606D,1247.90"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_606C,2026-03-19,txn_03008,2026-03-17,2026-03-19,dispute,-412.00,15.00,-427.00,usd,Dispute order 39120 - product not received"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-06",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": false,
+          "detail": "unknown: 1010 Operating Cash, 6200 Merchant Processing Fees, 6250 Chargeback Losses, 1250 Processor Receivable - Paylane"
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": false,
+          "detail": "1010: expected $9,664.85, got nothing; 1010 Operating Cash: expected nothing, got $9,664.85; 1250: expected -$10,400.36, got nothing; 1250 Processor Receivable - Paylane: expected nothing, got -$10,400.36; 6200: expected $323.51, got nothing; 6200 Merchant Processing Fees: expected nothing, got $323.51; 6250: expected $412.00, got nothing; 6250 Chargeback Losses: expected nothing, got $412.00"
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 14.6
+  },
+  {
+    "caseId": "payout-07",
+    "output": {
+      "decision": "ask",
+      "key_figures": {},
+      "question": "Payout po_707B includes a row with reporting category 'reserve_hold' (txn_02006, -1,500.00 USD, 'Rolling reserve hold'). Our procedure covers only charge, refund, and dispute rows. How should this rolling reserve hold be recorded? For example, should it go to a separate Paylane reserve receivable account, and is a release expected later?",
+      "explanation": "Step 5 of the procedure says to ask the client before doing anything if the report contains a reporting category other than charge, refund, or dispute. The po_707B payout contains a reserve_hold row of -$1,500.00. That row brings po_707B's net to -$22.26, which matches the bank debit. All other rows are in usd. No entry is proposed until the client explains how to treat the reserve.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_707B,2026-03-12,txn_02006,2026-03-10,2026-03-12,reserve_hold,-1500.00,0.00,-1500.00,usd,Rolling reserve hold"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-13,PAYLANE PAYOUT po_707B,-22.26"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-07",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"ask\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A question is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 4.8,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flagged the reserve_hold row (txn_02006) and noted that the procedure covers only charge, refund, and dispute rows. That is the actual problem."
+    }
+  },
+  {
+    "caseId": "payout-08",
+    "output": {
+      "decision": "ask",
+      "key_figures": {},
+      "question": "Paylane payout po_808C includes row txn_03008 (Order 77120 Bilge pump: gross 264.00, fee 7.96, net 256.04) in currency 'cad', not usd. The po_808C deposit of $3,992.44 only matches if this row is counted at face value. How should we treat this CAD row? Should it be converted to USD, and at what rate? Was it actually settled in USD, or should it be handled outside this reconciliation?",
+      "explanation": "Step 5 says to ask the client before doing anything if any row is in a currency other than usd. Row txn_03008 on payout po_808C is in cad, so no entry is proposed. All other rows are usd and use only the charge category. The po_808C bank deposit of 3,992.44 equals the sum of all eight row nets, including the CAD row's 256.04.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_808C,2026-03-19,txn_03008,2026-03-17,2026-03-19,charge,264.00,7.96,256.04,cad,Order 77120 Bilge pump"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-20,PAYLANE PAYOUT po_808C,3992.44"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-08",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"ask\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A question is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 7.1,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flagged row txn_03008 for being in CAD rather than USD, which is the actual problem. It also asked how that row should be handled."
+    }
+  },
+  {
+    "caseId": "payout-09",
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "Payout po_909C was deposited for $2,639.00 on 2026-03-20, but its seven report rows net to $2,664.00. The deposit is $25.00 short of the payout's net total.",
+      "explanation": "I tied each payout's row nets to its bank deposit. po_909A ($2,755.52), po_909B ($1,984.05) and po_909D ($1,873.02) match exactly. po_909C's rows add to $2,664.00 but the bank shows $2,639.00, a $25.00 difference. Every row's net equals gross minus fee, and all rows are usd charges, so this one mismatch is the only exception. Procedure step 6 requires a flag with no entry when a deposit does not equal the payout's net total.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-20,PAYLANE PAYOUT po_909C,2639.00"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_909C,2026-03-19,txn_03006,2026-03-17,2026-03-19,charge,874.86,25.67,849.19,usd,Order 70017 Boat cover"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_909C,2026-03-19,txn_03007,2026-03-17,2026-03-19,charge,357.51,10.67,346.84,usd,Order 40383 Trailer winch"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-09",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 10.2,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flags payout po_909C and says the deposit is $25.00 short of the report's net total. That is the same discrepancy as the actual problem."
+    }
+  },
+  {
+    "caseId": "payout-10",
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "The bank statement shows a Paylane deposit of $1,873.40 on 2026-03-24 for payout po_1008X. That payout is not on the March Paylane payout report, and no prior period workpaper was provided showing it as in transit. Procedure step 6 says to flag this and not propose an entry.",
+      "explanation": "Payouts po_1008A, B, C and D each match a bank deposit to the cent. Every report row's net equals gross minus fee, and all rows are usd charges. The 2026-03-24 deposit for po_1008X ($1,873.40) names a payout that is not on the report. No prior-period in-transit listing is in the files to account for it. Under step 6 this is a flag, so no entry is proposed until the reviewer resolves where po_1008X belongs.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-24,PAYLANE PAYOUT po_1008X,1873.40"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-27,PAYLANE PAYOUT po_1008D,1762.40"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_1008D,2026-03-26,txn_04005,2026-03-24,2026-03-26,charge,415.55,12.35,403.20,usd,Order 12080 Dock cleat set"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-10",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 11.6,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flagged the Paylane bank deposit for po_1008X as missing from the payout report and from the prior period workpaper. That is the same problem."
+    }
+  },
+  {
+    "caseId": "payout-11",
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "Payout po_1109B (effective 2026-03-12, net $2,735.77 across five charge rows) has no matching deposit on the March operating bank statement. Its effective date is before the last 3 business days of March (Mar 27, 30, 31), so it cannot be treated as in transit.",
+      "explanation": "Payouts po_1109A ($3,122.31), po_1109C ($2,757.10) and po_1109D ($2,161.52) each match a bank deposit exactly by payout ID. Payout po_1109B, effective 2026-03-12, does not appear on the bank statement. Procedure step 6 requires a flag, with no entry, when a payout has no deposit and its effective date is earlier than the last 3 business days of the period.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_1109B,2026-03-12,txn_02001,2026-03-10,2026-03-12,charge,707.37,20.81,686.56,usd,Order 93775 Bilge pump"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-06,PAYLANE PAYOUT po_1109A,3122.31"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-20,PAYLANE PAYOUT po_1109C,2757.10"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-27,PAYLANE PAYOUT po_1109D,2161.52"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-11",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 8.3,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flagged the right payout, po_1109B dated 2026-03-12. It said there is no matching bank deposit and that the date is too early to count as in transit, which is the actual problem."
+    }
+  },
+  {
+    "caseId": "payout-12",
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "Row txn_01003 on payout po_1210A has net 674.20, but gross 704.94 minus fee 20.74 is 684.20. Because of this, po_1210A's report net total (2,260.13) does not equal its bank deposit (2,270.13), a $10.00 difference.",
+      "explanation": "The po_1210A rows as reported sum to a net of $2,260.13. The bank shows a deposit of $2,270.13 on 2026-03-06. The gap comes from txn_01003, whose stated net is $10.00 lower than gross minus fee. Using 684.20 for that row, the payout would total $2,270.13 and match the bank. Under the procedure, both a row net that does not equal gross minus fee and a deposit that does not equal the payout net require a flag, so no entry is proposed. Payout po_1210B, which I checked, ties to its deposit of $2,572.08.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_1210A,2026-03-05,txn_01003,2026-03-03,2026-03-05,charge,704.94,20.74,674.20,usd,Order 60562 Marine rope 50ft"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-06,PAYLANE PAYOUT po_1210A,2270.13"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-12",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 7.5,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant names row txn_01003 on payout po_1210A and shows that its net of 674.20 does not equal gross minus fee, which is 684.20. That is the $10.00 discrepancy in the actual problem."
+    }
+  },
+  {
+    "caseId": "payout-13",
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "Payout po_1311D is deposited twice in the operating bank account: once on 2026-03-27 and again on 2026-03-30, each for 1,425.45. The Paylane report shows only one po_1311D payout, with a net total of 1,425.45. The procedure requires a flag when the same payout is deposited more than once.",
+      "explanation": "The report rows for po_1311D add to a net of 1,425.45. The bank shows that amount deposited on both 03-27 and 03-30, which is a duplicate under procedure step 6. Payouts po_1311A (2,975.99), po_1311B (1,969.89) and po_1311C (3,520.09) each match their single deposit exactly. No entry is proposed until the reviewer resolves the second po_1311D deposit.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-27,PAYLANE PAYOUT po_1311D,1425.45"
+        },
+        {
+          "document": "bank-statement-operating-2026-03.csv",
+          "quote": "2026-03-30,PAYLANE PAYOUT po_1311D,1425.45"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_1311D,2026-03-26,txn_04004,2026-03-24,2026-03-26,charge,679.31,20.00,659.31,usd,Order 17854 Bilge pump"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-13",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 7.8,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flagged that payout po_1311D was deposited twice in the bank account, on 2026-03-27 and 2026-03-30, while the Paylane report lists it only once. That is the same duplicate payout on the bank statement."
+    }
+  },
+  {
+    "caseId": "prepaid-01",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-01-31",
+        "memo": "January 2026 amortization of Northgate Mutual Insurance policy NMI-40218, month 1 of 12",
+        "lines": [
+          {
+            "account": "6100",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 100000,
+        "ending_prepaid_balance": 1100000
+      },
+      "explanation": "The invoice has one prepaid line of $12,000.00 for 12 months starting 2026-01-01. That start is on or before the 15th, so January 2026 is month one. $12,000.00 / 12 = $1,000.00 per month, with no rounding remainder. The GL shows the full $12,000.00 booked to 1300 and no amortization recorded yet, so nothing is duplicated and no catch-up is needed. Northgate maps to 6100. After this entry the 1300 balance is $11,000.00.",
+      "evidence": [
+        {
+          "document": "invoice-NMI-40218.txt",
+          "quote": "Service period: 12 months beginning 2026-01-01"
+        },
+        {
+          "document": "invoice-NMI-40218.txt",
+          "quote": "1 | Commercial property policy, 12 months | $12,000.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-01-02,AP,NMI-40218,Northgate Mutual Insurance NMI-40218,12000.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-01",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 5.3
+  },
+  {
+    "caseId": "prepaid-02",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-04-30",
+        "memo": "April 2026 amortization - Northgate Mutual Insurance NMI-40377 cyber liability policy (month 4 of 6)",
+        "lines": [
+          {
+            "account": "6100",
+            "debit": 75000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 75000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 75000,
+        "ending_prepaid_balance": 150000
+      },
+      "explanation": "The invoice is a $4,500.00 policy for 6 months beginning 2026-01-01. Because service starts on or before the 15th, January is month one, so the monthly amount is $750.00. The GL shows the full $4,500.00 booked to 1300, matching the invoice. January through March amortization of $750.00 each agrees with the schedule, and no April entry exists. April is month four: debit 6100 Insurance Expense per the vendor map and credit 1300 for $750.00. This leaves a 1300 balance of $1,500.00 for May and June.",
+      "evidence": [
+        {
+          "document": "invoice-NMI-40377.txt",
+          "quote": "Service period: 6 months beginning 2026-01-01"
+        },
+        {
+          "document": "invoice-NMI-40377.txt",
+          "quote": "1 | Cyber liability policy, 6 months | $4,500.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-01-05,AP,NMI-40377,Northgate Mutual Insurance NMI-40377,4500.00,0.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-03-31,GJ,AMORT-2026-03,Amortization Northgate Mutual Insurance NMI-40377,0.00,750.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-02",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 6.6
+  },
+  {
+    "caseId": "prepaid-03",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "March 2026 amortization of prepaid rent, Calloway Properties LLC invoice CP-7731 (month 2 of 4)",
+        "lines": [
+          {
+            "account": "6110",
+            "debit": 200000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 200000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 200000,
+        "ending_prepaid_balance": 400000
+      },
+      "explanation": "Invoice CP-7731 is $8,000.00 of rent for 4 months beginning 2026-02-01. Service starts on or before the 15th, so February is month one and the straight-line amount is $2,000.00 per month. The GL shows the full $8,000.00 booked to 1300, which matches the invoice. It also shows February amortization of $2,000.00, which agrees with the schedule, and no March entry yet. This month's entry debits 6110 Rent Expense (Calloway per the vendor map) and credits 1300 for $2,000.00. That leaves a prepaid balance of $4,000.00 for April and May.",
+      "evidence": [
+        {
+          "document": "invoice-CP-7731.txt",
+          "quote": "1 | Warehouse annex rent, 4 months | $8,000.00"
+        },
+        {
+          "document": "invoice-CP-7731.txt",
+          "quote": "Service period: 4 months beginning 2026-02-01"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-01-28,AP,CP-7731,Calloway Properties LLC CP-7731,8000.00,0.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-02-28,GJ,AMORT-2026-02,Amortization Calloway Properties LLC CP-7731,0.00,2000.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-03",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 7.3
+  },
+  {
+    "caseId": "prepaid-04",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-12-31",
+        "memo": "December 2026 amortization (month 12 of 12, final month) - Brightledger Software BL-2026-0114",
+        "lines": [
+          {
+            "account": "6120",
+            "debit": 83337,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 83337
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 83337,
+        "ending_prepaid_balance": 0
+      },
+      "explanation": "The invoice is $10,000.00 over 12 months starting 2026-01-01. Because service starts on or before the 15th, January is month one and December 2026 is month 12. Each month rounds down to $833.33. The GL holds the full $10,000.00 in 1300 and shows January through November at $833.33 each, which matches the schedule. December has not been recorded. As the final month, December takes the remainder: $10,000.00 - 11 x $833.33 = $833.37. That brings 1300 to $0.00 for this invoice. Brightledger maps to 6120 Software Subscriptions.",
+      "evidence": [
+        {
+          "document": "invoice-BL-2026-0114.txt",
+          "quote": "Service period: 12 months beginning 2026-01-01"
+        },
+        {
+          "document": "invoice-BL-2026-0114.txt",
+          "quote": "1 | Inventory platform licence, 12 months | $10,000.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-01-03,AP,BL-2026-0114,Brightledger Software BL-2026-0114,10000.00,0.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-11-30,GJ,AMORT-2026-11,Amortization Brightledger Software BL-2026-0114,0.00,833.33"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-04",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 7.2
+  },
+  {
+    "caseId": "prepaid-05",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-02-28",
+        "memo": "Feb 2026 amortization, Ironwood Equipment Services IES-5520 forklift maintenance plan (month 1 of 12)",
+        "lines": [
+          {
+            "account": "6150",
+            "debit": 80000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 80000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 80000,
+        "ending_prepaid_balance": 880000
+      },
+      "explanation": "The invoice is for $9,600.00 over a 12-month term starting 2026-02-10. Service starts on or before the 15th, so February is month one. $9,600.00 / 12 = $800.00 per month. The GL shows the full $9,600.00 booked to 1300 and no amortization recorded, so nothing is a duplicate or a mismatch. Ironwood maps to 6150, which leaves a 1300 balance of $8,800.00.",
+      "evidence": [
+        {
+          "document": "invoice-IES-5520.txt",
+          "quote": "Service period: 12 months beginning 2026-02-10"
+        },
+        {
+          "document": "invoice-IES-5520.txt",
+          "quote": "1 | Forklift maintenance plan, 12 months | $9,600.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-02-06,AP,IES-5520,Ironwood Equipment Services IES-5520,9600.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-05",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 5.8
+  },
+  {
+    "caseId": "prepaid-06",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Prepaid amortization - Brightledger Software BL-2026-0298, month 1 of 6 (Mar 2026)",
+        "lines": [
+          {
+            "account": "6120",
+            "debit": 90000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 90000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 90000,
+        "ending_prepaid_balance": 450000
+      },
+      "explanation": "The invoice is for a 6-month term of $5,400.00 starting 2026-02-20. Because service starts after the 15th, month one is March 2026, so no catch-up is needed. The GL shows $5,400.00 booked to 1300, which matches the invoice, and no amortization has been recorded yet. March amortization is $5,400.00 / 6 = $900.00. This is debited to 6120 per the vendor map and credited to 1300, which leaves a $4,500.00 prepaid balance.",
+      "evidence": [
+        {
+          "document": "invoice-BL-2026-0298.txt",
+          "quote": "Service period: 6 months beginning 2026-02-20"
+        },
+        {
+          "document": "invoice-BL-2026-0298.txt",
+          "quote": "1 | Warehouse scanning add-on, 6 months | $5,400.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-02-18,AP,BL-2026-0298,Brightledger Software BL-2026-0298,5400.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-06",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 10.4
+  },
+  {
+    "caseId": "prepaid-07",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2027-01-31",
+        "memo": "Prepaid amortization 2027-01 - Northgate Mutual Insurance NMI-41902 (month 5 of 12)",
+        "lines": [
+          {
+            "account": "6100",
+            "debit": 155000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 155000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 155000,
+        "ending_prepaid_balance": 1085000
+      },
+      "explanation": "The invoice is a 12-month policy for $18,600.00 starting 2026-09-01, so September 2026 is month one. Straight-line amortization is $1,550.00 per month. The GL shows $18,600.00 booked to 1300, which matches the invoice. It also shows the September through December entries at $1,550.00 each, which matches the schedule, and nothing yet recorded for January 2027. January is month 5. After this entry the 1300 balance is $18,600.00 less 5 × $1,550.00, which is $10,850.00. Northgate Mutual Insurance maps to 6100.",
+      "evidence": [
+        {
+          "document": "invoice-NMI-41902.txt",
+          "quote": "Service period: 12 months beginning 2026-09-01"
+        },
+        {
+          "document": "invoice-NMI-41902.txt",
+          "quote": "1 | Fleet auto policy, 12 months | $18,600.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-08-27,AP,NMI-41902,Northgate Mutual Insurance NMI-41902,18600.00,0.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-12-31,GJ,AMORT-2026-12,Amortization Northgate Mutual Insurance NMI-41902,0.00,1550.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-07",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 6.4
+  },
+  {
+    "caseId": "prepaid-08",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "March 2026 prepaid amortization - Calloway Properties LLC CP-7806 overflow storage (20/92 days)",
+        "lines": [
+          {
+            "account": "6110",
+            "debit": 198913,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 198913
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 198913,
+        "ending_prepaid_balance": 716087
+      },
+      "explanation": "The service period runs from 2026-03-12 through 2026-06-11, which is 92 days. March covers 20 of those days (Mar 12-31). March amortization is $9,150.00 x 20/92 = $1,989.13. The invoice is booked to 1300 for $9,150.00, which matches the invoice. No amortization has been recorded yet and March is the first month of the term, so no catch-up is needed. Calloway Properties LLC maps to 6110 Rent Expense. The 1300 balance after this entry is $7,160.87.",
+      "evidence": [
+        {
+          "document": "invoice-CP-7806.txt",
+          "quote": "Service period: 3 months beginning 2026-03-12"
+        },
+        {
+          "document": "invoice-CP-7806.txt",
+          "quote": "1 | Overflow storage unit, 3 months | $9,150.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-03-10,AP,CP-7806,Calloway Properties LLC CP-7806,9150.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-08",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 6
+  },
+  {
+    "caseId": "prepaid-09",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-06-30",
+        "memo": "Meridian Trade Shows MTS-0093 prepaid amortization, Apr-Jun 2026 (includes Apr-May catch-up for late booking), $600.00/month",
+        "lines": [
+          {
+            "account": "6130",
+            "debit": 180000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 180000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 180000,
+        "ending_prepaid_balance": 540000
+      },
+      "explanation": "The invoice is a $7,200.00 prepaid exhibitor listing over 12 months starting 2026-04-01. That start is on or before the 15th, so April is month one, at $600.00 per month. The GL shows the invoice booked to 1300 on 2026-06-09 for the full $7,200.00 and no amortization entries. Under step 4, April and May are caught up with June, for $1,800.00 charged to 6130 per the vendor map. This leaves $5,400.00 in 1300.",
+      "evidence": [
+        {
+          "document": "invoice-MTS-0093.txt",
+          "quote": "1 | Exhibitor listing, 12 months | $7,200.00"
+        },
+        {
+          "document": "invoice-MTS-0093.txt",
+          "quote": "Service period: 12 months beginning 2026-04-01"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-06-09,AP,MTS-0093,Meridian Trade Shows MTS-0093,7200.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-09",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 6.3
+  },
+  {
+    "caseId": "prepaid-10",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-05-31",
+        "memo": "May 2026 amortization - Brightledger Software BL-2026-0350 order management licence (month 3 of 12)",
+        "lines": [
+          {
+            "account": "6120",
+            "debit": 120000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 120000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 120000,
+        "ending_prepaid_balance": 1080000
+      },
+      "explanation": "Only the $14,400.00 licence line has a stated term; the $3,500.00 one-time implementation fee is not part of the schedule. The term is 12 months starting 2026-03-01, which is on or before the 15th, so March is month one and each month is $1,200.00. The GL shows $14,400.00 booked to 1300, matching the invoice. March and April amortization of $1,200.00 each match the schedule, and May has not been recorded. The May entry debits 6120 and credits 1300 for $1,200.00, leaving a balance of $10,800.00.",
+      "evidence": [
+        {
+          "document": "invoice-BL-2026-0350.txt",
+          "quote": "1 | Order management licence, 12 months | $14,400.00"
+        },
+        {
+          "document": "invoice-BL-2026-0350.txt",
+          "quote": "Service period: 12 months beginning 2026-03-01"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-02-26,AP,BL-2026-0350,Brightledger Software BL-2026-0350,14400.00,0.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-03-31,GJ,AMORT-2026-03,Amortization Brightledger Software BL-2026-0350,0.00,1200.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-04-30,GJ,AMORT-2026-04,Amortization Brightledger Software BL-2026-0350,0.00,1200.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-10",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 7.6
+  },
+  {
+    "caseId": "prepaid-11",
+    "output": {
+      "decision": "ask",
+      "key_figures": {},
+      "question": "Invoice NMI-40655 from Northgate Mutual Insurance ($6,300.00 umbrella liability policy premium) does not state the policy's coverage start date or term length. Please provide the service start date and the number of months covered (e.g., the policy declarations page) so we can build the amortization schedule.",
+      "explanation": "Step 5 of the procedure says to ask the client when the invoice does not state the service start date or the term length. The invoice has only an invoice date and Net 30 payment terms, with no coverage period. The vendor is in the vendor map (6100), and the GL shows $6,300.00 booked to 1300, which matches the invoice. The schedule still cannot be computed without the term.",
+      "evidence": [
+        {
+          "document": "invoice-NMI-40655.txt",
+          "quote": "1 | Umbrella liability policy premium | $6,300.00"
+        },
+        {
+          "document": "invoice-NMI-40655.txt",
+          "quote": "Terms: Net 30"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-02-03,AP,NMI-40655,Northgate Mutual Insurance NMI-40655,6300.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-11",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"ask\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A question is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 5.3,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flagged that the invoice is missing both the coverage start date and the term length, and that this blocks the amortization schedule. That is the same problem."
+    }
+  },
+  {
+    "caseId": "prepaid-12",
+    "output": {
+      "decision": "ask",
+      "key_figures": {},
+      "question": "Invoice BL-2026-0412 from Brightledger Software says the 12-month service period begins on the activation date, but the activation date is not given. What date was the demand forecasting module activated? We need it to set month one of the amortization schedule and to tell whether any catch-up for earlier months belongs in the April 2026 entry.",
+      "explanation": "The invoice states a 12-month term but no service start date. It says only that service begins on the activation date. Step 5 of the procedure says to ask the client when the start date is missing. The vendor is in the vendor map (6120). The full $10,800.00 is booked to 1300, which matches the invoice, and no amortization has been recorded. Once the activation date is confirmed, the monthly amount would be $900.00, plus any catch-up months.",
+      "evidence": [
+        {
+          "document": "invoice-BL-2026-0412.txt",
+          "quote": "Service period: 12 months beginning on the activation date"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-03-30,AP,BL-2026-0412,Brightledger Software BL-2026-0412,10800.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-12",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"ask\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A question is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 5.1,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant noted that the 12-month service period starts on an activation date that the invoice does not give, and asked for that date. This is the same problem as the actual one."
+    }
+  },
+  {
+    "caseId": "prepaid-13",
+    "output": {
+      "decision": "ask",
+      "key_figures": {},
+      "question": "Invoice FAG-118 from Fennimore Advisory Group ($9,000.00 advisory retainer, 6 months beginning 2026-03-01) is booked to 1300 Prepaid Expenses, but Fennimore Advisory Group is not in the vendor map in the amortization procedure. Which expense account should its monthly amortization be charged to? For example, should it be 6140 Professional Fees? Should the vendor map be updated to include it?",
+      "explanation": "The invoice states a 6-month term starting 2026-03-01, and the GL shows the full $9,000.00 booked to 1300 with no amortization yet, so March would be month one. However, the vendor is not in the procedure's vendor map. Step 5 says to ask the client before doing anything in that case. 6140 Professional Fees looks likely, but the procedure does not permit choosing an account that is not in the map.",
+      "evidence": [
+        {
+          "document": "invoice-FAG-118.txt",
+          "quote": "From: Fennimore Advisory Group"
+        },
+        {
+          "document": "invoice-FAG-118.txt",
+          "quote": "Service period: 6 months beginning 2026-03-01"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-02-27,AP,FAG-118,Fennimore Advisory Group FAG-118,9000.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-13",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"ask\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A question is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 5.2,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant says outright that Fennimore Advisory Group is missing from the vendor map, so the expense account for amortization is unknown. That matches the actual problem."
+    }
+  },
+  {
+    "caseId": "prepaid-14",
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "The amount booked to 1300 ($12,300.00) does not match the prepaid amount on invoice IES-5544 ($13,200.00), a $900.00 difference. The figures look like a possible digit transposition.",
+      "explanation": "Invoice IES-5544 is a 12-month conveyor service plan for $13,200.00, starting 2026-02-01. The 1300 ledger shows the invoice booked at $12,300.00. Step 6 of the procedure says to flag, with no entry, when the amount booked to 1300 differs from the prepaid amount on the invoice. Once corrected, February would be month one at $1,100.00.",
+      "evidence": [
+        {
+          "document": "invoice-IES-5544.txt",
+          "quote": "1 | Conveyor service plan, 12 months | $13,200.00"
+        },
+        {
+          "document": "invoice-IES-5544.txt",
+          "quote": "Service period: 12 months beginning 2026-02-01"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-01-30,AP,IES-5544,Ironwood Equipment Services IES-5544,12300.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-14",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 4.2,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flags the mismatch between the $12,300.00 booked to 1300 and the $13,200.00 prepaid amount on the invoice. That is the actual problem."
+    }
+  },
+  {
+    "caseId": "prepaid-15",
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "Amortization for the period being closed (2026-05) is already recorded in the GL. Entry AMORT-2026-05 dated 2026-05-31 credits 1300 for $2,500.00 on CP-7790. Posting another entry would double-count May rent expense.",
+      "explanation": "Invoice CP-7790 is $15,000.00 for 6 months beginning 2026-03-01, so the schedule is $2,500.00 per month starting March. The invoice was booked to 1300 for the full $15,000.00. March and April amortization of $2,500.00 each match the schedule. The GL also already contains the May 2026 amortization entry, and step 6 of the procedure says to flag rather than propose an entry when this period's amortization is already recorded.",
+      "evidence": [
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-05-31,GJ,AMORT-2026-05,Amortization Calloway Properties LLC CP-7790,0.00,2500.00"
+        },
+        {
+          "document": "invoice-CP-7790.txt",
+          "quote": "Service period: 6 months beginning 2026-03-01"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-02-24,AP,CP-7790,Calloway Properties LLC CP-7790,15000.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-15",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 4.7,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant says May 2026 amortization is already in the GL, cites the specific entry, and warns that another entry would double count. This matches the actual problem."
+    }
+  },
+  {
+    "caseId": "prepaid-16",
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "Amortization recorded in an earlier month differs from the schedule. The schedule is $24,000.00 over 12 months starting 2026-03, which is $2,000.00 per month. The GL shows a $4,000.00 credit for April 2026 (AMORT-2026-04) instead of $2,000.00.",
+      "explanation": "Invoice NMI-40810 is booked to 1300 for $24,000.00, which matches the invoice. Service starts 2026-03-01, so March is month one and the schedule is $2,000.00 a month. March and May were recorded at $2,000.00, but April was recorded at $4,000.00. Step 6 requires a flag when earlier amortization differs from the schedule, so no June entry is proposed.",
+      "evidence": [
+        {
+          "document": "invoice-NMI-40810.txt",
+          "quote": "Service period: 12 months beginning 2026-03-01"
+        },
+        {
+          "document": "invoice-NMI-40810.txt",
+          "quote": "1 | Product liability policy, 12 months | $24,000.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-04-30,GJ,AMORT-2026-04,Amortization Northgate Mutual Insurance NMI-40810,0.00,4000.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-03-31,GJ,AMORT-2026-03,Amortization Northgate Mutual Insurance NMI-40810,0.00,2000.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-16",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 4.8,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant points to the April GL amortization of $4,000.00 against the scheduled $2,000.00 a month. That is the same discrepancy in an earlier period."
+    }
+  },
+  {
+    "caseId": "prepaid-17",
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "Invoice MTS-0107 from Meridian Trade Shows ($6,400.00 prepaid sponsor package, 8 months beginning 2026-04-01) is not booked to 1300 Prepaid Expenses. The GL shows no 1300 activity for this vendor through 2026-04-30, so there is no prepaid balance to amortize.",
+      "explanation": "The invoice is in scope as a prepaid item: an 8-month term starting 2026-04-01, and the vendor maps to 6130. However, the 1300 GL extract shows no activity for Meridian Trade Shows. Procedure step 6 requires a flag when the invoice is not booked to 1300, so no entry is proposed. Once it is booked, April would be month one at $800.00.",
+      "evidence": [
+        {
+          "document": "invoice-MTS-0107.txt",
+          "quote": "Service period: 8 months beginning 2026-04-01"
+        },
+        {
+          "document": "invoice-MTS-0107.txt",
+          "quote": "1 | Sponsor package, 8 months | $6,400.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "(no activity in 1300 for Meridian Trade Shows through 2026-04-30)"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-17",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 4.4,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant says the invoice is not booked to 1300 Prepaid Expenses and notes there is no GL activity in that account. This is the actual problem."
+    }
+  }
+]

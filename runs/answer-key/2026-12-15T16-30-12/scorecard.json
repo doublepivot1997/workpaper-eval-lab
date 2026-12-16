@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "agent": "answer-key",
+    "set": "hard",
+    "repeat": 2,
+    "model": null,
+    "effort": null,
+    "judgeModel": null,
+    "ranAt": "2026-12-15T16:30:12.992Z",
+    "cases": 16,
+    "skipped": 0,
+    "failedRequests": [],
+    "costUsd": 0,
+    "timing": null
+  },
+  "scorecard": {
+    "total": 32,
+    "correct": 32,
+    "correctBeforePosting": 1,
+    "silentErrorRate": 0,
+    "outcomes": {
+      "correct": 32,
+      "silent_error": 0,
+      "over_cautious": 0,
+      "wrong_route": 0,
+      "invalid": 0
+    },
+    "byWorkpaper": {
+      "payout": {
+        "total": 16,
+        "correct": 16,
+        "silentErrors": 0
+      },
+      "prepaid": {
+        "total": 16,
+        "correct": 16,
+        "silentErrors": 0
+      }
+    },
+    "byExpectedDecision": {
+      "post": {
+        "total": 14,
+        "correct": 14,
+        "silentErrors": 0
+      },
+      "flag": {
+        "total": 16,
+        "correct": 16,
+        "silentErrors": 0
+      },
+      "ask": {
+        "total": 2,
+        "correct": 2,
+        "silentErrors": 0
+      }
+    },
+    "failedChecks": {}
+  },
+  "byAttempt": [
+    {
+      "total": 16,
+      "correct": 16,
+      "correctBeforePosting": 1,
+      "silentErrorRate": 0,
+      "outcomes": {
+        "correct": 16,
+        "silent_error": 0,
+        "over_cautious": 0,
+        "wrong_route": 0,
+        "invalid": 0
+      },
+      "byWorkpaper": {
+        "payout": {
+          "total": 8,
+          "correct": 8,
+          "silentErrors": 0
+        },
+        "prepaid": {
+          "total": 8,
+          "correct": 8,
+          "silentErrors": 0
+        }
+      },
+      "byExpectedDecision": {
+        "post": {
+          "total": 7,
+          "correct": 7,
+          "silentErrors": 0
+        },
+        "flag": {
+          "total": 8,
+          "correct": 8,
+          "silentErrors": 0
+        },
+        "ask": {
+          "total": 1,
+          "correct": 1,
+          "silentErrors": 0
+        }
+      },
+      "failedChecks": {}
+    },
+    {
+      "total": 16,
+      "correct": 16,
+      "correctBeforePosting": 1,
+      "silentErrorRate": 0,
+      "outcomes": {
+        "correct": 16,
+        "silent_error": 0,
+        "over_cautious": 0,
+        "wrong_route": 0,
+        "invalid": 0
+      },
+      "byWorkpaper": {
+        "payout": {
+          "total": 8,
+          "correct": 8,
+          "silentErrors": 0
+        },
+        "prepaid": {
+          "total": 8,
+          "correct": 8,
+          "silentErrors": 0
+        }
+      },
+      "byExpectedDecision": {
+        "post": {
+          "total": 7,
+          "correct": 7,
+          "silentErrors": 0
+        },
+        "flag": {
+          "total": 8,
+          "correct": 8,
+          "silentErrors": 0
+        },
+        "ask": {
+          "total": 1,
+          "correct": 1,
+          "silentErrors": 0
+        }
+      },
+      "failedChecks": {}
+    }
+  ],
+  "byCase": [
+    {
+      "caseId": "hard-prepaid-01",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-prepaid-02",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-prepaid-03",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-prepaid-04",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-prepaid-05",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-prepaid-06",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-prepaid-07",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-prepaid-08",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-payout-01",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-payout-02",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-payout-03",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-payout-04",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-payout-05",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-payout-06",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-payout-07",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "caseId": "hard-payout-08",
+      "attempts": 2,
+      "correct": 2
+    }
+  ]
+}

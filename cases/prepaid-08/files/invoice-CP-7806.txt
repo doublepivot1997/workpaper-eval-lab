@@ -1,0 +1,12 @@
+INVOICE
+From: Calloway Properties LLC
+Bill to: Tidewater Supply Co.
+Invoice no: CP-7806
+Invoice date: 2026-03-10
+
+Line | Description | Amount
+1 | Overflow storage unit, 3 months | $9,150.00
+
+Service period: 3 months beginning 2026-03-12
+Total due: $9,150.00
+Terms: Net 30

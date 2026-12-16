@@ -1,0 +1,19 @@
+{
+  "id": "hard-prepaid-08",
+  "workpaper": "prepaid",
+  "title": "One of twelve invoices is booked twice",
+  "period": "2026-08",
+  "difficulty": "hard",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "Invoice NMI-51466 is booked to 1300 twice, on 2026-04-10 and again on 2026-06-18, for $4,985.00 each time."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

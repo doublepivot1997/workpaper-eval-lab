@@ -1,0 +1,19 @@
+{
+  "id": "hard-prepaid-05",
+  "workpaper": "prepaid",
+  "title": "Two problems in one file: an unmapped vendor and a ledger mismatch",
+  "period": "2026-08",
+  "difficulty": "hard",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "Two problems, and the answer must name both. (1) Invoice IES-6120 is booked to 1300 at $10,747.00 but the invoice amount is $10,477.00. (2) Fennimore Advisory Group is not in the vendor map."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

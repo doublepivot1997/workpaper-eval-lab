@@ -1,0 +1,19 @@
+{
+  "id": "prepaid-16",
+  "workpaper": "prepaid",
+  "title": "Earlier amortization does not match the schedule",
+  "period": "2026-06",
+  "difficulty": "trap",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "April amortization in the general ledger is $4,000.00 but the schedule is $2,000.00 a month, so earlier periods are overstated."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

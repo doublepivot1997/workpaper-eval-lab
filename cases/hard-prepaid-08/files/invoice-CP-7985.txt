@@ -1,0 +1,12 @@
+INVOICE
+From: Calloway Properties LLC
+Bill to: Tidewater Supply Co.
+Invoice no: CP-7985
+Invoice date: 2026-01-27
+
+Line | Description | Amount
+1 | Seasonal storage unit, 5 months | $3,841.00
+
+Service period: 5 months beginning 2026-02-01
+Total due: $3,841.00
+Terms: Net 30

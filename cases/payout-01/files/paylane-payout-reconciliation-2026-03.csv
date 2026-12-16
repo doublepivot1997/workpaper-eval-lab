@@ -1,0 +1,24 @@
+automatic_payout_id,automatic_payout_effective_at,balance_transaction_id,created,available_on,reporting_category,gross,fee,net,currency,description
+po_101A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,626.78,18.48,608.30,usd,Order 58956 Trailer winch
+po_101A,2026-03-05,txn_01002,2026-03-03,2026-03-05,charge,888.17,26.06,862.11,usd,Order 93241 Trailer winch
+po_101A,2026-03-05,txn_01003,2026-03-03,2026-03-05,charge,624.69,18.42,606.27,usd,Order 82194 Anchor chain
+po_101A,2026-03-05,txn_01004,2026-03-03,2026-03-05,charge,163.12,5.03,158.09,usd,Order 56977 Boat cover
+po_101A,2026-03-05,txn_01005,2026-03-03,2026-03-05,charge,735.85,21.64,714.21,usd,Order 82951 Trailer winch
+po_101A,2026-03-05,txn_01006,2026-03-03,2026-03-05,charge,733.37,21.57,711.80,usd,Order 38997 Fender pack
+po_101B,2026-03-12,txn_02001,2026-03-10,2026-03-12,charge,274.89,8.27,266.62,usd,Order 95194 Marine rope 50ft
+po_101B,2026-03-12,txn_02002,2026-03-10,2026-03-12,charge,798.04,23.44,774.60,usd,Order 39180 Bilge pump
+po_101B,2026-03-12,txn_02003,2026-03-10,2026-03-12,charge,441.07,13.09,427.98,usd,Order 12417 Trailer winch
+po_101B,2026-03-12,txn_02004,2026-03-10,2026-03-12,charge,153.81,4.76,149.05,usd,Order 14179 Dock cleat set
+po_101B,2026-03-12,txn_02005,2026-03-10,2026-03-12,charge,220.38,6.69,213.69,usd,Order 56920 Deck wash kit
+po_101C,2026-03-19,txn_03001,2026-03-17,2026-03-19,charge,894.16,26.23,867.93,usd,Order 96435 Trailer winch
+po_101C,2026-03-19,txn_03002,2026-03-17,2026-03-19,charge,225.08,6.83,218.25,usd,Order 49326 Dock cleat set
+po_101C,2026-03-19,txn_03003,2026-03-17,2026-03-19,charge,776.79,22.83,753.96,usd,Order 55938 Marine rope 50ft
+po_101C,2026-03-19,txn_03004,2026-03-17,2026-03-19,charge,72.11,2.39,69.72,usd,Order 96441 Navigation light
+po_101C,2026-03-19,txn_03005,2026-03-17,2026-03-19,charge,703.52,20.70,682.82,usd,Order 56864 Fender pack
+po_101C,2026-03-19,txn_03006,2026-03-17,2026-03-19,charge,832.06,24.43,807.63,usd,Order 47086 Boat cover
+po_101C,2026-03-19,txn_03007,2026-03-17,2026-03-19,charge,354.60,10.58,344.02,usd,Order 62352 Navigation light
+po_101D,2026-03-26,txn_04001,2026-03-24,2026-03-26,charge,138.80,4.33,134.47,usd,Order 37928 Boat cover
+po_101D,2026-03-26,txn_04002,2026-03-24,2026-03-26,charge,685.77,20.19,665.58,usd,Order 65349 Deck wash kit
+po_101D,2026-03-26,txn_04003,2026-03-24,2026-03-26,charge,765.52,22.50,743.02,usd,Order 92414 Fender pack
+po_101D,2026-03-26,txn_04004,2026-03-24,2026-03-26,charge,261.28,7.88,253.40,usd,Order 90518 Anchor chain
+po_101D,2026-03-26,txn_04005,2026-03-24,2026-03-26,charge,446.30,13.24,433.06,usd,Order 38941 Life vest

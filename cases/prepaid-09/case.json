@@ -1,0 +1,43 @@
+{
+  "id": "prepaid-09",
+  "workpaper": "prepaid",
+  "title": "Invoice booked late, three months to catch up",
+  "period": "2026-06",
+  "difficulty": "tricky",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "post",
+    "entry": {
+      "date": "2026-06-30",
+      "memo": "Prepaid amortization 2026-06 - Meridian Trade Shows MTS-0093",
+      "lines": [
+        {
+          "account": "6130",
+          "debit": 180000,
+          "credit": 0
+        },
+        {
+          "account": "1300",
+          "debit": 0,
+          "credit": 180000
+        }
+      ]
+    },
+    "keyFigures": {
+      "period_amortization": 180000,
+      "ending_prepaid_balance": 540000
+    }
+  },
+  "validation": {
+    "status": "derived",
+    "note": "Straight-line pattern is source-validated. The catch-up rule comes from the procedure.",
+    "citation": {
+      "title": "OpenStax, Principles of Accounting, Volume 1: Financial Accounting (Franklin, Graybeal, Cooper)",
+      "section": "4.2, Prepaid Expenses: $4,500 insurance policy covering six months",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/4-2-discuss-the-adjustment-process-and-illustrate-common-types-of-adjusting-entries"
+    }
+  }
+}

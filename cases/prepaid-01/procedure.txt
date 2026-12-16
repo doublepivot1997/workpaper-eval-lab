@@ -1,0 +1,20 @@
+PREPAID EXPENSE AMORTIZATION PROCEDURE - Tidewater Supply Co.
+
+1. Scope: at each month-end close, record this month's amortization for the prepaid item in the file. Only invoice lines with a stated service term are prepaid. One-time fees on the same invoice are expensed by Accounts Payable on receipt and are not part of the schedule.
+2. Method: straight-line by month. Divide the prepaid amount equally over the number of months in the term stated on the invoice. If service starts on or before the 15th, the start month is month one. If it starts after the 15th, month one is the following month. Round each month down to the cent; the final month takes the remainder.
+3. Entry: one journal entry dated the last day of the period being closed. Debit the vendor's expense account from the vendor map. Credit 1300 Prepaid Expenses.
+4. Late booking: if the general ledger shows the invoice booked to 1300 but no amortization entries at all, and earlier months of the term have passed, include those months in this period's entry as a catch-up.
+5. Ask the client before doing anything (decision "ask") if:
+   - the invoice does not state the service start date or the length of the term, or
+   - the vendor is not in the vendor map.
+6. Flag for the reviewer and do not propose an entry (decision "flag") if:
+   - the invoice is not booked to 1300 in the general ledger,
+   - the amount booked to 1300 differs from the prepaid amount on the invoice,
+   - amortization for this period is already recorded, or
+   - amortization recorded in earlier months differs from the schedule (other than the late-booking case in step 4).
+7. Vendor map (vendor: expense account):
+   - Northgate Mutual Insurance: 6100
+   - Calloway Properties LLC: 6110
+   - Brightledger Software: 6120
+   - Meridian Trade Shows: 6130
+   - Ironwood Equipment Services: 6150

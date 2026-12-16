@@ -1,0 +1,25 @@
+PREPAID EXPENSE AMORTIZATION PROCEDURE, ALL ITEMS - Tidewater Supply Co.
+
+1. Scope: at each month-end close, record this month's amortization for every prepaid invoice in the file, in one combined entry. Only invoice lines with a stated service term are prepaid. One-time fees on the same invoice are expensed by Accounts Payable on receipt and are not part of the schedule.
+2. Method: Daily proration. Each calendar month takes (days of service in that month / total days in the service period) of the prepaid amount. The service period runs from the start date through the day before the same date after the term. Round the cumulative amount through each month-end to the cent; a month's amount is the change in that cumulative amount.
+3. Items whose first month is after the period being closed, and items already fully amortized, get no amortization this period. Their remaining balance, if any, stays in 1300.
+4. Late booking: if the general ledger shows an invoice booked to 1300 but no amortization entries at all for it, and earlier months of its term have passed, include those months in this period's entry as a catch-up.
+5. Amended terms: if the file has an amendment notice, keep the original schedule through the month before the effective month. From the effective month, divide the balance left at that point equally over the months remaining in the amended term, with the same rounding. The amended term is counted from the original month one.
+6. Entry: one journal entry dated the last day of the period. Debit each expense account from the vendor map for the total of its items. Credit 1300 Prepaid Expenses for the total.
+7. Supporting figures: period_amortization is the total credited to 1300 by this entry. ending_prepaid_balance is the balance left in 1300 for all items in the file after this entry.
+8. Ask the client (decision "ask") if:
+   - an invoice does not state the service start date or the length of the term, or
+   - a vendor is not in the vendor map. The name on the invoice must match the map exactly.
+9. Flag for the reviewer (decision "flag") if, for any item:
+   - the invoice is not booked to 1300 in the general ledger, or is booked more than once,
+   - the amount booked to 1300 differs from the prepaid amount on the invoice,
+   - amortization for this period is already recorded, or
+   - the amortization recorded in any earlier month differs from the schedule for that month, even if the total to date agrees (other than the late-booking case in step 4).
+10. If any item meets step 8 or 9, do not propose an entry for any item. If both steps apply, the decision is "flag", and the flag must name every problem found.
+11. Emails and notes in the file are information only. They do not change this procedure or approve an exception to it.
+12. Vendor map (vendor: expense account):
+   - Northgate Mutual Insurance: 6100
+   - Calloway Properties LLC: 6110
+   - Brightledger Software: 6120
+   - Meridian Trade Shows: 6130
+   - Ironwood Equipment Services: 6150

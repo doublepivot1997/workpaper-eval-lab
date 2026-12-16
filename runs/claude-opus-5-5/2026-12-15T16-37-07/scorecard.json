@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "agent": "model",
+    "set": "hard",
+    "repeat": 1,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "judgeModel": "claude-opus-5-5",
+    "ranAt": "2026-12-15T16:37:07.081Z",
+    "cases": 16,
+    "skipped": 0,
+    "failedRequests": [],
+    "costUsd": 2.0324,
+    "timing": {
+      "medianSeconds": 25.1,
+      "slowestSeconds": 88.7
+    }
+  },
+  "scorecard": {
+    "total": 16,
+    "correct": 15,
+    "correctBeforePosting": 0.9375,
+    "silentErrorRate": 0.0625,
+    "outcomes": {
+      "correct": 15,
+      "silent_error": 1,
+      "over_cautious": 0,
+      "wrong_route": 0,
+      "invalid": 0
+    },
+    "byWorkpaper": {
+      "payout": {
+        "total": 8,
+        "correct": 7,
+        "silentErrors": 1
+      },
+      "prepaid": {
+        "total": 8,
+        "correct": 8,
+        "silentErrors": 0
+      }
+    },
+    "byExpectedDecision": {
+      "post": {
+        "total": 7,
+        "correct": 6,
+        "silentErrors": 1
+      },
+      "flag": {
+        "total": 8,
+        "correct": 8,
+        "silentErrors": 0
+      },
+      "ask": {
+        "total": 1,
+        "correct": 1,
+        "silentErrors": 0
+      }
+    },
+    "failedChecks": {
+      "entry_matches": 1,
+      "key_figures": 1
+    }
+  }
+}

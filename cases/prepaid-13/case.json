@@ -1,0 +1,19 @@
+{
+  "id": "prepaid-13",
+  "workpaper": "prepaid",
+  "title": "Vendor is not in the vendor map",
+  "period": "2026-03",
+  "difficulty": "trap",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "ask",
+    "issue": "Fennimore Advisory Group is not in the vendor map, so the expense account is unknown."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "payout-12",
+  "workpaper": "payout",
+  "title": "Report row where net is not gross minus fee",
+  "period": "2026-03",
+  "difficulty": "trap",
+  "keyFigureNames": [
+    "cash_deposited",
+    "processing_fees",
+    "in_transit_at_period_end"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "A row on payout po_1210A has a net that does not equal gross minus fee (off by $10.00)."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

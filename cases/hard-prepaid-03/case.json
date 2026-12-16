@@ -1,0 +1,58 @@
+{
+  "id": "hard-prepaid-03",
+  "workpaper": "prepaid",
+  "title": "Ten invoices on daily proration",
+  "period": "2026-08",
+  "difficulty": "hard",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "post",
+    "entry": {
+      "date": "2026-08-31",
+      "memo": "Prepaid amortization 2026-08, 10 items",
+      "lines": [
+        {
+          "account": "6100",
+          "debit": 344011,
+          "credit": 0
+        },
+        {
+          "account": "6110",
+          "debit": 376549,
+          "credit": 0
+        },
+        {
+          "account": "6120",
+          "debit": 310706,
+          "credit": 0
+        },
+        {
+          "account": "6130",
+          "debit": 70154,
+          "credit": 0
+        },
+        {
+          "account": "6150",
+          "debit": 168313,
+          "credit": 0
+        },
+        {
+          "account": "1300",
+          "debit": 0,
+          "credit": 1269733
+        }
+      ]
+    },
+    "keyFigures": {
+      "period_amortization": 1269733,
+      "ending_prepaid_balance": 6849976
+    }
+  },
+  "validation": {
+    "status": "derived",
+    "note": "Daily proration is this client's written method. No published example was used for it."
+  }
+}

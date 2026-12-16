@@ -1,0 +1,12 @@
+INVOICE
+From: Northgate Mutual Insurance
+Bill to: Tidewater Supply Co.
+Invoice no: NMI-40377
+Invoice date: 2026-01-05
+
+Line | Description | Amount
+1 | Cyber liability policy, 6 months | $4,500.00
+
+Service period: 6 months beginning 2026-01-01
+Total due: $4,500.00
+Terms: Net 30

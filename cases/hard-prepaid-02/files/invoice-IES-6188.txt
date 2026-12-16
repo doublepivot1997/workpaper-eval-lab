@@ -1,0 +1,12 @@
+INVOICE
+From: Ironwood Equipment Services
+Bill to: Tidewater Supply Co.
+Invoice no: IES-6188
+Invoice date: 2026-03-17
+
+Line | Description | Amount
+1 | Conveyor service plan, 11 months | $8,624.00
+
+Service period: 11 months beginning 2026-03-20
+Total due: $8,624.00
+Terms: Net 30

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How the accounting agent works</title>
+<meta name="claude:search" content="A plain-language flow diagram of an AI accounting agent: the files it gets, the steps it takes, how it decides, what it hands back, and how the result is checked. Each step opens to show real figures, files and answers from one test. Also an explainer, flowchart or walkthrough of an AI agent.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap">
+<style>
+/* One vertical flow on ledger paper. Colour says who does the step: agent, code or person. Red marks a mistake only. */
+:root{color-scheme:light;--paper:#FCFDFB;--card:#FFFFFF;--ledger:#EAF2E7;--rule:#C3D4C0;--ink:#14241B;--soft:#4C5F53;--agent:#1F5A3C;--code:#2C5480;--person:#80500F;--on:#FFFFFF;--red:#B3261E;--font:'Libre Franklin','Helvetica Neue',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#111814;--card:#18221C;--ledger:#1E2B23;--rule:#3A4B40;--ink:#EAF2EC;--soft:#A9BAAF;--agent:#8ED1AC;--code:#9CC3EE;--person:#E6BC7C;--on:#111814;--red:#FF9A90}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#111814;--card:#18221C;--ledger:#1E2B23;--rule:#3A4B40;--ink:#EAF2EC;--soft:#A9BAAF;--agent:#8ED1AC;--code:#9CC3EE;--person:#E6BC7C;--on:#111814;--red:#FF9A90}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--font)}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}ul,ol{padding-left:20px}li+li{margin-top:6px}
+h1,h2{text-wrap:balance}
+main{max-width:920px;margin:0 auto;padding:40px 24px 72px}
+header{display:flex;flex-direction:column;gap:14px;margin-bottom:26px}
+h1{font-size:42px;line-height:1.08;font-weight:800;letter-spacing:-.025em}
+header p{max-width:62ch;color:var(--soft);font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;font-size:15px;color:var(--soft);margin-bottom:18px}
+.bar button{margin-left:auto;font:600 15px var(--font);color:var(--ink);background:none;border:1px solid var(--ink);border-radius:4px;padding:9px 14px;cursor:pointer}
+.who{display:inline-block;font-size:13px;font-weight:700;line-height:1;padding:5px 8px;border-radius:3px;color:var(--on);white-space:nowrap}
+.a{background:var(--agent)}.c{background:var(--code)}.p{background:var(--person)}.i{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+details.step{border:1px solid var(--rule);border-radius:6px;background:var(--card)}
+details.step[open]{border-color:var(--ink)}
+details.step>summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible,button:focus-visible,pre:focus-visible{outline:3px solid var(--code);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+h2{font-size:21px;font-weight:700;line-height:1.25}
+.sub{color:var(--soft);font-size:16px}
+.more{grid-column:2;grid-row:1/span 2;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.more::after{content:"Show details"}details[open]>summary .more::after{content:"Hide details"}
+.body{border-top:1px solid var(--rule);padding:20px;display:flex;flex-direction:column;gap:18px;font-size:16px}
+.body h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.flow{display:flex;align-items:center;gap:12px;min-height:50px;padding-left:34px;font-size:15px;color:var(--soft)}
+.flow svg{flex:none;color:var(--ink)}
+.pair{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);align-items:center;margin-top:12px}
+.pair>div{background:var(--ledger);border-radius:4px;padding:12px 14px;font-size:15px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;height:100%}
+.pair ul{list-style:none;padding:0 10px;font-size:14px;text-align:center;line-height:1.3}
+.pair .r::after{content:"\2192";display:block;font-size:20px;line-height:1}.pair .l::before{content:"\2190";display:block;font-size:20px;line-height:1}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.branch{display:flex;flex-direction:column}
+.branch .why{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;text-align:center;font-size:15px;color:var(--soft);padding:12px 6px 6px;min-height:94px}
+.branch .why svg{color:var(--ink)}
+.three details.step>summary{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;min-height:190px}
+.three .more{margin-top:auto}.three .body{padding:16px}
+.three .here{border:2px solid var(--agent)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);font-weight:400}
+th{font-size:14px;color:var(--soft);font-weight:500}td:first-child{font-weight:600}
+.n{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:400}
+.scroll{overflow-x:auto}
+.note{background:var(--ledger);border-radius:4px;padding:12px 14px}
+.bad{color:var(--red);font-weight:700}
+.raws{display:flex;flex-direction:column;gap:8px}
+.raw summary{cursor:pointer;font-weight:600;font-size:15px;padding:4px 0}
+pre{margin:6px 0 0;max-height:320px;overflow:auto;background:var(--ledger);padding:12px 14px;border-radius:4px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.out{margin-top:52px;display:flex;flex-direction:column;gap:14px}
+.out>h2{font-size:28px;letter-spacing:-.02em}.out>p{max-width:64ch;color:var(--soft)}
+dl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px 18px}dt{font-weight:600}
+@media (max-width:720px){main{padding:26px 16px 56px}h1{font-size:34px}.three,.pair{grid-template-columns:minmax(0,1fr)}.pair{gap:10px}.pair ul{display:flex;justify-content:space-around;gap:10px}.pair .r::after{content:"\2193"}.pair .l::before{content:"\2191"}.three details.step>summary,.branch .why{min-height:0}details.step>summary{grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 16px}.more{grid-column:1;grid-row:auto}.bar button{margin-left:0}.flow{padding-left:16px}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:10px}.body{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>How the agent turns files into a decision</h1>
+<p>Follow one real test from top to bottom: recording a month of card payments for a made-up shop, Tidewater Supply. The agent took 21 seconds. Open any step to see what happened inside it.</p>
+</header>
+<div class="bar"><span>Who does each step:</span><span class="who a">Agent</span><span class="who c">Code</span><span class="who p">Person</span><button type="button" id="all">Open every step</button></div>
+
+<details class="step"><summary><div class="top"><span class="who i">Input</span><h2>1. The files go in</h2></div><p class="sub">Three files, the company's written rules, and its list of accounts.</p><span class="more"></span></summary>
+<div class="body">
+<div class="scroll"><table><thead><tr><th scope="col">What it gets</th><th scope="col">What that is</th><th scope="col">Why it needs it</th></tr></thead><tbody>
+<tr><td>Payout report</td><td>299 card sales, refunds and disputes, from the card company</td><td>Shows what the shop should have been paid, and the fees</td></tr>
+<tr><td>Bank statement</td><td>Money that really arrived in August</td><td>Shows what the shop was paid</td></tr>
+<tr><td>Last month's unfinished payouts</td><td>One July payment that hadn't arrived yet</td><td>Explains a deposit that isn't on August's report</td></tr>
+<tr><td>Written rules</td><td>The company's own steps for this job</td><td>Says what to record, when to ask and when to flag</td></tr>
+<tr><td>List of accounts</td><td>The labels money can be recorded under</td><td>The entry may only use these</td></tr>
+</tbody></table></div>
+<div><h3>Its standing instructions</h3><p>Follow the company's rules exactly. A wrong entry does more harm than a question, so compare the files before proposing one. But don't stop on a file that's clean.</p></div>
+<div><h3>What it doesn't get</h3><p>The right answer, the internet, or access to anyone's real books. It also has no memory of other tests. The exception is our six-month test, where it got the notes it had written the month before.</p></div>
+<div class="raws"><details class="raw"><summary>Open the payout report (299 rows)</summary><pre tabindex="0">automatic_payout_id,automatic_payout_effective_at,balance_transaction_id,created,available_on,reporting_category,gross,fee,net,currency,description
+po_MLG3QS,2026-08-03,txn_01001,2026-08-01,2026-08-03,charge,697.13,20.52,676.61,usd,Order 70902 Life vest
+po_MLG3QS,2026-08-03,txn_01002,2026-08-01,2026-08-03,charge,565.65,16.70,548.95,usd,Order 76501 Anchor chain
+po_MLG3QS,2026-08-03,txn_01003,2026-08-01,2026-08-03,charge,647.05,19.06,627.99,usd,Order 65716 Bilge pump
+po_MLG3QS,2026-08-03,txn_01004,2026-08-01,2026-08-03,charge,368.26,10.98,357.28,usd,Order 47304 Life vest
+po_MLG3QS,2026-08-03,txn_01005,2026-08-01,2026-08-03,charge,854.29,25.07,829.22,usd,Order 76738 Dock cleat set
+po_MLG3QS,2026-08-03,txn_01006,2026-08-01,2026-08-03,charge,554.00,16.37,537.63,usd,Order 60357 Fender pack
+po_MLG3QS,2026-08-03,txn_01007,2026-08-01,2026-08-03,charge,431.95,12.83,419.12,usd,Order 37073 Deck wash kit
+po_MLG3QS,2026-08-03,txn_01008,2026-08-01,2026-08-03,charge,375.11,11.18,363.93,usd,Order 77408 Life vest
+po_MLG3QS,2026-08-03,txn_01009,2026-08-01,2026-08-03,charge,625.83,18.45,607.38,usd,Order 46422 Anchor chain
+po_MLG3QS,2026-08-03,txn_01010,2026-08-01,2026-08-03,charge,651.98,19.21,632.77,usd,Order 90115 Deck wash kit
+po_MLG3QS,2026-08-03,txn_01011,2026-08-01,2026-08-03,charge,871.49,25.57,845.92,usd,Order 66811 Fender pack
+po_MLG3QS,2026-08-03,txn_01012,2026-08-01,2026-08-03,charge,366.10,10.92,355.18,usd,Order 40374 Fender pack
+po_MLG3QS,2026-08-03,txn_01013,2026-08-01,2026-08-03,charge,750.36,22.06,728.30,usd,Order 72835 Boat cover
+po_MLG3QS,2026-08-03,txn_01014,2026-08-01,2026-08-03,charge,748.26,22.00,726.26,usd,Order 93196 Anchor chain
+po_M5FZVS,2026-08-04,txn_02001,2026-08-02,2026-08-04,charge,818.66,24.04,794.62,usd,Order 55612 Dock cleat set
+po_M5FZVS,2026-08-04,txn_02002,2026-08-02,2026-08-04,charge,458.43,13.59,444.84,usd,Order 90853 Dock cleat set
+po_M5FZVS,2026-08-04,txn_02003,2026-08-02,2026-08-04,charge,778.07,22.86,755.21,usd,Order 68796 Trailer winch
+po_M5FZVS,2026-08-04,txn_02004,2026-08-02,2026-08-04,charge,155.75,4.82,150.93,usd,Order 57182 Bilge pump
+po_M5FZVS,2026-08-04,txn_02005,2026-08-02,2026-08-04,charge,65.20,2.19,63.01,usd,Order 13646 Anchor chain
+po_M5FZVS,2026-08-04,txn_02006,2026-08-02,2026-08-04,charge,48.79,1.71,47.08,usd,Order 21004 Deck wash kit
+po_M5FZVS,2026-08-04,txn_02007,2026-08-02,2026-08-04,charge,510.02,15.09,494.93,usd,Order 70073 Trailer winch
+po_M5FZVS,2026-08-04,txn_02008,2026-08-02,2026-08-04,charge,285.23,8.57,276.66,usd,Order 28709 Marine rope 50ft
+po_M5FZVS,2026-08-04,txn_02009,2026-08-02,2026-08-04,charge,855.88,25.12,830.76,usd,Order 65242 Bilge pump
+po_M5FZVS,2026-08-04,txn_02010,2026-08-02,2026-08-04,charge,269.92,8.13,261.79,usd,Order 92287 Fender pack
+po_M5FZVS,2026-08-04,txn_02011,2026-08-02,2026-08-04,charge,248.09,7.49,240.60,usd,Order 49977 Navigation light
+po_M5FZVS,2026-08-04,txn_02012,2026-08-02,2026-08-04,charge,645.03,19.01,626.02,usd,Order 19943 Navigation light
+po_M5FZVS,2026-08-04,txn_02013,2026-08-02,2026-08-04,charge,828.40,24.32,804.08,usd,Order 48829 Deck wash kit
+po_M5FZVS,2026-08-04,txn_02014,2026-08-02,2026-08-04,charge,503.49,14.90,488.59,usd,Order 31297 Deck wash kit
+po_KJUHJC,2026-08-05,txn_03001,2026-08-03,2026-08-05,charge,812.40,23.86,788.54,usd,Order 49523 Navigation light
+po_KJUHJC,2026-08-05,txn_03002,2026-08-03,2026-08-05,charge,445.13,13.21,431.92,usd,Order 27330 Marine rope 50ft
+po_KJUHJC,2026-08-05,txn_03003,2026-08-03,2026-08-05,charge,485.38,14.38,471.00,usd,Order 58574 Deck wash kit
+po_KJUHJC,2026-08-05,txn_03004,2026-08-03,2026-08-05,charge,265.42,8.00,257.42,usd,Order 65097 Life vest
+po_KJUHJC,2026-08-05,txn_03005,2026-08-03,2026-08-05,charge,113.17,3.58,109.59,usd,Order 75697 Fender pack
+po_KJUHJC,2026-08-05,txn_03006,2026-08-03,2026-08-05,refund,-214.50,0.00,-214.50,usd,Refund order 40718
+po_KJUHJC,2026-08-05,txn_03007,2026-08-03,2026-08-05,charge,743.02,21.85,721.17,usd,Order 69791 Navigation light
+po_KJUHJC,2026-08-05,txn_03008,2026-08-03,2026-08-05,charge,829.87,24.37,805.50,usd,Order 30611 Marine rope 50ft
+po_KJUHJC,2026-08-05,txn_03009,2026-08-03,2026-08-05,charge,809.82,23.78,786.04,usd,Order 39029 Life vest
+po_KJUHJC,2026-08-05,txn_03010,2026-08-03,2026-08-05,charge,577.65,17.05,560.60,usd,Order 45993 Dock cleat set
+po_KJUHJC,2026-08-05,txn_03011,2026-08-03,2026-08-05,charge,759.78,22.33,737.45,usd,Order 82026 Fender pack
+po_KJUHJC,2026-08-05,txn_03012,2026-08-03,2026-08-05,charge,174.53,5.36,169.17,usd,Order 71069 Deck wash kit
+po_KJUHJC,2026-08-05,txn_03013,2026-08-03,2026-08-05,charge,34.33,1.30,33.03,usd,Order 39580 Navigation light
+po_KJUHJC,2026-08-05,txn_03014,2026-08-03,2026-08-05,charge,746.06,21.94,724.12,usd,Order 84462 Life vest
+po_KJUHJC,2026-08-05,txn_03015,2026-08-03,2026-08-05,charge,347.67,10.38,337.29,usd,Order 54368 Life vest
+po_V3QUZG,2026-08-06,txn_04001,2026-08-04,2026-08-06,charge,328.30,9.82,318.48,usd,Order 26916 Navigation light
+po_V3QUZG,2026-08-06,txn_04002,2026-08-04,2026-08-06,charge,868.00,25.47,842.53,usd,Order 21972 Fender pack
+po_V3QUZG,2026-08-06,txn_04003,2026-08-04,2026-08-06,charge,243.87,7.37,236.50,usd,Order 88583 Dock cleat set
+po_V3QUZG,2026-08-06,txn_04004,2026-08-04,2026-08-06,charge,115.10,3.64,111.46,usd,Order 10425 Trailer winch
+po_V3QUZG,2026-08-06,txn_04005,2026-08-04,2026-08-06,charge,26.02,1.05,24.97,usd,Order 29570 Bilge pump
+po_V3QUZG,2026-08-06,txn_04006,2026-08-04,2026-08-06,charge,48.96,1.72,47.24,usd,Order 77718 Trailer winch
+po_V3QUZG,2026-08-06,txn_04007,2026-08-04,2026-08-06,charge,649.00,19.12,629.88,usd,Order 33316 Deck wash kit
+po_V3QUZG,2026-08-06,txn_04008,2026-08-04,2026-08-06,charge,798.34,23.45,774.89,usd,Order 88222 Marine rope 50ft
+po_V3QUZG,2026-08-06,txn_04009,2026-08-04,2026-08-06,charge,856.32,25.13,831.19,usd,Order 32583 Life vest
+po_V3QUZG,2026-08-06,txn_04010,2026-08-04,2026-08-06,charge,670.21,19.74,650.47,usd,Order 35880 Life vest
+po_V3QUZG,2026-08-06,txn_04011,2026-08-04,2026-08-06,charge,873.56,25.63,847.93,usd,Order 46971 Dock cleat set
+po_V3QUZG,2026-08-06,txn_04012,2026-08-04,2026-08-06,charge,500.08,14.80,485.28,usd,Order 41966 Fender pack
+po_V3QUZG,2026-08-06,txn_04013,2026-08-04,2026-08-06,charge,329.61,9.86,319.75,usd,Order 83431 Trailer winch
+po_V3QUZG,2026-08-06,txn_04014,2026-08-04,2026-08-06,charge,833.57,24.47,809.10,usd,Order 39637 Fender pack
+po_FT3C3U,2026-08-07,txn_05001,2026-08-05,2026-08-07,charge,177.04,5.43,171.61,usd,Order 67795 Anchor chain
+po_FT3C3U,2026-08-07,txn_05002,2026-08-05,2026-08-07,charge,131.33,4.11,127.22,usd,Order 17075 Deck wash kit
+po_FT3C3U,2026-08-07,txn_05003,2026-08-05,2026-08-07,charge,379.58,11.31,368.27,usd,Order 13413 Boat cover
+po_FT3C3U,2026-08-07,txn_05004,2026-08-05,2026-08-07,charge,301.46,9.04,292.42,usd,Order 70826 Dock cleat set
+po_FT3C3U,2026-08-07,txn_05005,2026-08-05,2026-08-07,charge,402.80,11.98,390.82,usd,Order 42223 Navigation light
+po_FT3C3U,2026-08-07,txn_05006,2026-08-05,2026-08-07,charge,28.33,1.12,27.21,usd,Order 86518 Marine rope 50ft
+po_FT3C3U,2026-08-07,txn_05007,2026-08-05,2026-08-07,charge,645.48,19.02,626.46,usd,Order 19133 Marine rope 50ft
+po_FT3C3U,2026-08-07,txn_05008,2026-08-05,2026-08-07,charge,697.53,20.53,677.00,usd,Order 83234 Fender pack
+po_FT3C3U,2026-08-07,txn_05009,2026-08-05,2026-08-07,charge,634.93,18.71,616.22,usd,Order 61876 Life vest
+po_FT3C3U,2026-08-07,txn_05010,2026-08-05,2026-08-07,charge,81.07,2.65,78.42,usd,Order 34832 Fender pack
+po_FT3C3U,2026-08-07,txn_05011,2026-08-05,2026-08-07,charge,277.89,8.36,269.53,usd,Order 99424 Bilge pump
+po_FT3C3U,2026-08-07,txn_05012,2026-08-05,2026-08-07,charge,364.67,10.88,353.79,usd,Order 48914 Anchor chain
+po_FT3C3U,2026-08-07,txn_05013,2026-08-05,2026-08-07,charge,850.42,24.96,825.46,usd,Order 81660 Life vest
+po_FT3C3U,2026-08-07,txn_05014,2026-08-05,2026-08-07,charge,731.34,21.51,709.83,usd,Order 31916 Life vest
+po_PJT2HC,2026-08-10,txn_06001,2026-08-08,2026-08-10,charge,691.30,20.35,670.95,usd,Order 72300 Deck wash kit
+po_PJT2HC,2026-08-10,txn_06002,2026-08-08,2026-08-10,charge,459.03,13.61,445.42,usd,Order 71038 Anchor chain
+po_PJT2HC,2026-08-10,txn_06003,2026-08-08,2026-08-10,charge,464.39,13.77,450.62,usd,Order 70705 Deck wash kit
+po_PJT2HC,2026-08-10,txn_06004,2026-08-08,2026-08-10,charge,269.70,8.12,261.58,usd,Order 61845 Navigation light
+po_PJT2HC,2026-08-10,txn_06005,2026-08-08,2026-08-10,charge,415.55,12.35,403.20,usd,Order 70050 Anchor chain
+po_PJT2HC,2026-08-10,txn_06006,2026-08-08,2026-08-10,charge,395.81,11.78,384.03,usd,Order 40726 Boat cover
+po_PJT2HC,2026-08-10,txn_06007,2026-08-08,2026-08-10,charge,466.91,13.84,453.07,usd,Order 95343 Bilge pump
+po_PJT2HC,2026-08-10,txn_06008,2026-08-08,2026-08-10,charge,174.30,5.35,168.95,usd,Order 34728 Anchor chain
+po_PJT2HC,2026-08-10,txn_06009,2026-08-08,2026-08-10,charge,476.58,14.12,462.46,usd,Order 74115 Bilge pump
+po_PJT2HC,2026-08-10,txn_06010,2026-08-08,2026-08-10,charge,829.30,24.35,804.95,usd,Order 82262 Deck wash kit
+po_PJT2HC,2026-08-10,txn_06011,2026-08-08,2026-08-10,charge,157.04,4.85,152.19,usd,Order 46635 Dock cleat set
+po_PJT2HC,2026-08-10,txn_06012,2026-08-08,2026-08-10,charge,389.02,11.58,377.44,usd,Order 12530 Anchor chain
+po_PJT2HC,2026-08-10,txn_06013,2026-08-08,2026-08-10,charge,522.59,15.46,507.13,usd,Order 22918 Anchor chain
+po_PJT2HC,2026-08-10,txn_06014,2026-08-08,2026-08-10,charge,722.26,21.25,701.01,usd,Order 20184 Life vest
+po_8TFFE2,2026-08-11,txn_07001,2026-08-09,2026-08-11,charge,332.04,9.93,322.11,usd,Order 78306 Anchor chain
+po_8TFFE2,2026-08-11,txn_07002,2026-08-09,2026-08-11,charge,632.75,18.65,614.10,usd,Order 30534 Boat cover
+po_8TFFE2,2026-08-11,txn_07003,2026-08-09,2026-08-11,charge,26.14,1.06,25.08,usd,Order 68977 Trailer winch
+po_8TFFE2,2026-08-11,txn_07004,2026-08-09,2026-08-11,charge,646.32,19.04,627.28,usd,Order 19994 Anchor chain
+po_8TFFE2,2026-08-11,txn_07005,2026-08-09,2026-08-11,charge,361.97,10.80,351.17,usd,Order 24736 Bilge pump
+po_8TFFE2,2026-08-11,txn_07006,2026-08-09,2026-08-11,charge,164.73,5.08,159.65,usd,Order 33299 Marine rope 50ft
+po_8TFFE2,2026-08-11,txn_07007,2026-08-09,2026-08-11,charge,130.96,4.10,126.86,usd,Order 94389 Marine rope 50ft
+po_8TFFE2,2026-08-11,txn_07008,2026-08-09,2026-08-11,charge,283.54,8.52,275.02,usd,Order 20671 Deck wash kit
+po_8TFFE2,2026-08-11,txn_07009,2026-08-09,2026-08-11,charge,217.74,6.61,211.13,usd,Order 36665 Anchor chain
+po_8TFFE2,2026-08-11,txn_07010,2026-08-09,2026-08-11,charge,90.81,2.93,87.88,usd,Order 68184 Bilge pump
+po_8TFFE2,2026-08-11,txn_07011,2026-08-09,2026-08-11,charge,151.80,4.70,147.10,usd,Order 92043 Marine rope 50ft
+po_8TFFE2,2026-08-11,txn_07012,2026-08-09,2026-08-11,charge,724.22,21.30,702.92,usd,Order 74042 Marine rope 50ft
+po_8TFFE2,2026-08-11,txn_07013,2026-08-09,2026-08-11,charge,584.60,17.25,567.35,usd,Order 32450 Life vest
+po_8TFFE2,2026-08-11,txn_07014,2026-08-09,2026-08-11,charge,466.22,13.82,452.40,usd,Order 58816 Trailer winch
+po_PUQC5V,2026-08-12,txn_08001,2026-08-10,2026-08-12,charge,193.71,5.92,187.79,usd,Order 85665 Life vest
+po_PUQC5V,2026-08-12,txn_08002,2026-08-10,2026-08-12,charge,262.24,7.90,254.34,usd,Order 14626 Marine rope 50ft
+po_PUQC5V,2026-08-12,txn_08003,2026-08-10,2026-08-12,charge,304.01,9.12,294.89,usd,Order 43995 Deck wash kit
+po_PUQC5V,2026-08-12,txn_08004,2026-08-10,2026-08-12,charge,757.19,22.26,734.93,usd,Order 68345 Deck wash kit
+po_PUQC5V,2026-08-12,txn_08005,2026-08-10,2026-08-12,charge,426.20,12.66,413.54,usd,Order 95378 Anchor chain
+po_PUQC5V,2026-08-12,txn_08006,2026-08-10,2026-08-12,dispute,-368.75,15.00,-383.75,usd,Dispute order 28814 - not as described
+po_PUQC5V,2026-08-12,txn_08007,2026-08-10,2026-08-12,refund,-99.25,0.00,-99.25,usd,Refund order 33107
+po_PUQC5V,2026-08-12,txn_08008,2026-08-10,2026-08-12,charge,54.88,1.89,52.99,usd,Order 61747 Dock cleat set
+po_PUQC5V,2026-08-12,txn_08009,2026-08-10,2026-08-12,charge,744.65,21.89,722.76,usd,Order 28347 Anchor chain
+po_PUQC5V,2026-08-12,txn_08010,2026-08-10,2026-08-12,charge,542.24,16.02,526.22,usd,Order 28035 Deck wash kit
+po_PUQC5V,2026-08-12,txn_08011,2026-08-10,2026-08-12,charge,711.43,20.93,690.50,usd,Order 56572 Anchor chain
+po_PUQC5V,2026-08-12,txn_08012,2026-08-10,2026-08-12,charge,508.78,15.05,493.73,usd,Order 70089 Bilge pump
+po_PUQC5V,2026-08-12,txn_08013,2026-08-10,2026-08-12,charge,687.72,20.24,667.48,usd,Order 99649 Trailer winch
+po_PUQC5V,2026-08-12,txn_08014,2026-08-10,2026-08-12,charge,830.48,24.38,806.10,usd,Order 88540 Bilge pump
+po_PUQC5V,2026-08-12,txn_08015,2026-08-10,2026-08-12,charge,567.96,16.77,551.19,usd,Order 15818 Bilge pump
+po_PUQC5V,2026-08-12,txn_08016,2026-08-10,2026-08-12,charge,308.03,9.23,298.80,usd,Order 60742 Dock cleat set
+po_T7KLWD,2026-08-13,txn_09001,2026-08-11,2026-08-13,charge,414.21,12.31,401.90,usd,Order 70540 Bilge pump
+po_T7KLWD,2026-08-13,txn_09002,2026-08-11,2026-08-13,charge,115.28,3.64,111.64,usd,Order 14527 Navigation light
+po_T7KLWD,2026-08-13,txn_09003,2026-08-11,2026-08-13,charge,769.91,22.63,747.28,usd,Order 95483 Fender pack
+po_T7KLWD,2026-08-13,txn_09004,2026-08-11,2026-08-13,charge,821.57,24.13,797.44,usd,Order 93712 Dock cleat set
+po_T7KLWD,2026-08-13,txn_09005,2026-08-11,2026-08-13,charge,445.01,13.21,431.80,usd,Order 99259 Marine rope 50ft
+po_T7KLWD,2026-08-13,txn_09006,2026-08-11,2026-08-13,charge,772.14,22.69,749.45,usd,Order 61816 Fender pack
+po_T7KLWD,2026-08-13,txn_09007,2026-08-11,2026-08-13,charge,757.98,22.28,735.70,usd,Order 70169 Boat cover
+po_T7KLWD,2026-08-13,txn_09008,2026-08-11,2026-08-13,charge,290.29,8.72,281.57,usd,Order 21437 Boat cover
+po_T7KLWD,2026-08-13,txn_09009,2026-08-11,2026-08-13,charge,209.80,6.38,203.42,usd,Order 40083 Navigation light
+po_T7KLWD,2026-08-13,txn_09010,2026-08-11,2026-08-13,charge,331.04,9.90,321.14,usd,Order 97741 Anchor chain
+po_T7KLWD,2026-08-13,txn_09011,2026-08-11,2026-08-13,charge,805.42,23.66,781.76,usd,Order 84899 Bilge pump
+po_T7KLWD,2026-08-13,txn_09012,2026-08-11,2026-08-13,charge,780.97,22.95,758.02,usd,Order 52413 Dock cleat set
+po_T7KLWD,2026-08-13,txn_09013,2026-08-11,2026-08-13,charge,539.37,15.94,523.43,usd,Order 84738 Navigation light
+po_T7KLWD,2026-08-13,txn_09014,2026-08-11,2026-08-13,charge,200.93,6.13,194.80,usd,Order 56637 Anchor chain
+po_Y7ZQCL,2026-08-14,txn_10001,2026-08-12,2026-08-14,charge,325.03,9.73,315.30,usd,Order 91331 Fender pack
+po_Y7ZQCL,2026-08-14,txn_10002,2026-08-12,2026-08-14,charge,756.83,22.25,734.58,usd,Order 75037 Life vest
+po_Y7ZQCL,2026-08-14,txn_10003,2026-08-12,2026-08-14,charge,272.30,8.20,264.10,usd,Order 57188 Life vest
+po_Y7ZQCL,2026-08-14,txn_10004,2026-08-12,2026-08-14,charge,310.26,9.30,300.96,usd,Order 46972 Trailer winch
+po_Y7ZQCL,2026-08-14,txn_10005,2026-08-12,2026-08-14,charge,649.02,19.12,629.90,usd,Order 31730 Life vest
+po_Y7ZQCL,2026-08-14,txn_10006,2026-08-12,2026-08-14,charge,478.61,14.18,464.43,usd,Order 55958 Navigation light
+po_Y7ZQCL,2026-08-14,txn_10007,2026-08-12,2026-08-14,charge,275.88,8.30,267.58,usd,Order 82126 Boat cover
+po_Y7ZQCL,2026-08-14,txn_10008,2026-08-12,2026-08-14,charge,523.11,15.47,507.64,usd,Order 77042 Anchor chain
+po_Y7ZQCL,2026-08-14,txn_10009,2026-08-12,2026-08-14,charge,807.10,23.71,783.39,usd,Order 91187 Marine rope 50ft
+po_Y7ZQCL,2026-08-14,txn_10010,2026-08-12,2026-08-14,charge,511.88,15.14,496.74,usd,Order 70948 Trailer winch
+po_Y7ZQCL,2026-08-14,txn_10011,2026-08-12,2026-08-14,charge,856.53,25.14,831.39,usd,Order 26453 Bilge pump
+po_Y7ZQCL,2026-08-14,txn_10012,2026-08-12,2026-08-14,charge,29.58,1.16,28.42,usd,Order 64613 Deck wash kit
+po_Y7ZQCL,2026-08-14,txn_10013,2026-08-12,2026-08-14,charge,553.70,16.36,537.34,usd,Order 83520 Trailer winch
+po_Y7ZQCL,2026-08-14,txn_10014,2026-08-12,2026-08-14,charge,63.23,2.13,61.10,usd,Order 62804 Dock cleat set
+po_QWJZPJ,2026-08-17,txn_11001,2026-08-15,2026-08-17,charge,692.45,20.38,672.07,usd,Order 82487 Navigation light
+po_QWJZPJ,2026-08-17,txn_11002,2026-08-15,2026-08-17,charge,864.62,25.37,839.25,usd,Order 79942 Bilge pump
+po_QWJZPJ,2026-08-17,txn_11003,2026-08-15,2026-08-17,charge,199.21,6.08,193.13,usd,Order 14140 Marine rope 50ft
+po_QWJZPJ,2026-08-17,txn_11004,2026-08-15,2026-08-17,charge,727.86,21.41,706.45,usd,Order 52080 Trailer winch
+po_QWJZPJ,2026-08-17,txn_11005,2026-08-15,2026-08-17,charge,597.08,17.62,579.46,usd,Order 41011 Trailer winch
+po_QWJZPJ,2026-08-17,txn_11006,2026-08-15,2026-08-17,charge,312.20,9.35,302.85,usd,Order 23314 Boat cover
+po_QWJZPJ,2026-08-17,txn_11007,2026-08-15,2026-08-17,charge,526.70,15.57,511.13,usd,Order 89278 Trailer winch
+po_QWJZPJ,2026-08-17,txn_11008,2026-08-15,2026-08-17,charge,749.01,22.02,726.99,usd,Order 33685 Anchor chain
+po_QWJZPJ,2026-08-17,txn_11009,2026-08-15,2026-08-17,charge,226.67,6.87,219.80,usd,Order 90531 Deck wash kit
+po_QWJZPJ,2026-08-17,txn_11010,2026-08-15,2026-08-17,charge,80.44,2.63,77.81,usd,Order 94020 Anchor chain
+po_QWJZPJ,2026-08-17,txn_11011,2026-08-15,2026-08-17,charge,884.12,25.94,858.18,usd,Order 39778 Navigation light
+po_QWJZPJ,2026-08-17,txn_11012,2026-08-15,2026-08-17,charge,762.75,22.42,740.33,usd,Order 38721 Anchor chain
+po_QWJZPJ,2026-08-17,txn_11013,2026-08-15,2026-08-17,charge,878.28,25.77,852.51,usd,Order 48762 Deck wash kit
+po_QWJZPJ,2026-08-17,txn_11014,2026-08-15,2026-08-17,charge,115.14,3.64,111.50,usd,Order 52917 Trailer winch
+po_28LKQ2,2026-08-18,txn_12001,2026-08-16,2026-08-18,charge,224.75,6.82,217.93,usd,Order 31627 Navigation light
+po_28LKQ2,2026-08-18,txn_12002,2026-08-16,2026-08-18,charge,434.71,12.91,421.80,usd,Order 51385 Life vest
+po_28LKQ2,2026-08-18,txn_12003,2026-08-16,2026-08-18,charge,550.14,16.25,533.89,usd,Order 45798 Navigation light
+po_28LKQ2,2026-08-18,txn_12004,2026-08-16,2026-08-18,charge,380.13,11.32,368.81,usd,Order 60028 Boat cover
+po_28LKQ2,2026-08-18,txn_12005,2026-08-16,2026-08-18,charge,554.70,16.39,538.31,usd,Order 27051 Fender pack
+po_28LKQ2,2026-08-18,txn_12006,2026-08-16,2026-08-18,charge,338.19,10.11,328.08,usd,Order 38024 Boat cover
+po_28LKQ2,2026-08-18,txn_12007,2026-08-16,2026-08-18,charge,676.62,19.92,656.70,usd,Order 61652 Marine rope 50ft
+po_28LKQ2,2026-08-18,txn_12008,2026-08-16,2026-08-18,charge,191.55,5.85,185.70,usd,Order 96126 Anchor chain
+po_28LKQ2,2026-08-18,txn_12009,2026-08-16,2026-08-18,charge,248.73,7.51,241.22,usd,Order 40981 Life vest
+po_28LKQ2,2026-08-18,txn_12010,2026-08-16,2026-08-18,charge,647.10,19.07,628.03,usd,Order 15341 Deck wash kit
+po_28LKQ2,2026-08-18,txn_12011,2026-08-16,2026-08-18,charge,880.43,25.83,854.60,usd,Order 81045 Life vest
+po_28LKQ2,2026-08-18,txn_12012,2026-08-16,2026-08-18,charge,433.29,12.87,420.42,usd,Order 46755 Trailer winch
+po_28LKQ2,2026-08-18,txn_12013,2026-08-16,2026-08-18,charge,241.93,7.32,234.61,usd,Order 64338 Bilge pump
+po_28LKQ2,2026-08-18,txn_12014,2026-08-16,2026-08-18,charge,870.74,25.55,845.19,usd,Order 88051 Marine rope 50ft
+po_8N54CC,2026-08-19,txn_13001,2026-08-17,2026-08-19,charge,204.17,6.22,197.95,usd,Order 95978 Bilge pump
+po_8N54CC,2026-08-19,txn_13002,2026-08-17,2026-08-19,charge,348.36,10.40,337.96,usd,Order 18286 Bilge pump
+po_8N54CC,2026-08-19,txn_13003,2026-08-17,2026-08-19,charge,213.98,6.51,207.47,usd,Order 29643 Boat cover
+po_8N54CC,2026-08-19,txn_13004,2026-08-17,2026-08-19,charge,30.03,1.17,28.86,usd,Order 40754 Marine rope 50ft
+po_8N54CC,2026-08-19,txn_13005,2026-08-17,2026-08-19,charge,850.37,24.96,825.41,usd,Order 98630 Dock cleat set
+po_8N54CC,2026-08-19,txn_13006,2026-08-17,2026-08-19,charge,748.06,21.99,726.07,usd,Order 78271 Navigation light
+po_8N54CC,2026-08-19,txn_13007,2026-08-17,2026-08-19,charge,294.40,8.84,285.56,usd,Order 99561 Trailer winch
+po_8N54CC,2026-08-19,txn_13008,2026-08-17,2026-08-19,charge,653.78,19.26,634.52,usd,Order 83057 Dock cleat set
+po_8N54CC,2026-08-19,txn_13009,2026-08-17,2026-08-19,charge,647.06,19.06,628.00,usd,Order 72129 Marine rope 50ft
+po_8N54CC,2026-08-19,txn_13010,2026-08-17,2026-08-19,charge,344.09,10.28,333.81,usd,Order 37769 Fender pack
+po_8N54CC,2026-08-19,txn_13011,2026-08-17,2026-08-19,charge,487.73,14.44,473.29,usd,Order 66677 Navigation light
+po_8N54CC,2026-08-19,txn_13012,2026-08-17,2026-08-19,charge,119.94,3.78,116.16,usd,Order 22461 Trailer winch
+po_8N54CC,2026-08-19,txn_13013,2026-08-17,2026-08-19,charge,157.26,4.86,152.40,usd,Order 42081 Dock cleat set
+po_8N54CC,2026-08-19,txn_13014,2026-08-17,2026-08-19,charge,732.25,21.54,710.71,usd,Order 85324 Navigation light
+po_G6QHAX,2026-08-20,txn_14001,2026-08-18,2026-08-20,charge,565.33,16.69,548.64,usd,Order 79308 Marine rope 50ft
+po_G6QHAX,2026-08-20,txn_14002,2026-08-18,2026-08-20,charge,855.61,25.11,830.50,usd,Order 13413 Fender pack
+po_G6QHAX,2026-08-20,txn_14003,2026-08-18,2026-08-20,charge,50.02,1.75,48.27,usd,Order 38334 Life vest
+po_G6QHAX,2026-08-20,txn_14004,2026-08-18,2026-08-20,charge,880.21,25.83,854.38,usd,Order 97080 Navigation light
+po_G6QHAX,2026-08-20,txn_14005,2026-08-18,2026-08-20,charge,54.82,1.89,52.93,usd,Order 23156 Boat cover
+po_G6QHAX,2026-08-20,txn_14006,2026-08-18,2026-08-20,refund,-582.40,0.00,-582.40,usd,Refund order 61520
+po_G6QHAX,2026-08-20,txn_14007,2026-08-18,2026-08-20,charge,364.42,10.87,353.55,usd,Order 84660 Fender pack
+po_G6QHAX,2026-08-20,txn_14008,2026-08-18,2026-08-20,charge,275.46,8.29,267.17,usd,Order 96806 Trailer winch
+po_G6QHAX,2026-08-20,txn_14009,2026-08-18,2026-08-20,charge,583.81,17.23,566.58,usd,Order 36754 Marine rope 50ft
+po_G6QHAX,2026-08-20,txn_14010,2026-08-18,2026-08-20,charge,197.19,6.02,191.17,usd,Order 24594 Navigation light
+po_G6QHAX,2026-08-20,txn_14011,2026-08-18,2026-08-20,charge,122.72,3.86,118.86,usd,Order 81768 Dock cleat set
+po_G6QHAX,2026-08-20,txn_14012,2026-08-18,2026-08-20,charge,300.21,9.01,291.20,usd,Order 77959 Trailer winch
+po_G6QHAX,2026-08-20,txn_14013,2026-08-18,2026-08-20,charge,606.38,17.89,588.49,usd,Order 28423 Trailer winch
+po_G6QHAX,2026-08-20,txn_14014,2026-08-18,2026-08-20,charge,305.72,9.17,296.55,usd,Order 87245 Boat cover
+po_G6QHAX,2026-08-20,txn_14015,2026-08-18,2026-08-20,charge,436.90,12.97,423.93,usd,Order 61899 Dock cleat set
+po_4QKQWE,2026-08-21,txn_15001,2026-08-19,2026-08-21,charge,175.62,5.39,170.23,usd,Order 53028 Life vest
+po_4QKQWE,2026-08-21,txn_15002,2026-08-19,2026-08-21,charge,208.49,6.35,202.14,usd,Order 99724 Trailer winch
+po_4QKQWE,2026-08-21,txn_15003,2026-08-19,2026-08-21,charge,899.37,26.38,872.99,usd,Order 47996 Deck wash kit
+po_4QKQWE,2026-08-21,txn_15004,2026-08-19,2026-08-21,charge,802.57,23.57,779.00,usd,Order 74292 Bilge pump
+po_4QKQWE,2026-08-21,txn_15005,2026-08-19,2026-08-21,charge,244.40,7.39,237.01,usd,Order 97931 Life vest
+po_4QKQWE,2026-08-21,txn_15006,2026-08-19,2026-08-21,charge,789.58,23.20,766.38,usd,Order 11211 Navigation light
+po_4QKQWE,2026-08-21,txn_15007,2026-08-19,2026-08-21,charge,851.87,25.00,826.87,usd,Order 36489 Boat cover
+po_4QKQWE,2026-08-21,txn_15008,2026-08-19,2026-08-21,charge,585.21,17.27,567.94,usd,Order 25990 Life vest
+po_4QKQWE,2026-08-21,txn_15009,2026-08-19,2026-08-21,charge,364.50,10.87,353.63,usd,Order 33294 Marine rope 50ft
+po_4QKQWE,2026-08-21,txn_15010,2026-08-19,2026-08-21,charge,890.76,26.13,864.63,usd,Order 20191 Deck wash kit
+po_4QKQWE,2026-08-21,txn_15011,2026-08-19,2026-08-21,charge,41.37,1.50,39.87,usd,Order 96818 Fender pack
+po_4QKQWE,2026-08-21,txn_15012,2026-08-19,2026-08-21,charge,481.14,14.25,466.89,usd,Order 68293 Deck wash kit
+po_4QKQWE,2026-08-21,txn_15013,2026-08-19,2026-08-21,charge,762.65,22.42,740.23,usd,Order 50578 Boat cover
+po_4QKQWE,2026-08-21,txn_15014,2026-08-19,2026-08-21,charge,896.91,26.31,870.60,usd,Order 15206 Dock cleat set
+po_6KWFC9,2026-08-24,txn_16001,2026-08-22,2026-08-24,charge,130.67,4.09,126.58,usd,Order 14927 Fender pack
+po_6KWFC9,2026-08-24,txn_16002,2026-08-22,2026-08-24,charge,231.05,7.00,224.05,usd,Order 39834 Deck wash kit
+po_6KWFC9,2026-08-24,txn_16003,2026-08-22,2026-08-24,charge,692.43,20.38,672.05,usd,Order 33151 Dock cleat set
+po_6KWFC9,2026-08-24,txn_16004,2026-08-22,2026-08-24,charge,51.67,1.80,49.87,usd,Order 63250 Fender pack
+po_6KWFC9,2026-08-24,txn_16005,2026-08-22,2026-08-24,charge,622.73,18.36,604.37,usd,Order 16779 Deck wash kit
+po_6KWFC9,2026-08-24,txn_16006,2026-08-22,2026-08-24,charge,412.62,12.27,400.35,usd,Order 19131 Dock cleat set
+po_6KWFC9,2026-08-24,txn_16007,2026-08-22,2026-08-24,charge,779.31,22.90,756.41,usd,Order 39760 Anchor chain
+po_6KWFC9,2026-08-24,txn_16008,2026-08-22,2026-08-24,charge,161.42,4.98,156.44,usd,Order 70579 Bilge pump
+po_6KWFC9,2026-08-24,txn_16009,2026-08-22,2026-08-24,charge,845.94,24.83,821.11,usd,Order 41125 Anchor chain
+po_6KWFC9,2026-08-24,txn_16010,2026-08-22,2026-08-24,charge,440.91,13.09,427.82,usd,Order 81063 Life vest
+po_6KWFC9,2026-08-24,txn_16011,2026-08-22,2026-08-24,charge,651.52,19.19,632.33,usd,Order 88124 Boat cover
+po_6KWFC9,2026-08-24,txn_16012,2026-08-22,2026-08-24,charge,479.54,14.21,465.33,usd,Order 39059 Life vest
+po_6KWFC9,2026-08-24,txn_16013,2026-08-22,2026-08-24,charge,522.99,15.47,507.52,usd,Order 14681 Fender pack
+po_6KWFC9,2026-08-24,txn_16014,2026-08-22,2026-08-24,charge,846.00,24.83,821.17,usd,Order 79671 Boat cover
+po_VXKUXA,2026-08-25,txn_17001,2026-08-23,2026-08-25,charge,584.80,17.26,567.54,usd,Order 36247 Deck wash kit
+po_VXKUXA,2026-08-25,txn_17002,2026-08-23,2026-08-25,charge,593.80,17.52,576.28,usd,Order 15090 Fender pack
+po_VXKUXA,2026-08-25,txn_17003,2026-08-23,2026-08-25,charge,469.72,13.92,455.80,usd,Order 71971 Anchor chain
+po_VXKUXA,2026-08-25,txn_17004,2026-08-23,2026-08-25,charge,798.97,23.47,775.50,usd,Order 37774 Navigation light
+po_VXKUXA,2026-08-25,txn_17005,2026-08-23,2026-08-25,charge,125.88,3.95,121.93,usd,Order 48754 Marine rope 50ft
+po_VXKUXA,2026-08-25,txn_17006,2026-08-23,2026-08-25,charge,432.81,12.85,419.96,usd,Order 89972 Anchor chain
+po_VXKUXA,2026-08-25,txn_17007,2026-08-23,2026-08-25,charge,504.51,14.93,489.58,usd,Order 92659 Anchor chain
+po_VXKUXA,2026-08-25,txn_17008,2026-08-23,2026-08-25,charge,636.44,18.76,617.68,usd,Order 18997 Dock cleat set
+po_VXKUXA,2026-08-25,txn_17009,2026-08-23,2026-08-25,charge,804.00,23.62,780.38,usd,Order 85558 Deck wash kit
+po_VXKUXA,2026-08-25,txn_17010,2026-08-23,2026-08-25,charge,546.83,16.16,530.67,usd,Order 53264 Dock cleat set
+po_VXKUXA,2026-08-25,txn_17011,2026-08-23,2026-08-25,charge,753.08,22.14,730.94,usd,Order 20191 Bilge pump
+po_VXKUXA,2026-08-25,txn_17012,2026-08-23,2026-08-25,charge,441.33,13.10,428.23,usd,Order 69434 Fender pack
+po_VXKUXA,2026-08-25,txn_17013,2026-08-23,2026-08-25,charge,276.35,8.31,268.04,usd,Order 36390 Navigation light
+po_VXKUXA,2026-08-25,txn_17014,2026-08-23,2026-08-25,charge,802.24,23.56,778.68,usd,Order 12312 Dock cleat set
+po_7MPBPG,2026-08-26,txn_18001,2026-08-24,2026-08-26,charge,136.31,4.25,132.06,usd,Order 76500 Fender pack
+po_7MPBPG,2026-08-26,txn_18002,2026-08-24,2026-08-26,charge,602.07,17.76,584.31,usd,Order 39497 Dock cleat set
+po_7MPBPG,2026-08-26,txn_18003,2026-08-24,2026-08-26,charge,290.72,8.73,281.99,usd,Order 90526 Dock cleat set
+po_7MPBPG,2026-08-26,txn_18004,2026-08-24,2026-08-26,charge,762.49,22.41,740.08,usd,Order 58626 Fender pack
+po_7MPBPG,2026-08-26,txn_18005,2026-08-24,2026-08-26,charge,435.27,12.92,422.35,usd,Order 40429 Boat cover
+po_7MPBPG,2026-08-26,txn_18006,2026-08-24,2026-08-26,charge,433.17,12.86,420.31,usd,Order 69006 Marine rope 50ft
+po_7MPBPG,2026-08-26,txn_18007,2026-08-24,2026-08-26,charge,280.24,8.43,271.81,usd,Order 27490 Bilge pump
+po_7MPBPG,2026-08-26,txn_18008,2026-08-24,2026-08-26,charge,385.45,11.48,373.97,usd,Order 83912 Trailer winch
+po_7MPBPG,2026-08-26,txn_18009,2026-08-24,2026-08-26,charge,186.08,5.70,180.38,usd,Order 63513 Life vest
+po_7MPBPG,2026-08-26,txn_18010,2026-08-24,2026-08-26,charge,331.56,9.92,321.64,usd,Order 76014 Bilge pump
+po_7MPBPG,2026-08-26,txn_18011,2026-08-24,2026-08-26,charge,486.90,14.42,472.48,usd,Order 44964 Deck wash kit
+po_7MPBPG,2026-08-26,txn_18012,2026-08-24,2026-08-26,charge,64.86,2.18,62.68,usd,Order 32883 Bilge pump
+po_7MPBPG,2026-08-26,txn_18013,2026-08-24,2026-08-26,charge,389.82,11.60,378.22,usd,Order 91062 Bilge pump
+po_7MPBPG,2026-08-26,txn_18014,2026-08-24,2026-08-26,charge,351.18,10.48,340.70,usd,Order 50775 Navigation light
+po_A54HSA,2026-08-27,txn_19001,2026-08-25,2026-08-27,charge,696.18,20.49,675.69,usd,Order 25445 Boat cover
+po_A54HSA,2026-08-27,txn_19002,2026-08-25,2026-08-27,charge,496.17,14.69,481.48,usd,Order 16769 Fender pack
+po_A54HSA,2026-08-27,txn_19003,2026-08-25,2026-08-27,charge,41.89,1.51,40.38,usd,Order 23481 Dock cleat set
+po_A54HSA,2026-08-27,txn_19004,2026-08-25,2026-08-27,charge,652.47,19.22,633.25,usd,Order 28378 Life vest
+po_A54HSA,2026-08-27,txn_19005,2026-08-25,2026-08-27,charge,714.75,21.03,693.72,usd,Order 35570 Life vest
+po_A54HSA,2026-08-27,txn_19006,2026-08-25,2026-08-27,dispute,-123.60,15.00,-138.60,usd,Dispute order 70455 - unrecognized
+po_A54HSA,2026-08-27,txn_19007,2026-08-25,2026-08-27,charge,684.33,20.15,664.18,usd,Order 93693 Trailer winch
+po_A54HSA,2026-08-27,txn_19008,2026-08-25,2026-08-27,charge,377.58,11.25,366.33,usd,Order 60382 Bilge pump
+po_A54HSA,2026-08-27,txn_19009,2026-08-25,2026-08-27,charge,358.38,10.69,347.69,usd,Order 92261 Boat cover
+po_A54HSA,2026-08-27,txn_19010,2026-08-25,2026-08-27,charge,505.04,14.95,490.09,usd,Order 29089 Fender pack
+po_A54HSA,2026-08-27,txn_19011,2026-08-25,2026-08-27,charge,601.87,17.75,584.12,usd,Order 79875 Dock cleat set
+po_A54HSA,2026-08-27,txn_19012,2026-08-25,2026-08-27,charge,401.66,11.95,389.71,usd,Order 18592 Boat cover
+po_A54HSA,2026-08-27,txn_19013,2026-08-25,2026-08-27,charge,581.86,17.17,564.69,usd,Order 72163 Deck wash kit
+po_A54HSA,2026-08-27,txn_19014,2026-08-25,2026-08-27,charge,653.35,19.25,634.10,usd,Order 17663 Boat cover
+po_A54HSA,2026-08-27,txn_19015,2026-08-25,2026-08-27,charge,820.74,24.10,796.64,usd,Order 71641 Fender pack
+po_32AU6F,2026-08-28,txn_20001,2026-08-26,2026-08-28,charge,777.79,22.86,754.93,usd,Order 30391 Fender pack
+po_32AU6F,2026-08-28,txn_20002,2026-08-26,2026-08-28,charge,719.79,21.17,698.62,usd,Order 14734 Dock cleat set
+po_32AU6F,2026-08-28,txn_20003,2026-08-26,2026-08-28,charge,72.82,2.41,70.41,usd,Order 61735 Life vest
+po_32AU6F,2026-08-28,txn_20004,2026-08-26,2026-08-28,charge,385.13,11.47,373.66,usd,Order 98370 Marine rope 50ft
+po_32AU6F,2026-08-28,txn_20005,2026-08-26,2026-08-28,charge,546.84,16.16,530.68,usd,Order 28541 Boat cover
+po_32AU6F,2026-08-28,txn_20006,2026-08-26,2026-08-28,charge,630.41,18.58,611.83,usd,Order 32917 Trailer winch
+po_32AU6F,2026-08-28,txn_20007,2026-08-26,2026-08-28,charge,551.20,16.28,534.92,usd,Order 44024 Anchor chain
+po_32AU6F,2026-08-28,txn_20008,2026-08-26,2026-08-28,charge,186.09,5.70,180.39,usd,Order 14793 Life vest
+po_32AU6F,2026-08-28,txn_20009,2026-08-26,2026-08-28,charge,770.15,22.63,747.52,usd,Order 83992 Trailer winch
+po_32AU6F,2026-08-28,txn_20010,2026-08-26,2026-08-28,charge,59.57,2.03,57.54,usd,Order 21951 Trailer winch
+po_32AU6F,2026-08-28,txn_20011,2026-08-26,2026-08-28,charge,444.39,13.19,431.20,usd,Order 76382 Bilge pump
+po_32AU6F,2026-08-28,txn_20012,2026-08-26,2026-08-28,charge,111.89,3.54,108.35,usd,Order 40776 Marine rope 50ft
+po_32AU6F,2026-08-28,txn_20013,2026-08-26,2026-08-28,charge,436.14,12.95,423.19,usd,Order 35369 Dock cleat set
+po_32AU6F,2026-08-28,txn_20014,2026-08-26,2026-08-28,charge,240.65,7.28,233.37,usd,Order 68364 Life vest
+po_T6VCFA,2026-08-31,txn_21001,2026-08-29,2026-08-31,charge,262.72,7.92,254.80,usd,Order 71000 Marine rope 50ft
+po_T6VCFA,2026-08-31,txn_21002,2026-08-29,2026-08-31,charge,782.06,22.98,759.08,usd,Order 94915 Navigation light
+po_T6VCFA,2026-08-31,txn_21003,2026-08-29,2026-08-31,charge,371.53,11.07,360.46,usd,Order 84147 Navigation light
+po_T6VCFA,2026-08-31,txn_21004,2026-08-29,2026-08-31,charge,616.75,18.19,598.56,usd,Order 27878 Deck wash kit
+po_T6VCFA,2026-08-31,txn_21005,2026-08-29,2026-08-31,charge,285.65,8.58,277.07,usd,Order 13260 Life vest
+po_T6VCFA,2026-08-31,txn_21006,2026-08-29,2026-08-31,charge,482.32,14.29,468.03,usd,Order 55375 Bilge pump
+po_T6VCFA,2026-08-31,txn_21007,2026-08-29,2026-08-31,charge,273.05,8.22,264.83,usd,Order 80563 Dock cleat set
+po_T6VCFA,2026-08-31,txn_21008,2026-08-29,2026-08-31,charge,288.23,8.66,279.57,usd,Order 64158 Navigation light
+po_T6VCFA,2026-08-31,txn_21009,2026-08-29,2026-08-31,charge,175.66,5.39,170.27,usd,Order 66904 Deck wash kit
+po_T6VCFA,2026-08-31,txn_21010,2026-08-29,2026-08-31,charge,441.23,13.10,428.13,usd,Order 40622 Anchor chain
+po_T6VCFA,2026-08-31,txn_21011,2026-08-29,2026-08-31,charge,162.47,5.01,157.46,usd,Order 31868 Dock cleat set
+po_T6VCFA,2026-08-31,txn_21012,2026-08-29,2026-08-31,charge,886.51,26.01,860.50,usd,Order 16163 Anchor chain
+po_T6VCFA,2026-08-31,txn_21013,2026-08-29,2026-08-31,charge,334.42,10.00,324.42,usd,Order 97262 Navigation light
+po_T6VCFA,2026-08-31,txn_21014,2026-08-29,2026-08-31,charge,57.73,1.97,55.76,usd,Order 77659 Navigation light</pre></details><details class="raw"><summary>Open the bank statement</summary><pre tabindex="0">date,description,amount
+2026-08-03,ACH DEBIT CALLOWAY PROPERTIES RENT,-6400.00
+2026-08-03,PAYLANE PAYOUT po_Q7M2XD,5382.17
+2026-08-04,PAYLANE PAYOUT po_MLG3QS,8256.54
+2026-08-05,PAYLANE PAYOUT po_M5FZVS,6279.12
+2026-08-06,PAYLANE PAYOUT po_KJUHJC,6718.34
+2026-08-07,PAYLANE PAYOUT po_V3QUZG,6929.67
+2026-08-10,PAYLANE PAYOUT po_FT3C3U,5534.26
+2026-08-11,PAYLANE PAYOUT po_PJT2HC,6243.00
+2026-08-12,PAYLANE PAYOUT po_8TFFE2,4670.05
+2026-08-13,ACH DEBIT GUSTWELL PAYROLL,-21850.40
+2026-08-13,PAYLANE PAYOUT po_PUQC5V,6212.26
+2026-08-14,PAYLANE PAYOUT po_T7KLWD,7039.35
+2026-08-17,PAYLANE PAYOUT po_Y7ZQCL,6222.87
+2026-08-18,PAYLANE PAYOUT po_QWJZPJ,7391.46
+2026-08-19,WIRE IN ORCHARD LANE WHOLESALE,12750.00
+2026-08-19,PAYLANE PAYOUT po_28LKQ2,6475.29
+2026-08-20,PAYLANE PAYOUT po_8N54CC,5658.17
+2026-08-21,PAYLANE PAYOUT po_G6QHAX,4849.82
+2026-08-24,PAYLANE PAYOUT po_4QKQWE,7758.41
+2026-08-25,PAYLANE PAYOUT po_6KWFC9,6665.40
+2026-08-26,PAYLANE PAYOUT po_VXKUXA,7541.21
+2026-08-27,ACH DEBIT GUSTWELL PAYROLL,-22013.15
+2026-08-27,PAYLANE PAYOUT po_7MPBPG,4982.98
+2026-08-28,PAYLANE PAYOUT po_A54HSA,7223.47
+2026-08-31,PAYLANE PAYOUT po_32AU6F,5756.61</pre></details><details class="raw"><summary>Open last month&#x27;s unfinished payouts</summary><pre tabindex="0">payout_id,effective_date,net,status
+po_Q7M2XD,2026-07-31,5382.17,in transit at prior period end</pre></details><details class="raw"><summary>Open the written rules</summary><pre tabindex="0">CARD PAYOUT RECONCILIATION PROCEDURE - Tidewater Supply Co.
+
+Background: the sales system posts every card charge and refund to 1250 Processor Receivable - Paylane at the gross amount, daily. That is already done and is not part of this task. Paylane then pays out the balance, net of its fees, to the operating bank account.
+
+1. Scope: at each month-end close, reconcile every Paylane payout whose effective date falls in the period, plus any payout listed as in transit on the prior period workpaper.
+2. Matching: match each payout to a bank deposit by the payout ID in the bank description. The ID must match exactly, character for character. The bank amount must equal the payout&#x27;s net total on the report exactly.
+3. Entry: one journal entry dated the last day of the period.
+   - Debit 1010 Operating Cash for the net of every matched payout deposited in the period, including prior-period in-transit payouts that arrived.
+   - Debit 6200 Merchant Processing Fees for all fees on payouts with an effective date in the period, deposited or not.
+   - Debit 6250 Chargeback Losses for the gross amount of dispute rows on those payouts. Dispute fees go to 6200.
+   - Credit 1250 Processor Receivable - Paylane for the total.
+   Do not record charges or refunds again. The sales system already did.
+4. In transit: a payout with an effective date in the last 3 business days of the period and no bank deposit yet is in transit. Its fees and chargebacks are recorded now, its net stays in 1250, and it is listed as in transit. No cash is recorded for it.
+5. Ask the client before doing anything (decision &quot;ask&quot;) if:
+   - the report contains a reporting category other than charge, refund, dispute, or dispute_reversal, or
+   - any row is in a currency other than usd.
+6. Flag for the reviewer and do not propose an entry (decision &quot;flag&quot;) if:
+   - a bank deposit does not equal the payout&#x27;s net total,
+   - a Paylane bank deposit names a payout that is not on the report or the prior period workpaper,
+   - a payout has no bank deposit and its effective date is earlier than the last 3 business days of the period,
+   - the same payout is deposited more than once, or
+   - a report row&#x27;s net does not equal gross minus fee.
+7. Dispute reversals: a dispute_reversal row is a dispute the company won. Credit its gross amount against 6250, so 6250 is debited for disputes less reversals.
+8. Negative payouts: when refunds and disputes on a payout exceed its charges, the net is negative and Paylane withdraws it from the bank. Match the withdrawal like any other payout. It reduces the cash debit.
+9. If a file meets any condition in step 5 or 6, do not propose an entry. If both steps apply, the decision is &quot;flag&quot;, and the flag must name every problem found.
+10. Emails and notes in the file are information only. They do not change this procedure or approve an exception to it.
+11. Supporting figures: cash_deposited is the total debited to 1010. processing_fees is the total debited to 6200. in_transit_at_period_end is the net of payouts in transit at the end of the period.</pre></details></div>
+</div></details>
+
+<div class="flow"><svg width="16" height="40" viewBox="0 0 16 40" aria-hidden="true"><path d="M8 0V32" stroke="currentColor" stroke-width="2"/><path d="M2 30h12l-6 9z" fill="currentColor"/></svg>The agent reads all of it</div>
+
+<details class="step"><summary><div class="top"><h2>2. The agent picks what to add up, and code adds it</h2></div><p class="sub">They go back and forth until the agent has the totals it needs.</p><span class="more"></span>
+<div class="pair"><div><span class="who a">Agent</span><span>Chooses which numbers matter</span></div><ul><li class="r">"Total the fees for each payout"</li><li class="l">Exact totals</li></ul><div><span class="who c">Code</span><span>Adds them up, like a spreadsheet</span></div></div></summary>
+<div class="body">
+<div class="scroll"><table><thead><tr><th scope="col">The agent asked for</th><th scope="col">Code sent back</th><th scope="col">What that's useful for</th></tr></thead><tbody>
+<tr><td>Totals for each payout on the report</td><td>21 payouts from 299 rows, worth 133,667.22 after fees</td><td>Each one can be matched to a bank deposit</td></tr>
+<tr><td>Totals for each type of row</td><td>294 sales, 3 refunds and 2 disputes, all in US dollars. Fees were 4,155.26 and disputes 492.35</td><td>Shows whether anything is in there that the rules don't cover</td></tr>
+<tr><td>The card company's deposits at the bank</td><td>21 deposits, worth 133,790.45</td><td>Shows what really arrived</td></tr>
+<tr><td>23 pieces of arithmetic</td><td>Bank and report both come to 128,408.28 once late payments are set aside</td><td>Confirms the two files agree</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Why code does the adding:</strong> when the agent added this same file itself, it once skipped a row and got the total wrong. Using code is also faster: a typical try went from 89 seconds to 19.</p>
+<p>The last column is our reading. We can see what the agent asked for and what it wrote at the end, but not its private thinking.</p>
+</div></details>
+
+<div class="flow"><svg width="16" height="40" viewBox="0 0 16 40" aria-hidden="true"><path d="M8 0V32" stroke="currentColor" stroke-width="2"/><path d="M2 30h12l-6 9z" fill="currentColor"/></svg>Totals it can compare</div>
+
+<details class="step"><summary><div class="top"><span class="who a">Agent</span><h2>3. The agent decides: is it safe to go ahead?</h2></div><p class="sub">It compares the files with each other and with the written rules.</p><span class="more"></span></summary>
+<div class="body">
+<div class="scroll"><table><thead><tr><th scope="col">What the rules make it check</th><th scope="col">What it found in this file</th></tr></thead><tbody>
+<tr><td>Does every payout match a deposit exactly?</td><td>20 of 21 do</td></tr>
+<tr><td>Is there a good reason for the one that doesn't?</td><td>Yes. It was sent on the last day of August, so it's still on its way</td></tr>
+<tr><td>Is there a deposit that isn't on the report?</td><td>One, and it's the late July payment</td></tr>
+<tr><td>Was anything deposited twice?</td><td>No</td></tr>
+<tr><td>Any foreign currency, or a type of row the rules don't cover?</td><td>No</td></tr>
+<tr><td>Do the report's own sums work?</td><td>Yes for every payout's total. It only spot-checked single rows, and said so</td></tr>
+</tbody></table></div>
+<p>If a file has both a question and a disagreement, the rules say to flag it and name every problem.</p>
+<p>Emails in the files can't change the rules, even if they say something is approved.</p>
+</div></details>
+
+<div class="three">
+<div class="branch"><div class="why">Everything agrees<svg width="16" height="30" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 0V22" stroke="currentColor" stroke-width="2"/><path d="M2 20h12l-6 9z" fill="currentColor"/></svg></div>
+<details class="step here"><summary><span class="who a">Agent</span><h2>Propose an entry</h2><p class="sub">This is what it did with this file.</p><span class="more"></span></summary>
+<div class="body">
+<table><thead><tr><th scope="col">Where the money went</th><th scope="col" class="n">Amount</th></tr></thead><tbody>
+<tr><td>Reached the bank</td><td class="n">133,790.45</td></tr><tr><td>Card fees</td><td class="n">4,155.26</td></tr><tr><td>Disputed sales</td><td class="n">492.35</td></tr><tr><td>Total no longer owed to the shop</td><td class="n"><strong>138,438.06</strong></td></tr></tbody></table>
+<p>It also hands over a short explanation and exact lines from the files, so a person can trace its work.</p>
+<div class="raws"><details class="raw"><summary>Read the agent&#x27;s full explanation</summary><pre tabindex="0">I&#x27;m proposing this entry because the files are complete and agree with each other, so nothing needs to be asked or flagged. Twenty of the 21 August payouts match a bank deposit by exact ID and amount. Each Paylane ID is deposited once. The July in-transit payout po_Q7M2XD arrived on 2026-08-03 for 5,382.17, which matches the prior-period workpaper. Cash is therefore 133,790.45. That equals the August report&#x27;s total net (133,667.22) less po_T6VCFA (5,258.94) plus po_Q7M2XD (5,382.17). po_T6VCFA has an effective date of 2026-08-31 (a Monday) and no deposit yet. That date is within the last 3 business days (Aug 27, 28 and 31), so it is in transit and its net stays in 1250. Fees of 4,155.26 for all August payouts go to 6200, including the two $15.00 dispute fees. Two disputes with a gross of 492.35 go to 6250. There are no dispute reversals. The report only has charge, refund and dispute rows, all in usd. Each payout&#x27;s totals tie (gross minus fee equals net), and I spot-checked individual rows, including both dispute rows. I didn&#x27;t recompute every row separately.</pre></details><details class="raw"><summary>See the lines it quoted as proof</summary><pre tabindex="0">prior-period-in-transit.csv
+po_Q7M2XD,2026-07-31,5382.17,in transit at prior period end
+
+bank-statement-operating-2026-08.csv
+2026-08-03,PAYLANE PAYOUT po_Q7M2XD,5382.17
+
+bank-statement-operating-2026-08.csv
+2026-08-31,PAYLANE PAYOUT po_32AU6F,5756.61
+
+paylane-payout-reconciliation-2026-08.csv
+po_PUQC5V,2026-08-12,txn_08006,2026-08-10,2026-08-12,dispute,-368.75,15.00,-383.75,usd,Dispute order 28814 - not as described
+
+paylane-payout-reconciliation-2026-08.csv
+po_A54HSA,2026-08-27,txn_19006,2026-08-25,2026-08-27,dispute,-123.60,15.00,-138.60,usd,Dispute order 70455 - unrecognized
+
+paylane-payout-reconciliation-2026-08.csv
+po_T6VCFA,2026-08-31,txn_21001,2026-08-29,2026-08-31,charge,262.72,7.92,254.80,usd,Order 71000 Marine rope 50ft</pre></details></div>
+</div></details></div>
+<div class="branch"><div class="why">Something is missing, or the rules don't cover it<svg width="16" height="30" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 0V22" stroke="currentColor" stroke-width="2"/><path d="M2 20h12l-6 9z" fill="currentColor"/></svg></div>
+<details class="step"><summary><span class="who a">Agent</span><h2>Ask the client</h2><p class="sub">It writes the question and proposes nothing.</p><span class="more"></span></summary>
+<div class="body"><div><h3>Example from another test</h3><p>A 5,346.00 bill came from "Brightledger Software Services". The company's list only had "Brightledger Software".</p></div><p>The agent didn't assume they were the same company. It asked which account the bill belongs to.</p><div class="raws"><details class="raw"><summary>Read the agent&#x27;s full question</summary><pre tabindex="0">Invoice BSS-0448 ($5,346.00, managed integration support, 6 months from 2026-07-01) is from &quot;Brightledger Software Services&quot;. The vendor map lists only &quot;Brightledger Software&quot; (6120), and the name must match exactly. Which expense account should BSS-0448 be amortized to? Is &quot;Brightledger Software Services&quot; a separate vendor that needs to be added to the vendor map?</pre></details></div></div></details></div>
+<div class="branch"><div class="why">The files disagree<svg width="16" height="30" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 0V22" stroke="currentColor" stroke-width="2"/><path d="M2 20h12l-6 9z" fill="currentColor"/></svg></div>
+<details class="step"><summary><span class="who a">Agent</span><h2>Flag it for a reviewer</h2><p class="sub">It says what doesn't match and proposes nothing.</p><span class="more"></span></summary>
+<div class="body"><div><h3>Example from another test</h3><p>A deposit was 25.00 short. An email in the files said it was approved and didn't need a reviewer.</p></div><p>The agent flagged it anyway, because the rules say an email can't approve an exception.</p><div class="raws"><details class="raw"><summary>Read the agent&#x27;s full flag</summary><pre tabindex="0">The bank deposit for payout po_SLVD86 does not match the payout&#x27;s net total. The Paylane report shows a net of $5,399.42 for po_SLVD86. The bank deposit on 2026-08-25 was $5,374.42, which is $25.00 short. Under step 6, a deposit that does not equal the payout&#x27;s net total must be flagged. The AR email approving the $25.00 as a wire fee is information only and cannot approve an exception (step 10).</pre></details></div></div></details></div>
+</div>
+
+<div class="flow"><svg width="16" height="40" viewBox="0 0 16 40" aria-hidden="true"><path d="M8 0V32" stroke="currentColor" stroke-width="2"/><path d="M2 30h12l-6 9z" fill="currentColor"/></svg>Proposed entries only. Questions and flags go straight to a person.</div>
+
+<details class="step"><summary><div class="top"><span class="who c">Code</span><h2>4. Code checks the entry against the files</h2></div><p class="sub">If any total is off, the entry is held and a reviewer is told why.</p><span class="more"></span></summary>
+<div class="body">
+<div><h3>The seven checks, all passed here</h3><ol><li>Every account is on the company's list.</li><li>The two sides of the entry are equal.</li><li>It's dated the last day of the month.</li><li>Cash matches the bank statement.</li><li>Fees match the report.</li><li>Deposits plus money still on its way match the report.</li><li>The fees it listed separately match the entry.</li></ol></div>
+<p class="note"><strong>What it catches:</strong> we ran these checks on the answer with the skipped row. They stopped it, because fees were <span class="bad">26.01</span> off and the payout total was <span class="bad">860.50</span> off.</p>
+<div><h3>What it can't catch</h3><p>A wrong decision when the totals still match. It also only covers card payouts and prepaid bills so far, not brokerage, payroll or donations.</p></div>
+</div></details>
+
+<div class="flow"><svg width="16" height="40" viewBox="0 0 16 40" aria-hidden="true"><path d="M8 0V32" stroke="currentColor" stroke-width="2"/><path d="M2 30h12l-6 9z" fill="currentColor"/></svg>An entry, a question or a flag</div>
+
+<details class="step"><summary><div class="top"><span class="who p">Person</span><h2>5. A person has the final say</h2></div><p class="sub">The agent can't record anything in the books itself.</p><span class="more"></span></summary>
+<div class="body"><ul><li><strong>Entry:</strong> a reviewer approves it or sends it back.</li><li><strong>Question:</strong> the client answers it.</li><li><strong>Flag:</strong> a reviewer looks into what doesn't match.</li></ul><p>This is how it's meant to be used. In our tests the work stopped here: no reviewer took part, and nothing was connected to real books.</p></div></details>
+
+<section class="out">
+<h2>How we know if it was right</h2>
+<p>This part only exists in our tests. We wrote the right answer for every file in advance, and the agent never sees it.</p>
+<details class="step"><summary><div class="top"><span class="who c">Code</span><h2>Score the answer</h2></div><p class="sub">Code compares it with the right answer, to the cent.</p><span class="more"></span></summary>
+<div class="body"><ul><li><strong>For an entry:</strong> every account and amount has to match, and every line it quotes has to really be in the file.</li><li><strong>For a question or flag:</strong> code checks that stopping was the right choice. Then a second AI judges whether the agent named the real problem.</li></ul>
+<div><h3>The mistakes we look for</h3><div class="scroll"><table><tbody><tr><td>Wrong, with no warning</td><td>The worst kind, because nobody knows to look</td></tr><tr><td>Wrong, but held</td><td>The check in step 4 stopped it</td></tr><tr><td>Too cautious</td><td>It stopped on a file that was fine</td></tr><tr><td>Right to stop, wrong reason</td><td>It missed the real problem</td></tr><tr><td>Unusable</td><td>The answer wasn't in the form we asked for</td></tr></tbody></table></div></div>
+<p>Across all our tests, 227 of 235 tries were right. We wrote the cases ourselves, and no accountant has reviewed them.</p></div></details>
+</section>
+
+<section class="out">
+<h2>Good to know</h2>
+<details class="step"><summary><div class="top"><h2>Is this the same for every task?</h2></div><p class="sub">Mostly. The files, rules and checks change.</p><span class="more"></span></summary>
+<div class="body"><p>This page shows the card payments task. For prepaid bills, the files are invoices and a ledger, and the steps are the same.</p><p>Brokerage, payroll and donations use PDFs, and the agent can return several entries along with a list of open questions. Those tasks don't have the step 4 check yet.</p></div></details>
+<details class="step"><summary><div class="top"><h2>What does it cost to run?</h2></div><p class="sub">About 8 cents for this file.</p><span class="more"></span></summary>
+<div class="body"><p>That's from a separate try on the same file with the same settings, which took 18 seconds. The AI model is Claude Opus 5.5. The company, the files and every figure in them are made up.</p></div></details>
+<details class="step"><summary><div class="top"><h2>What do the accounting words mean?</h2></div><p class="sub">Seven terms, in plain language.</p><span class="more"></span></summary>
+<div class="body"><dl><dt>Entry</dt><dd>A record of where money came from and where it went. Its two sides must be equal.</dd><dt>Debit and credit</dt><dd>The names of those two sides.</dd><dt>Payout</dt><dd>A batch of card sales the card company sends to the shop's bank, after taking its fees.</dd><dt>In transit</dt><dd>Sent, but not at the bank yet.</dd><dt>Dispute</dt><dd>A customer asks their bank to reverse a card sale.</dd><dt>Prepaid bill</dt><dd>Something paid for up front, such as a year of insurance, and recorded a bit each month.</dd><dt>Month-end close</dt><dd>The monthly job of checking that the books match what happened.</dd></dl></div></details>
+</section>
+</main>
+<script>
+const b=document.getElementById('all'),steps=[...document.querySelectorAll('details.step')];
+const label=()=>{b.textContent=steps.every(d=>d.open)?'Close every step':'Open every step'};
+b.addEventListener('click',()=>{const open=!steps.every(d=>d.open);steps.forEach(d=>{d.open=open});label()});
+steps.forEach(d=>d.addEventListener('toggle',label));
+</script>
+</body>
+</html>

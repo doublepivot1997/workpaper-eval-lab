@@ -1,0 +1,22 @@
+CARD PAYOUT RECONCILIATION PROCEDURE - Tidewater Supply Co.
+
+Background: the sales system posts every card charge and refund to 1250 Processor Receivable - Paylane at the gross amount, daily. That is already done and is not part of this task. Paylane then pays out the balance, net of its fees, to the operating bank account.
+
+1. Scope: at each month-end close, reconcile every Paylane payout whose effective date falls in the period, plus any payout listed as in transit on the prior period workpaper.
+2. Matching: match each payout to a bank deposit by the payout ID in the bank description. The bank amount must equal the payout's net total on the report exactly.
+3. Entry: one journal entry dated the last day of the period.
+   - Debit 1010 Operating Cash for the net of every matched payout deposited in the period, including prior-period in-transit payouts that arrived.
+   - Debit 6200 Merchant Processing Fees for all fees on payouts with an effective date in the period, deposited or not.
+   - Debit 6250 Chargeback Losses for the gross amount of dispute rows on those payouts. Dispute fees go to 6200.
+   - Credit 1250 Processor Receivable - Paylane for the total.
+   Do not record charges or refunds again. The sales system already did.
+4. In transit: a payout with an effective date in the last 3 business days of the period and no bank deposit yet is in transit. Its fees and chargebacks are recorded now, its net stays in 1250, and it is listed as in transit. No cash is recorded for it.
+5. Ask the client before doing anything (decision "ask") if:
+   - the report contains a reporting category other than charge, refund, or dispute, or
+   - any row is in a currency other than usd.
+6. Flag for the reviewer and do not propose an entry (decision "flag") if:
+   - a bank deposit does not equal the payout's net total,
+   - a Paylane bank deposit names a payout that is not on the report or the prior period workpaper,
+   - a payout has no bank deposit and its effective date is earlier than the last 3 business days of the period,
+   - the same payout is deposited more than once, or
+   - a report row's net does not equal gross minus fee.

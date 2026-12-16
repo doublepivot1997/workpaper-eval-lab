@@ -1,0 +1,5 @@
+account,date,journal,reference,memo,debit,credit
+1300,2026-02-25,AP,NMI-40810,Northgate Mutual Insurance NMI-40810,24000.00,0.00
+1300,2026-03-31,GJ,AMORT-2026-03,Amortization Northgate Mutual Insurance NMI-40810,0.00,2000.00
+1300,2026-04-30,GJ,AMORT-2026-04,Amortization Northgate Mutual Insurance NMI-40810,0.00,4000.00
+1300,2026-05-31,GJ,AMORT-2026-05,Amortization Northgate Mutual Insurance NMI-40810,0.00,2000.00

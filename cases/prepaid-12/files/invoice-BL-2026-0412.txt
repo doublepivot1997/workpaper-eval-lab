@@ -1,0 +1,12 @@
+INVOICE
+From: Brightledger Software
+Bill to: Tidewater Supply Co.
+Invoice no: BL-2026-0412
+Invoice date: 2026-03-30
+
+Line | Description | Amount
+1 | Demand forecasting module, 12 months | $10,800.00
+
+Service period: 12 months beginning on the activation date
+Total due: $10,800.00
+Terms: Net 30

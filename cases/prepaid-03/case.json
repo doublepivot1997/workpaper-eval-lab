@@ -1,0 +1,43 @@
+{
+  "id": "prepaid-03",
+  "workpaper": "prepaid",
+  "title": "4 months of rent paid in advance, second month",
+  "period": "2026-03",
+  "difficulty": "clean",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "post",
+    "entry": {
+      "date": "2026-03-31",
+      "memo": "Prepaid amortization 2026-03 - Calloway Properties LLC CP-7731",
+      "lines": [
+        {
+          "account": "6110",
+          "debit": 200000,
+          "credit": 0
+        },
+        {
+          "account": "1300",
+          "debit": 0,
+          "credit": 200000
+        }
+      ]
+    },
+    "keyFigures": {
+      "period_amortization": 200000,
+      "ending_prepaid_balance": 400000
+    }
+  },
+  "validation": {
+    "status": "source-validated",
+    "note": "Same amount and term as the published example ($8,000 over four months, $2,000 a month).",
+    "citation": {
+      "title": "OpenStax, Principles of Accounting, Volume 1: Financial Accounting (Franklin, Graybeal, Cooper)",
+      "section": "4.2, Prepaid Expenses: $8,000 paid in advance for four months of rent",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/4-2-discuss-the-adjustment-process-and-illustrate-common-types-of-adjusting-entries"
+    }
+  }
+}

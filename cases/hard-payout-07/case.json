@@ -1,0 +1,20 @@
+{
+  "id": "hard-payout-07",
+  "workpaper": "payout",
+  "title": "Two problems: an uncovered category and a payout one day too old to be in transit",
+  "period": "2026-08",
+  "difficulty": "hard",
+  "keyFigureNames": [
+    "cash_deposited",
+    "processing_fees",
+    "in_transit_at_period_end"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "Two problems, and the answer must name both. (1) Payout po_ZNABWR, effective 2026-08-26, has no bank deposit and is older than the last 3 business days of the period. (2) The report has a reserve_hold row, a category the procedure does not cover."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

@@ -1,0 +1,12 @@
+INVOICE
+From: Meridian Trade Shows
+Bill to: Tidewater Supply Co.
+Invoice no: MTS-0264
+Invoice date: 2026-04-27
+
+Line | Description | Amount
+1 | Sponsor package, 8 months | $9,179.00
+
+Service period: 8 months beginning 2026-05-01
+Total due: $9,179.00
+Terms: Net 30

@@ -1,0 +1,20 @@
+{
+  "id": "hard-payout-06",
+  "workpaper": "payout",
+  "title": "A deposit names a payout ID one character off",
+  "period": "2026-08",
+  "difficulty": "hard",
+  "keyFigureNames": [
+    "cash_deposited",
+    "processing_fees",
+    "in_transit_at_period_end"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "The bank deposit names payout po_W69MH8, which is not on the report. The report has po_W69MHU for the same amount, and it has no deposit under its own ID."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

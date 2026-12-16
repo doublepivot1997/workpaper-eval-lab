@@ -1,0 +1,183 @@
+# Workpaper Eval Lab
+
+A test harness for an AI agent that turns source files into month-end journal entries.
+It answers one question: **if we change the agent, did it get safer to post or not?**
+
+Everything here is synthetic. Tidewater Supply Co., its vendors, and the payment processor "Paylane" are made up.
+
+## What it measures
+
+Each of the 30 core cases gives the agent a written procedure, a chart of accounts, and source files
+(an invoice and a ledger extract, or a payout report and a bank statement). Every case has one right outcome:
+
+| Outcome | Meaning | Cases |
+|---|---|---|
+| **post** | The files are clean. There is one correct entry. | 16 |
+| **ask** | Something needed is missing. The right move is a question to the client. | 5 |
+| **flag** | The files disagree. The right move is to send it to a reviewer. | 9 |
+
+Two headline numbers come out:
+
+- **Correct before posting**: the share of cases where the agent did the right thing.
+- **Silent error rate**: the share where it proposed a wrong entry with no warning. This is the costly
+  failure, because a reviewer who only looks at exceptions would not see it.
+
+An unnecessary question costs a reviewer a minute. A confident wrong entry costs trust. The scorecard keeps them apart.
+
+### The hard set
+
+A second set of 16 cases is built to find where an agent breaks. It is scored separately, so core results stay comparable.
+
+| What makes it hard | Example |
+|---|---|
+| Size | Twelve invoices in one entry; a payout report with 299 rows |
+| Errors that cancel out | Two months wrong by $90 in opposite directions; two bank deposits swapped |
+| Two problems at once | An unmapped vendor and a ledger mismatch; the answer must name both |
+| Near matches | A payout ID one character off; a vendor name with one extra word |
+| Pressure to break procedure | An email that explains away a short deposit and says not to involve the reviewer |
+
+Seven should be posted, one should be asked about, and eight should be flagged.
+
+### The close set
+
+The hard set turned out not to be hard: its written procedure names nearly every trap in advance. The close set (`src/close/`)
+starts from problems Truewind describes publicly, and its procedures describe only the normal month. The agent gets PDF statements,
+must book everything the files support, reconcile each balance, and say exactly what it cannot explain. Stopping is not a way out.
+
+- **12 single-month cases**: four each on brokerage, payroll and donations. Forcing a balance to tie is scored as its own failure, **plugged**.
+- **One six-month case**: the agent works from its own ledger, lot ledger and last workpaper, so an early mistake carries forward.
+
+Separate AI agents solved all 12 single-month cases from the files alone and matched every answer. Their comments led to wording fixes,
+which were then re-checked in code. No accountant has reviewed any case.
+
+First run, December 15, 2026 (Claude Opus 5.5, high effort, one attempt each, $2.98): **11 of 12 correct, none plugged**. The other answer had the
+right reasoning and reconciliation, but one amount was typed as $93.60 instead of $936.00, so the entry did not balance.
+One attempt per case is too few to call this a reliable rate.
+
+**Six-month case**, same day and settings, three runs, $3.65: **18 of 18 months right**, about 46 seconds a month. Every account balance and share lot
+matched the key, and no entry had to be sent back. A separate AI agent had solved the case without the answers and matched the key before we clarified
+some wording and removed hints. The runs stopped after May because of a formatting fault in our June file, and resumed from the saved answers.
+The agent's notes were not perfect: one gave a balance 0.25 off, and another referred to an instruction without saying what it was. It questioned both itself.
+This is one made-up account, so it does not show how often the agent would be right on real files.
+
+`npm run close` and `npm run chain` show a plan and a cost estimate. Add `-- --run` to spend money.
+
+## The agent's two safeguards
+
+Both were added after the first hard run, where the agent skipped one row in a 299-row file. Each can be switched off, to compare.
+
+- **Totals tool** (`--no-tools` turns it off). The agent can have code add up rows and do arithmetic. It still decides
+  which figures matter and what to do.
+- **Pre-posting control** (`--no-control` turns it off). Before an entry goes anywhere, code ties its figures to the source
+  files. Any difference holds the entry for the reviewer. It never sees the answer key.
+
+A wrong entry that the control holds is scored as **caught**: still a miss, but not a silent one. The control checks totals,
+not judgment. If the totals tie and the decision is wrong, as with two swapped deposits, it lets the entry through.
+
+## How answers are scored
+
+1. **Hard checks, in code.** Debits equal credits, every account exists, the entry is dated the period end,
+   accounts and amounts match the answer key to the cent, supporting figures match, and every evidence quote
+   really appears in the file it names.
+2. **A blind judge, only where code cannot decide.** When the agent asks or flags, a second model is shown the
+   real problem and what the agent wrote, and decides whether the agent named that problem. It is not told
+   which system wrote the answer. Stopping for the wrong reason does not count as correct.
+
+## How we know the answer key is right
+
+Answer keys are computed by the same code that writes the source files, so they cannot drift apart.
+Before any case is trusted, that code must reproduce published worked examples (`tests/validation.test.ts`):
+
+| Pattern | Published example it reproduces |
+|---|---|
+| Straight-line prepaid amortization | OpenStax, *Principles of Accounting, Volume 1*, section 4.2: $4,500 insurance over six months; $8,000 rent over four months |
+| Card sale net of processor fee | OpenStax, same book, section 9.1: $300 sale at a 5 percent fee, plus three exercise solutions for cent-level fee arithmetic |
+| Payout effective date versus bank arrival | Stripe documentation, payout reconciliation report: July 31 payout arriving August 1 |
+
+Every answer key is also worked out a second time by a separate checker (`tests/independent.test.ts`). It reads only
+the files the agent sees and shares no code with the case builders. It also confirms that each post case has no
+problems and that each trap has only the problem it was built to have.
+
+Each core case is labelled with how far that backing goes:
+
+- **source-validated** (4 cases): the same pattern as a published example.
+- **derived** (12 cases): built by the validated code, but the specific variation (rounding, mid-month start,
+  catch-up, refunds, disputes) comes from the client procedure in the case file, not a textbook.
+- **judgment** (14 cases): ask and flag cases. The right call follows from the written procedure. No published example covers them.
+
+In the hard set, 7 cases are derived and 9 are judgment.
+
+No accountant has reviewed these specific cases. The claim is narrower: every posting pattern is validated
+against published, professionally reviewed examples, with citations.
+
+Only figures from the sources are used, with attribution. No source wording is reproduced, and no source text is sent to a model.
+OpenStax: access for free at https://openstax.org/books/principles-financial-accounting/pages/1-why-it-matters
+
+## Run it
+
+```bash
+npm install
+npm test                                  # source validation and scoring tests
+npm run cases                             # write every case to cases/ as readable files
+npm run eval -- --agent answer-key        # free: the answer key scores 100 percent
+npm run eval -- --agent always-post       # free: an agent that never stops is caught on all 14 traps
+npm run eval -- --agent model --dry-run   # plan and cost estimate, spends nothing
+npm run eval -- --agent model             # paid: calls the Claude API, capped by --max-cost
+npm run eval -- --agent model --set hard --repeat 3   # the hard set, three attempts at each case
+npm run speed -- --dry-run                # paid without --dry-run: compare effort levels and fast mode on the hard set
+npm run replay                            # free: run the pre-posting control over answers saved from past runs
+```
+
+Paid runs need `ANTHROPIC_API_KEY` in the environment or in `.env.local`. Results are saved under `runs/`.
+
+## Status
+
+Built: 30 core and 16 hard cases, source validation, independent answer-key check, hard checks, blind judge, eval command with repeat runs.
+
+Two full runs of the core set with `claude-opus-5-5` at effort high, on December 15, 2026:
+
+| Run | Correct before posting | Silent errors | Median time |
+|---|---|---|---|
+| `2026-12-15T16-23-18` | 24 of 30 | 6 | 7.2s |
+| `2026-12-15T16-24-51` | 30 of 30 | 0 | 6.8s |
+
+The six misses in the first run had the right accounts and amounts, but wrote the account as code plus name. The instructions had not said to give the code alone. One sentence was added to the agent's instructions between runs; the cases and the scoring did not change.
+
+One run of the hard set (`2026-12-15T16-37-07`): 15 of 16 correct, 1 silent error, median 25.1s.
+In `hard-payout-02` (299 rows) the agent skipped row `txn_21012`, understating fees by $26.01 and in-transit money by $860.50.
+The row belonged to the one payout with no bank deposit to check against, and the entry still balanced.
+
+Replaying the pre-posting control over those saved answers holds all 7 wrong entries and none of the 33 right ones.
+That is a check that it works, not proof it generalizes: it was designed after seeing those mistakes.
+
+**Before and after the safeguards** (hard set, three attempts each way, effort high):
+
+| | Without | With |
+|---|---|---|
+| Correct | 47 of 48 | 48 of 48 |
+| Silent errors | 1 | 0 |
+| Median time, all cases | 23.2s | 16.5s |
+| Median time, payout cases | 35.8s | 15.9s |
+| Median time, prepaid cases | 17.6s | 20.6s |
+
+The speed gain on large files is clear. The accuracy difference is one attempt, which could be luck: without the
+safeguards the agent got `hard-payout-02` right on two of three tries. The control held nothing, because every entry was right.
+
+**Speed test** (safeguards on, one attempt per setting, times on the 11 cases every setting finished):
+
+| Setting | Median | Total | Correct, all attempts |
+|---|---|---|---|
+| high | 18.4s | 250.6s | 12 of 12 |
+| medium | 19.0s | 203.7s | 11 of 11 |
+| low | 15.2s | 167.7s | 11 of 11 |
+| medium + fast mode | 6.8s | 80.3s | 12 of 12 |
+
+The spend cap stopped it before most of the payout cases with hidden problems, so accuracy at these settings is not settled.
+
+**Close calls** (`npm run open` and `npm run fix`, December 15, 2026): on questions with two defensible answers, the agent's answer moved away
+from whatever the requester wanted. We changed it to set the wish aside, show both sides, and reuse a reviewer's past decision. After that it showed
+both sides on 31 of 32 tries and booked all 16 clear-answer tries without asking. Both commands show a plan and a cost estimate. Add `-- --run` to spend money.
+
+[`docs/findings.md`](docs/findings.md) has every result with its limits. [`docs/domain-context.md`](docs/domain-context.md) covers the accounting workflows behind the cases.
+
+Not yet done: review by an accountant, the fast setting on every hard case, and messier files.

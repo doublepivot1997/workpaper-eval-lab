@@ -1,0 +1,12 @@
+INVOICE
+From: Ironwood Equipment Services
+Bill to: Tidewater Supply Co.
+Invoice no: IES-6120
+Invoice date: 2025-12-04
+
+Line | Description | Amount
+1 | Forklift maintenance plan, 12 months | $10,477.00
+
+Service period: 12 months beginning 2025-12-08
+Total due: $10,477.00
+Terms: Net 30

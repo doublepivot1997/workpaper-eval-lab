@@ -1,0 +1,43 @@
+{
+  "id": "prepaid-04",
+  "workpaper": "prepaid",
+  "title": "Amount that does not divide evenly, final month",
+  "period": "2026-12",
+  "difficulty": "tricky",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "post",
+    "entry": {
+      "date": "2026-12-31",
+      "memo": "Prepaid amortization 2026-12 - Brightledger Software BL-2026-0114",
+      "lines": [
+        {
+          "account": "6120",
+          "debit": 83337,
+          "credit": 0
+        },
+        {
+          "account": "1300",
+          "debit": 0,
+          "credit": 83337
+        }
+      ]
+    },
+    "keyFigures": {
+      "period_amortization": 83337,
+      "ending_prepaid_balance": 0
+    }
+  },
+  "validation": {
+    "status": "derived",
+    "note": "Straight-line pattern is source-validated. The rounding rule (last month takes the remainder) comes from the procedure.",
+    "citation": {
+      "title": "OpenStax, Principles of Accounting, Volume 1: Financial Accounting (Franklin, Graybeal, Cooper)",
+      "section": "4.2, Prepaid Expenses: $4,500 insurance policy covering six months",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/4-2-discuss-the-adjustment-process-and-illustrate-common-types-of-adjusting-entries"
+    }
+  }
+}

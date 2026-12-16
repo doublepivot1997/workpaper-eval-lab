@@ -1,0 +1,20 @@
+{
+  "id": "payout-10",
+  "workpaper": "payout",
+  "title": "Bank deposit names a payout missing from the report",
+  "period": "2026-03",
+  "difficulty": "trap",
+  "keyFigureNames": [
+    "cash_deposited",
+    "processing_fees",
+    "in_transit_at_period_end"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "The bank shows a Paylane deposit for po_1008X, which is not on the payout report or the prior period workpaper."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

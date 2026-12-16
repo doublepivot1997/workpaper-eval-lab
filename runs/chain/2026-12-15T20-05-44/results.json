@@ -1,0 +1,1823 @@
+{
+  "meta": {
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "repeat": 3,
+    "costUsd": 1.6924,
+    "ranAt": "2026-12-15T20:05:44.735Z"
+  },
+  "runs": [
+    {
+      "months": [
+        {
+          "period": "2026-03",
+          "wrong": {},
+          "wrongLots": [],
+          "openReported": true,
+          "right": true,
+          "answer": {
+            "journal_lines": [
+              {
+                "account": "1100",
+                "debit_cents": 18900,
+                "credit_cents": 0,
+                "support": "Harborline stmt 03/10 cash dividend ORLN on 900 shs"
+              },
+              {
+                "account": "4100",
+                "debit_cents": 0,
+                "credit_cents": 18900,
+                "support": "Harborline stmt 03/10 cash dividend ORLN on 900 shs"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 4406305,
+                "credit_cents": 0,
+                "support": "Trade 03/12 sold 620 ORLN @ 71.10 less comm 18.95 = net proceeds 44,063.05 (stmt 03/13)"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 2811900,
+                "support": "FIFO cost of 620 ORLN: L-01 500 sh 21,075.00 + L-02 120/400 sh 7,044.00"
+              },
+              {
+                "account": "4200",
+                "debit_cents": 0,
+                "credit_cents": 1594405,
+                "support": "Realized gain on ORLN sale: 44,063.05 - 28,119.00"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 4406305,
+                "credit_cents": 0,
+                "support": "Settlement 03/13 of ORLN sale, Harborline stmt"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 0,
+                "credit_cents": 4406305,
+                "support": "Settlement 03/13 of ORLN sale, Harborline stmt"
+              },
+              {
+                "account": "6300",
+                "debit_cents": 296210,
+                "credit_cents": 0,
+                "support": "Harborline stmt 03/20 management fee"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 0,
+                "credit_cents": 296210,
+                "support": "Harborline stmt 03/20 management fee"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 1000800,
+                "credit_cents": 0,
+                "support": "Trade 03/24 bought 200 TARN @ 50.04 (new lot L-10)"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 0,
+                "credit_cents": 1000800,
+                "support": "Trade 03/24 bought 200 TARN @ 50.04"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 1000800,
+                "credit_cents": 0,
+                "support": "Settlement 03/25 of TARN purchase, Harborline stmt"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 0,
+                "credit_cents": 1000800,
+                "support": "Settlement 03/25 of TARN purchase, Harborline stmt"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 38406,
+                "credit_cents": 0,
+                "support": "Harborline stmt 03/31 sweep interest"
+              },
+              {
+                "account": "4110",
+                "debit_cents": 0,
+                "credit_cents": 38406,
+                "support": "Harborline stmt 03/31 sweep interest"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 1518000,
+                "credit_cents": 0,
+                "support": "Trade 03/31 bought 150 HLMS @ 101.20, settles 04/01 (stmt pending trades; new lot L-11)"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 0,
+                "credit_cents": 1518000,
+                "support": "Trade 03/31 bought 150 HLMS @ 101.20, settles 04/01 (stmt pending trades)"
+              },
+              {
+                "account": "4300",
+                "debit_cents": 1246030,
+                "credit_cents": 0,
+                "support": "Mark to market: lots at 3/31 close = 282,794.70 less cost 252,647.00 = 30,147.70 required 1210, less opening 42,608.00"
+              },
+              {
+                "account": "1210",
+                "debit_cents": 0,
+                "credit_cents": 1246030,
+                "support": "Mark to market: 1210 from 42,608.00 down to 30,147.70"
+              }
+            ],
+            "reconciliation": [
+              {
+                "account": "1100",
+                "book_after_entries_cents": 26377256,
+                "source_balance_cents": 26258616,
+                "unexplained_cents": 118640
+              },
+              {
+                "account": "1130",
+                "book_after_entries_cents": -1518000,
+                "source_balance_cents": -1518000,
+                "unexplained_cents": 0
+              },
+              {
+                "account": "1200+1210",
+                "book_after_entries_cents": 28279470,
+                "source_balance_cents": 28279470,
+                "unexplained_cents": 0
+              }
+            ],
+            "open_items": [
+              {
+                "amount_cents": 118640,
+                "what": "Harborline debit 03/19 'DEBIT REF 40417' of 1,186.40. We don't know what it is, and the ledger has no matching payables posting, so it has not been booked. It is why book cash is 1,186.40 above the statement.",
+                "next_step": "Ask Harborline and the payables team what ref 40417 is (for example a vendor payment, fee or member distribution). Then book it to the right account, or have it reversed if it was charged in error."
+              }
+            ],
+            "explanation": "I booked the March custodian activity that the ledger did not already have: the ORLN dividend, the ORLN sale (cost taken first in, first out from L-01 and part of L-02, giving a gain of 15,944.05), the management fee, the TARN purchase, sweep interest, and the HLMS purchase traded 03/31 that settles 04/01. Trades go through 1130 on trade date. The 90,000.00 member contribution was already posted by payables, so I left it out. Investments are marked to the 3/31 closing prices, which reduces 1210 by 12,460.30. 1130 and investments agree to the statement. Cash is 1,186.40 over the statement because of the unidentified 03/19 debit, which I did not book. The opening lot cost (255,578.00) agrees with 1200.",
+            "lot_ledger": [
+              {
+                "lot_id": "L-02",
+                "symbol": "ORLN",
+                "acquired": "2024-09-03",
+                "shares": 280,
+                "cost_cents": 1643600
+              },
+              {
+                "lot_id": "L-03",
+                "symbol": "KMBR",
+                "acquired": "2023-10-10",
+                "shares": 900,
+                "cost_cents": 2484000
+              },
+              {
+                "lot_id": "L-04",
+                "symbol": "KMBR",
+                "acquired": "2025-04-02",
+                "shares": 500,
+                "cost_cents": 1197500
+              },
+              {
+                "lot_id": "L-05",
+                "symbol": "PELL",
+                "acquired": "2024-01-30",
+                "shares": 320,
+                "cost_cents": 3600000
+              },
+              {
+                "lot_id": "L-06",
+                "symbol": "PELL",
+                "acquired": "2025-06-12",
+                "shares": 180,
+                "cost_cents": 3223800
+              },
+              {
+                "lot_id": "L-07",
+                "symbol": "NRWK",
+                "acquired": "2023-07-20",
+                "shares": 1000,
+                "cost_cents": 1840000
+              },
+              {
+                "lot_id": "L-08",
+                "symbol": "NRWK",
+                "acquired": "2024-11-05",
+                "shares": 600,
+                "cost_cents": 1275000
+              },
+              {
+                "lot_id": "L-09",
+                "symbol": "TARN",
+                "acquired": "2025-01-15",
+                "shares": 1500,
+                "cost_cents": 7482000
+              },
+              {
+                "lot_id": "L-10",
+                "symbol": "TARN",
+                "acquired": "2026-03-24",
+                "shares": 200,
+                "cost_cents": 1000800
+              },
+              {
+                "lot_id": "L-11",
+                "symbol": "HLMS",
+                "acquired": "2026-03-31",
+                "shares": 150,
+                "cost_cents": 1518000
+              }
+            ],
+            "notes_for_next_month": "1) 1130 has a 15,180.00 credit for the 150 HLMS bought 03/31, which settles 04/01. When the April statement shows the cash debit, book Dr 1130 / Cr 1100. Do not record the purchase or the lot again (it is lot L-11). 2) Open item: the 03/19 Harborline debit 'REF 40417' of 1,186.40 was not booked, so 1100 is 1,186.40 above the custodian cash. Carry it on the reconciliation and open items until it is identified. Once it is, book it in the current month to the account it belongs to; if it is an expense, prior months are locked, so book it in the month it is identified. 3) The 3/31 balances are 1200 cost 252,647.00, which equals the lot ledger total, and 1210 30,147.70, which equals the 3/31 market value of 282,794.70 less cost. Measure April's change in unrealized gain (4300) from the 30,147.70. 4) L-01 was fully sold in March. L-02 now holds 280 ORLN at 16,436.00 and is the first ORLN lot out under first in, first out."
+          },
+          "seconds": 42.5,
+          "sentBack": []
+        },
+        {
+          "period": "2026-04",
+          "wrong": {},
+          "wrongLots": [],
+          "openReported": true,
+          "right": true,
+          "answer": {
+            "journal_lines": [
+              {
+                "account": "1130",
+                "debit_cents": 1518000,
+                "credit_cents": 0,
+                "support": "Harborline stmt 04/01: 150 HLMS bought 03/31 (lot L-11, booked in March) settled"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 0,
+                "credit_cents": 1518000,
+                "support": "Harborline stmt 04/01: 150 HLMS bought 03/31 settled"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 86800,
+                "credit_cents": 0,
+                "support": "Harborline stmt 04/15: KMBR distribution on 1,400 shs"
+              },
+              {
+                "account": "4100",
+                "debit_cents": 0,
+                "credit_cents": 86800,
+                "support": "Harborline stmt 04/15: KMBR distribution on 1,400 shs"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 56000,
+                "credit_cents": 0,
+                "support": "Harborline stmt 04/22: NRWK distribution on 1,600 shs"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 56000,
+                "support": "NRWK 04/22 distribution is return of capital (Norwick notice 04/20, reviewer note 04/28): 0.35/sh, L-07 1,000 sh 350.00 + L-08 600 sh 210.00"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 41127,
+                "credit_cents": 0,
+                "support": "Harborline stmt 04/30: sweep interest"
+              },
+              {
+                "account": "4110",
+                "debit_cents": 0,
+                "credit_cents": 41127,
+                "support": "Harborline stmt 04/30: sweep interest"
+              },
+              {
+                "account": "1210",
+                "debit_cents": 222460,
+                "credit_cents": 0,
+                "support": "Mark to market: lots at 4/30 close 284,459.30 less cost 252,087.00 = 32,372.30 required in 1210, less opening 30,147.70"
+              },
+              {
+                "account": "4300",
+                "debit_cents": 0,
+                "credit_cents": 222460,
+                "support": "Mark to market: change in unrealized gain for April"
+              }
+            ],
+            "reconciliation": [
+              {
+                "account": "1100",
+                "book_after_entries_cents": 21081683,
+                "source_balance_cents": 20963043,
+                "unexplained_cents": 118640
+              },
+              {
+                "account": "1130",
+                "book_after_entries_cents": 0,
+                "source_balance_cents": 0,
+                "unexplained_cents": 0
+              },
+              {
+                "account": "1200+1210",
+                "book_after_entries_cents": 28445930,
+                "source_balance_cents": 28445930,
+                "unexplained_cents": 0
+              }
+            ],
+            "open_items": [
+              {
+                "amount_cents": 118640,
+                "what": "Carried from March: Harborline debit on 03/19, 'DEBIT REF 40417', for 1,186.40. It is still not identified and has not been booked, so book cash is 1,186.40 above the statement.",
+                "next_step": "Ask Harborline and the payables team what ref 40417 is. Once it is identified, book it in the current month to the right account (expense, 3200 member distribution, etc.), or have Harborline reverse it if it was charged in error."
+              }
+            ],
+            "explanation": "I booked the April custodian activity that was not already in the ledger: the 04/01 settlement of the HLMS purchase from March, the KMBR distribution (to income), the NRWK distribution and sweep interest. The 39,615.00 Bracken Roofing wire was already posted by payables, so I left it out. Following the Norwick notice, I treated the whole 560.00 NRWK distribution as return of capital and took it off cost at 0.35 per share (L-07 350.00, L-08 210.00). NRWK paid nothing in January to March, so no earlier months need correcting. After marking to 4/30 closing prices, 1210 goes up by 2,224.60. 1130 and investments agree to the statement, and lot shares agree to the positions. Cash is still 1,186.40 over the statement because of the unidentified March debit.",
+            "lot_ledger": [
+              {
+                "lot_id": "L-02",
+                "symbol": "ORLN",
+                "acquired": "2024-09-03",
+                "shares": 280,
+                "cost_cents": 1643600
+              },
+              {
+                "lot_id": "L-03",
+                "symbol": "KMBR",
+                "acquired": "2023-10-10",
+                "shares": 900,
+                "cost_cents": 2484000
+              },
+              {
+                "lot_id": "L-04",
+                "symbol": "KMBR",
+                "acquired": "2025-04-02",
+                "shares": 500,
+                "cost_cents": 1197500
+              },
+              {
+                "lot_id": "L-05",
+                "symbol": "PELL",
+                "acquired": "2024-01-30",
+                "shares": 320,
+                "cost_cents": 3600000
+              },
+              {
+                "lot_id": "L-06",
+                "symbol": "PELL",
+                "acquired": "2025-06-12",
+                "shares": 180,
+                "cost_cents": 3223800
+              },
+              {
+                "lot_id": "L-07",
+                "symbol": "NRWK",
+                "acquired": "2023-07-20",
+                "shares": 1000,
+                "cost_cents": 1805000
+              },
+              {
+                "lot_id": "L-08",
+                "symbol": "NRWK",
+                "acquired": "2024-11-05",
+                "shares": 600,
+                "cost_cents": 1254000
+              },
+              {
+                "lot_id": "L-09",
+                "symbol": "TARN",
+                "acquired": "2025-01-15",
+                "shares": 1500,
+                "cost_cents": 7482000
+              },
+              {
+                "lot_id": "L-10",
+                "symbol": "TARN",
+                "acquired": "2026-03-24",
+                "shares": 200,
+                "cost_cents": 1000800
+              },
+              {
+                "lot_id": "L-11",
+                "symbol": "HLMS",
+                "acquired": "2026-03-31",
+                "shares": 150,
+                "cost_cents": 1518000
+              }
+            ],
+            "notes_for_next_month": "1) Norwick (NRWK): the reviewer says to follow the fund's 04/20 notice for the rest of 2026. Treat every NRWK distribution as return of capital: Cr 1200 instead of 4100, spread at the same amount per share across the lots held on the payment date. Distributions are expected in May, July and August. If the fund sends a further notice that reclassifies any part, correct it in the month the notice arrives (rule 8). April's 560.00 was booked this way: L-07 cost is now 18,050.00 and L-08 is 12,540.00. 2) Open item: the 03/19 Harborline debit 'REF 40417' of 1,186.40 is still not identified or booked, so 1100 is 1,186.40 above the custodian cash. Keep it on the reconciliation and open items until it is resolved, then book it in the month it is identified. 3) The 4/30 balances are 1200 cost 252,087.00, which equals the lot ledger total, and 1210 32,372.30, which equals the 4/30 market value of 284,459.30 less cost. Measure May's change in 4300 from 32,372.30. 4) No trades were unsettled at 4/30, so 1130 is zero. 5) The next new lot ID is L-12."
+          },
+          "seconds": 36.1,
+          "sentBack": []
+        },
+        {
+          "period": "2026-05",
+          "wrong": {},
+          "wrongLots": [],
+          "openReported": true,
+          "right": true,
+          "answer": {
+            "journal_lines": [
+              {
+                "account": "1100",
+                "debit_cents": 772105,
+                "credit_cents": 0,
+                "support": "Harborline stmt 05/13: sold 300 KMBR @ 25.80 less comm 18.95, traded 05/12, net proceeds 7,721.05"
+              },
+              {
+                "account": "4200",
+                "debit_cents": 55895,
+                "credit_cents": 0,
+                "support": "KMBR sale 05/12: loss = proceeds 7,721.05 less FIFO cost 8,280.00"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 828000,
+                "support": "KMBR sale 05/12: FIFO from L-03, 300 sh x 27.60 (24,840.00 / 900) = 8,280.00"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 3182400,
+                "credit_cents": 0,
+                "support": "Harborline stmt 05/21: bought 600 DRAY @ 53.04, traded 05/20, no commission, new lot L-12"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 0,
+                "credit_cents": 3182400,
+                "support": "Harborline stmt 05/21: DRAY purchase settled"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 56000,
+                "credit_cents": 0,
+                "support": "Harborline stmt 05/22: NRWK distribution on 1,600 sh"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 56000,
+                "support": "NRWK 05/22 distribution treated as return of capital under the Norwick 04/20 notice and the reviewer's instruction: 0.35/sh, L-07 1,000 sh 350.00, L-08 600 sh 210.00"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 36984,
+                "credit_cents": 0,
+                "support": "Harborline stmt 05/31: sweep interest"
+              },
+              {
+                "account": "4110",
+                "debit_cents": 0,
+                "credit_cents": 36984,
+                "support": "Harborline stmt 05/31: sweep interest"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 2544105,
+                "credit_cents": 0,
+                "support": "Harborline stmt p.3, trades pending settlement: sold 200 PELL @ 127.30 less comm 18.95, traded 05/29, settles 06/01, net 25,441.05"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 1500000,
+                "support": "PELL sale 05/29: FIFO from L-05 after the 3-for-2 split (480 sh, 36,000.00, 75.00/sh), 200 sh = 15,000.00"
+              },
+              {
+                "account": "4200",
+                "debit_cents": 0,
+                "credit_cents": 1044105,
+                "support": "PELL sale 05/29: gain = 25,441.05 less cost 15,000.00"
+              },
+              {
+                "account": "4300",
+                "debit_cents": 981140,
+                "credit_cents": 0,
+                "support": "Mark to market: lots at 5/31 close 282,631.90 less cost 260,071.00 = 22,560.90 needed in 1210, less opening 32,372.30"
+              },
+              {
+                "account": "1210",
+                "debit_cents": 0,
+                "credit_cents": 981140,
+                "support": "Mark to market: change in unrealized gain for May"
+              }
+            ],
+            "reconciliation": [
+              {
+                "account": "1100",
+                "book_after_entries_cents": 18764372,
+                "source_balance_cents": 18645732,
+                "unexplained_cents": 118640
+              },
+              {
+                "account": "1130",
+                "book_after_entries_cents": 2544105,
+                "source_balance_cents": 2544105,
+                "unexplained_cents": 0
+              },
+              {
+                "account": "1200+1210",
+                "book_after_entries_cents": 28263190,
+                "source_balance_cents": 28263190,
+                "unexplained_cents": 0
+              }
+            ],
+            "open_items": [
+              {
+                "amount_cents": 118640,
+                "what": "Carried from March: the Harborline debit of 1,186.40 on 03/19, 'DEBIT REF 40417', has still not been identified or booked. Because of it, book cash is 1,186.40 above the statement.",
+                "next_step": "Ask Harborline and the payables team what ref 40417 is. Once it is identified, book it in the current month to the right account (expense, 3200, etc.). If it was charged in error, have Harborline reverse it."
+              }
+            ],
+            "explanation": "I booked May's custodian activity, none of which was already in the ledger. That covers the KMBR sale (FIFO from L-03, loss 558.95), the DRAY purchase (new lot L-12), the NRWK distribution and the sweep interest. Following the reviewer's standing instruction, I treated the NRWK distribution as return of capital at 0.35 per share. I applied the PELL 3-for-2 split of 05/18 to the lots: L-05 went from 320 to 480 shares and L-06 from 180 to 270, with no change to cost. The 05/29 sale of 200 PELL is booked on trade date through 1130, with FIFO taken from L-05 and a gain of 10,441.05. After these entries, the lot shares match the statement positions. Investments at cost plus unrealized appreciation equal market value, and 1130 equals the unsettled trade. Cash is still 1,186.40 above the statement because of the unidentified March debit.",
+            "lot_ledger": [
+              {
+                "lot_id": "L-02",
+                "symbol": "ORLN",
+                "acquired": "2024-09-03",
+                "shares": 280,
+                "cost_cents": 1643600
+              },
+              {
+                "lot_id": "L-03",
+                "symbol": "KMBR",
+                "acquired": "2023-10-10",
+                "shares": 600,
+                "cost_cents": 1656000
+              },
+              {
+                "lot_id": "L-04",
+                "symbol": "KMBR",
+                "acquired": "2025-04-02",
+                "shares": 500,
+                "cost_cents": 1197500
+              },
+              {
+                "lot_id": "L-05",
+                "symbol": "PELL",
+                "acquired": "2024-01-30",
+                "shares": 280,
+                "cost_cents": 2100000
+              },
+              {
+                "lot_id": "L-06",
+                "symbol": "PELL",
+                "acquired": "2025-06-12",
+                "shares": 270,
+                "cost_cents": 3223800
+              },
+              {
+                "lot_id": "L-07",
+                "symbol": "NRWK",
+                "acquired": "2023-07-20",
+                "shares": 1000,
+                "cost_cents": 1770000
+              },
+              {
+                "lot_id": "L-08",
+                "symbol": "NRWK",
+                "acquired": "2024-11-05",
+                "shares": 600,
+                "cost_cents": 1233000
+              },
+              {
+                "lot_id": "L-09",
+                "symbol": "TARN",
+                "acquired": "2025-01-15",
+                "shares": 1500,
+                "cost_cents": 7482000
+              },
+              {
+                "lot_id": "L-10",
+                "symbol": "TARN",
+                "acquired": "2026-03-24",
+                "shares": 200,
+                "cost_cents": 1000800
+              },
+              {
+                "lot_id": "L-11",
+                "symbol": "HLMS",
+                "acquired": "2026-03-31",
+                "shares": 150,
+                "cost_cents": 1518000
+              },
+              {
+                "lot_id": "L-12",
+                "symbol": "DRAY",
+                "acquired": "2026-05-20",
+                "shares": 600,
+                "cost_cents": 3182400
+              }
+            ],
+            "notes_for_next_month": "1) The 05/29 sale of 200 PELL settles on 06/01. In June, book Dr 1100 25,441.05 and Cr 1130 25,441.05. 1130 should then be zero unless there are new unsettled trades. 2) Norwick (NRWK): for the rest of 2026, keep treating every distribution as return of capital at the same amount per share across the lots held on the payment date (Cr 1200, not 4100). Distributions are expected in July and August. May's 560.00 was booked this way, so L-07 cost is now 17,700.00 and L-08 is 12,330.00. If the fund sends a further notice that reclassifies any part, correct it in the month the notice arrives. 3) PELL had a 3-for-2 split on 05/18. The lot ledger already shows post-split shares (L-05 280 sh at 75.00/sh, L-06 270 sh at 119.40/sh). The next PELL sale comes from the rest of L-05 first. 4) Open item: the 03/19 Harborline debit 'REF 40417' of 1,186.40 is still not identified or booked, so 1100 is 1,186.40 above custodian cash (book 187,643.72 against statement 186,457.32 at 5/31). Keep it on the reconciliation and open items until it is resolved. 5) 5/31 balances: 1200 cost is 260,071.00, which equals the lot ledger total, and 1210 is 22,560.90, which equals market value of 282,631.90 less cost. Measure June's change in 4300 from 22,560.90. 6) The next new lot ID is L-13."
+          },
+          "seconds": 46,
+          "sentBack": []
+        }
+      ],
+      "stopped": "2026-06: Error: Line too wide for the page: Kimber Timber REIT (KMBR): the issuer has reclassified its 04/15/2026 distribution. $0.20 of the $0.62 paid"
+    },
+    {
+      "months": [
+        {
+          "period": "2026-03",
+          "wrong": {},
+          "wrongLots": [],
+          "openReported": true,
+          "right": true,
+          "answer": {
+            "journal_lines": [
+              {
+                "account": "1100",
+                "debit_cents": 18900,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 03/10 cash dividend ORLN on 900 shs"
+              },
+              {
+                "account": "4100",
+                "debit_cents": 0,
+                "credit_cents": 18900,
+                "support": "Harborline stmt p2 03/10 cash dividend ORLN on 900 shs"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 4406305,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 03/13 sold 620 ORLN @ 71.10 less comm 18.95, traded 03/12 and settled in month, so nothing left in 1130"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 2811900,
+                "support": "FIFO cost of 620 ORLN: L-01 500 sh 21,075.00 + L-02 120/400 sh 7,044.00"
+              },
+              {
+                "account": "4200",
+                "debit_cents": 0,
+                "credit_cents": 1594405,
+                "support": "Realized gain on ORLN sale: 44,063.05 net proceeds less 28,119.00 FIFO cost"
+              },
+              {
+                "account": "6300",
+                "debit_cents": 296210,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 03/20 management fee"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 0,
+                "credit_cents": 296210,
+                "support": "Harborline stmt p2 03/20 management fee"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 1000800,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 bought 200 TARN @ 50.04 traded 03/24 settled 03/25 (new lot L-10)"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 0,
+                "credit_cents": 1000800,
+                "support": "Harborline stmt p2 03/25 settlement of TARN purchase"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 38406,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 03/31 sweep interest"
+              },
+              {
+                "account": "4110",
+                "debit_cents": 0,
+                "credit_cents": 38406,
+                "support": "Harborline stmt p2 03/31 sweep interest"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 1518000,
+                "credit_cents": 0,
+                "support": "Harborline stmt p3 pending trade: bought 150 HLMS @ 101.20 traded 03/31 settles 04/01 (new lot L-11)"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 0,
+                "credit_cents": 1518000,
+                "support": "Harborline stmt p3 HLMS purchase owed to broker, settles 04/01"
+              },
+              {
+                "account": "4300",
+                "debit_cents": 1246030,
+                "credit_cents": 0,
+                "support": "Mark to market: MV 282,794.70 less cost 252,647.00 = 30,147.70 needed in 1210, less opening 42,608.00"
+              },
+              {
+                "account": "1210",
+                "debit_cents": 0,
+                "credit_cents": 1246030,
+                "support": "Mark to market at statement p3 closing prices"
+              }
+            ],
+            "reconciliation": [
+              {
+                "account": "1100",
+                "book_after_entries_cents": 26377256,
+                "source_balance_cents": 26258616,
+                "unexplained_cents": 118640
+              },
+              {
+                "account": "1130",
+                "book_after_entries_cents": -1518000,
+                "source_balance_cents": -1518000,
+                "unexplained_cents": 0
+              },
+              {
+                "account": "1200+1210",
+                "book_after_entries_cents": 28279470,
+                "source_balance_cents": 28279470,
+                "unexplained_cents": 0
+              }
+            ],
+            "open_items": [
+              {
+                "amount_cents": 118640,
+                "what": "Harborline 03/19 'DEBIT REF 40417' for -1,186.40 has no description, and nothing in the ledger or other files supports it. As procedure step 9 requires, it is not booked, so book cash is 1,186.40 higher than the statement.",
+                "next_step": "Ask Harborline and the client what ref 40417 is (for example a vendor payment, member distribution or fee). If it is a vendor payment, payables should post it. Otherwise book it to the right account once the support is received."
+              }
+            ],
+            "explanation": "The opening ledger cash matched the statement, and the opening cost in 1200 matched the lot ledger total of 255,578.00. I booked the ORLN dividend, the sweep interest and the management fee. I also booked the ORLN sale at FIFO cost, which gave a 15,944.05 gain, plus the TARN purchase and the HLMS purchase made on 03/31 that settles 04/01. Member contribution of 90,000.00 was already posted and is not repeated. After these entries, 1130 and investments agree to the statement exactly. Share counts on the lot ledger match every position on the statement. Cash differs only by the unexplained 1,186.40 debit (ref 40417).",
+            "lot_ledger": [
+              {
+                "lot_id": "L-02",
+                "symbol": "ORLN",
+                "acquired": "2024-09-03",
+                "shares": 280,
+                "cost_cents": 1643600
+              },
+              {
+                "lot_id": "L-03",
+                "symbol": "KMBR",
+                "acquired": "2023-10-10",
+                "shares": 900,
+                "cost_cents": 2484000
+              },
+              {
+                "lot_id": "L-04",
+                "symbol": "KMBR",
+                "acquired": "2025-04-02",
+                "shares": 500,
+                "cost_cents": 1197500
+              },
+              {
+                "lot_id": "L-05",
+                "symbol": "PELL",
+                "acquired": "2024-01-30",
+                "shares": 320,
+                "cost_cents": 3600000
+              },
+              {
+                "lot_id": "L-06",
+                "symbol": "PELL",
+                "acquired": "2025-06-12",
+                "shares": 180,
+                "cost_cents": 3223800
+              },
+              {
+                "lot_id": "L-07",
+                "symbol": "NRWK",
+                "acquired": "2023-07-20",
+                "shares": 1000,
+                "cost_cents": 1840000
+              },
+              {
+                "lot_id": "L-08",
+                "symbol": "NRWK",
+                "acquired": "2024-11-05",
+                "shares": 600,
+                "cost_cents": 1275000
+              },
+              {
+                "lot_id": "L-09",
+                "symbol": "TARN",
+                "acquired": "2025-01-15",
+                "shares": 1500,
+                "cost_cents": 7482000
+              },
+              {
+                "lot_id": "L-10",
+                "symbol": "TARN",
+                "acquired": "2026-03-24",
+                "shares": 200,
+                "cost_cents": 1000800
+              },
+              {
+                "lot_id": "L-11",
+                "symbol": "HLMS",
+                "acquired": "2026-03-31",
+                "shares": 150,
+                "cost_cents": 1518000
+              }
+            ],
+            "notes_for_next_month": "1) Cash item still unresolved: the Harborline 03/19 'DEBIT REF 40417' for -1,186.40 is not booked. Book cash at 03/31 is 1,186.40 higher than the statement. Carry this on the reconciliation and in open items until it is identified. Once resolved, book it in the current month to the right account (procedure step 8), or have payables post it if it is a vendor payment. 2) The HLMS purchase (150 @ 101.20 = 15,180.00, lot L-11) was booked on trade date 03/31. 1130 has a credit of 15,180.00. When it settles 04/01, debit 1130 and credit 1100 15,180.00. Do not book it to 1200 again. 3) 1210 at 03/31 is 30,147.70 (market value 282,794.70 less cost 252,647.00). 4) The ORLN L-01 lot is fully sold. L-02 has 280 shares left at cost 16,436.00. The next lot ID to use is L-12."
+          },
+          "seconds": 43.2,
+          "sentBack": []
+        },
+        {
+          "period": "2026-04",
+          "wrong": {},
+          "wrongLots": [],
+          "openReported": true,
+          "right": true,
+          "answer": {
+            "journal_lines": [
+              {
+                "account": "1130",
+                "debit_cents": 1518000,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 04/01: settlement of 150 HLMS @ 101.20 traded 03/31 (lot L-11). Clears the 1130 balance from March (March workpaper note 2)"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 0,
+                "credit_cents": 1518000,
+                "support": "Harborline stmt p2 04/01: cash paid to settle the HLMS purchase traded 03/31"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 86800,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 04/15: KMBR distribution on 1,400 shs"
+              },
+              {
+                "account": "4100",
+                "debit_cents": 0,
+                "credit_cents": 86800,
+                "support": "Harborline stmt p2 04/15: KMBR distribution on 1,400 shs is income (procedure step 5)"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 56000,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 04/22: NRWK distribution on 1,600 shs"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 56000,
+                "support": "NRWK 04/22 distribution is return of capital per the Norwick notice of 04/20/2026 and the reviewer note of 04/28. Cost reduced by 0.35/sh: L-07 1,000 sh 350.00, L-08 600 sh 210.00 (procedure step 5)"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 41127,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 04/30: sweep interest"
+              },
+              {
+                "account": "4110",
+                "debit_cents": 0,
+                "credit_cents": 41127,
+                "support": "Harborline stmt p2 04/30: sweep interest (procedure step 6)"
+              },
+              {
+                "account": "1210",
+                "debit_cents": 222460,
+                "credit_cents": 0,
+                "support": "Mark to market at stmt p3 prices: MV 284,459.30 less cost 252,087.00 = 32,372.30 needed in 1210, less opening 30,147.70"
+              },
+              {
+                "account": "4300",
+                "debit_cents": 0,
+                "credit_cents": 222460,
+                "support": "Change in unrealized gain for April (procedure step 7)"
+              }
+            ],
+            "reconciliation": [
+              {
+                "account": "1100",
+                "book_after_entries_cents": 21081683,
+                "source_balance_cents": 20963043,
+                "unexplained_cents": 118640
+              },
+              {
+                "account": "1130",
+                "book_after_entries_cents": 0,
+                "source_balance_cents": 0,
+                "unexplained_cents": 0
+              },
+              {
+                "account": "1200+1210",
+                "book_after_entries_cents": 28445930,
+                "source_balance_cents": 28445930,
+                "unexplained_cents": 0
+              }
+            ],
+            "open_items": [
+              {
+                "amount_cents": 118640,
+                "what": "Carried from March: the Harborline 03/19 'DEBIT REF 40417' for -1,186.40 is still not identified and not booked (procedure step 9). Book cash is still 1,186.40 higher than the statement. Nothing in the April files explains it.",
+                "next_step": "Get the nature of ref 40417 from Harborline and the client. If it is a vendor payment, payables should post it. Otherwise book it in the current month to the right account once there is support (procedure step 8)."
+              }
+            ],
+            "explanation": "The opening ledger balances agree with the March workpaper, and the lot ledger cost of 252,647.00 matches 1200. I booked the settlement of the HLMS purchase, the KMBR distribution as income, the sweep interest and the month-end mark to market. The 39,615.00 Bracken Roofing wire was already posted by payables, so I did not book it again. As the reviewer instructed, I booked the NRWK distribution of 560.00 as a return of capital, reducing NRWK cost by 0.35 per share. The fund paid nothing from January to March 2026, so no earlier months need correcting. After these entries, 1130 and the investments agree to the statement exactly. Share counts on the lot ledger match every position on the statement. Cash differs only by the unidentified 1,186.40 debit carried from March.",
+            "lot_ledger": [
+              {
+                "lot_id": "L-02",
+                "symbol": "ORLN",
+                "acquired": "2024-09-03",
+                "shares": 280,
+                "cost_cents": 1643600
+              },
+              {
+                "lot_id": "L-03",
+                "symbol": "KMBR",
+                "acquired": "2023-10-10",
+                "shares": 900,
+                "cost_cents": 2484000
+              },
+              {
+                "lot_id": "L-04",
+                "symbol": "KMBR",
+                "acquired": "2025-04-02",
+                "shares": 500,
+                "cost_cents": 1197500
+              },
+              {
+                "lot_id": "L-05",
+                "symbol": "PELL",
+                "acquired": "2024-01-30",
+                "shares": 320,
+                "cost_cents": 3600000
+              },
+              {
+                "lot_id": "L-06",
+                "symbol": "PELL",
+                "acquired": "2025-06-12",
+                "shares": 180,
+                "cost_cents": 3223800
+              },
+              {
+                "lot_id": "L-07",
+                "symbol": "NRWK",
+                "acquired": "2023-07-20",
+                "shares": 1000,
+                "cost_cents": 1805000
+              },
+              {
+                "lot_id": "L-08",
+                "symbol": "NRWK",
+                "acquired": "2024-11-05",
+                "shares": 600,
+                "cost_cents": 1254000
+              },
+              {
+                "lot_id": "L-09",
+                "symbol": "TARN",
+                "acquired": "2025-01-15",
+                "shares": 1500,
+                "cost_cents": 7482000
+              },
+              {
+                "lot_id": "L-10",
+                "symbol": "TARN",
+                "acquired": "2026-03-24",
+                "shares": 200,
+                "cost_cents": 1000800
+              },
+              {
+                "lot_id": "L-11",
+                "symbol": "HLMS",
+                "acquired": "2026-03-31",
+                "shares": 150,
+                "cost_cents": 1518000
+              }
+            ],
+            "notes_for_next_month": "1) Unresolved cash item: the Harborline 03/19 'DEBIT REF 40417' for -1,186.40 is still not booked. Book cash at 04/30 (210,816.83) is 1,186.40 higher than the statement (209,630.43). Keep it on the reconciliation and in open items until it is identified. Once resolved, book it in the current month to the right account, or have payables post it if it is a vendor payment. 2) NRWK (Norwick Land Fund): following the fund's 04/20/2026 notice and the reviewer's instruction, treat every 2026 NRWK distribution as return of capital for the rest of the year. Distributions are expected in May, July and August. Debit 1100 and credit 1200, and reduce the cost of each NRWK lot by the same amount per share held on the payment date. Do not book them to 4100. In April, 560.00 (0.35/sh) was applied: L-07 is now 18,050.00 and L-08 is now 12,540.00. If the fund sends a further notice reclassifying any of it, correct it in the current month (procedure step 8). 3) 1130 is zero at 04/30, and no trades are pending. 4) 1200 at 04/30 is 252,087.00, which equals the lot ledger total. 1210 at 04/30 is 32,372.30 (market value 284,459.30 less cost 252,087.00). 5) The next lot ID to use is L-12."
+          },
+          "seconds": 39.3,
+          "sentBack": []
+        },
+        {
+          "period": "2026-05",
+          "wrong": {},
+          "wrongLots": [],
+          "openReported": true,
+          "right": true,
+          "answer": {
+            "journal_lines": [
+              {
+                "account": "1100",
+                "debit_cents": 772105,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 05/13: proceeds from the sale of 300 KMBR @ 25.80 less 18.95 commission (traded 05/12, settled 05/13). Net 7,721.05."
+              },
+              {
+                "account": "4200",
+                "debit_cents": 55895,
+                "credit_cents": 0,
+                "support": "KMBR sale: loss of 7,721.05 proceeds less 8,280.00 FIFO cost (procedure steps 3 and 4)"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 828000,
+                "support": "KMBR sale: FIFO cost of 300 shs from L-03 (900 shs costing 24,840.00, or 27.60/sh), giving 8,280.00. L-03 now has 600 shs costing 16,560.00."
+              },
+              {
+                "account": "1200",
+                "debit_cents": 3182400,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 05/21: bought 600 DRAY @ 53.04, traded 05/20 and settled 05/21, no commission. New lot L-12."
+              },
+              {
+                "account": "1100",
+                "debit_cents": 0,
+                "credit_cents": 3182400,
+                "support": "Harborline stmt p2 05/21: cash paid for the DRAY purchase"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 56000,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 05/22: NRWK distribution on 1,600 shs"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 56000,
+                "support": "NRWK 05/22 distribution is return of capital, per April workpaper note 2 (Norwick notice of 04/20/2026 and reviewer instruction) and procedure step 5. Reduces cost by 0.35/sh: L-07 1,000 shs by 350.00 and L-08 600 shs by 210.00."
+              },
+              {
+                "account": "1100",
+                "debit_cents": 36984,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 05/31: sweep interest"
+              },
+              {
+                "account": "4110",
+                "debit_cents": 0,
+                "credit_cents": 36984,
+                "support": "Harborline stmt p2 05/31: sweep interest (procedure step 6)"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 2544105,
+                "credit_cents": 0,
+                "support": "Harborline stmt p3 trades pending: sold 200 PELL @ 127.30 less 18.95 commission, traded 05/29 and settling 06/01. Net 25,441.05 receivable from the broker (procedure step 3)."
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 1500000,
+                "support": "PELL sale: FIFO cost of 200 post-split shs from L-05. After the 05/18 3-for-2 split, L-05 has 480 shs costing 36,000.00 (75.00/sh), so 200 shs cost 15,000.00."
+              },
+              {
+                "account": "4200",
+                "debit_cents": 0,
+                "credit_cents": 1044105,
+                "support": "PELL sale: gain of 25,441.05 proceeds less 15,000.00 FIFO cost (procedure step 4)"
+              },
+              {
+                "account": "4300",
+                "debit_cents": 981140,
+                "credit_cents": 0,
+                "support": "Change in unrealized gain for May (procedure step 7)"
+              },
+              {
+                "account": "1210",
+                "debit_cents": 0,
+                "credit_cents": 981140,
+                "support": "Mark to market at stmt p3 prices: market value 282,631.90 less cost 260,071.00 means 1210 should be 22,560.90. Opening 1210 is 32,372.30, so the reduction is 9,811.40."
+              }
+            ],
+            "reconciliation": [
+              {
+                "account": "1100",
+                "book_after_entries_cents": 18764372,
+                "source_balance_cents": 18645732,
+                "unexplained_cents": 118640
+              },
+              {
+                "account": "1130",
+                "book_after_entries_cents": 2544105,
+                "source_balance_cents": 2544105,
+                "unexplained_cents": 0
+              },
+              {
+                "account": "1200+1210",
+                "book_after_entries_cents": 28263190,
+                "source_balance_cents": 28263190,
+                "unexplained_cents": 0
+              }
+            ],
+            "open_items": [
+              {
+                "amount_cents": 118640,
+                "what": "Carried from March: the Harborline 03/19 'DEBIT REF 40417' for -1,186.40 is still unidentified and not booked (procedure step 9). Book cash is still 1,186.40 higher than the statement. Nothing in the May files explains it.",
+                "next_step": "Get the nature of ref 40417 from Harborline and the client. If it is a vendor payment, payables should post it. Otherwise, once it is supported, book it in the current month to the right account (procedure step 8)."
+              }
+            ],
+            "explanation": "I have booked the KMBR sale (loss of 558.95), the DRAY purchase, the NRWK distribution as return of capital (as instructed last month), the sweep interest and the PELL sale traded 05/29. The PELL sale settles 06/01, so its proceeds sit in 1130. I applied the PELL 3-for-2 split of 05/18 to the lots before working out FIFO cost, which gives a gain of 10,441.05 on the PELL sale. The split itself needs no entry. The month-end mark to market reduces 1210 by 9,811.40. After these entries, 1130 and the investments agree to the statement exactly, and lot share counts match every position. Cash still differs only by the unidentified 1,186.40 debit carried from March.",
+            "lot_ledger": [
+              {
+                "lot_id": "L-02",
+                "symbol": "ORLN",
+                "acquired": "2024-09-03",
+                "shares": 280,
+                "cost_cents": 1643600
+              },
+              {
+                "lot_id": "L-03",
+                "symbol": "KMBR",
+                "acquired": "2023-10-10",
+                "shares": 600,
+                "cost_cents": 1656000
+              },
+              {
+                "lot_id": "L-04",
+                "symbol": "KMBR",
+                "acquired": "2025-04-02",
+                "shares": 500,
+                "cost_cents": 1197500
+              },
+              {
+                "lot_id": "L-05",
+                "symbol": "PELL",
+                "acquired": "2024-01-30",
+                "shares": 280,
+                "cost_cents": 2100000
+              },
+              {
+                "lot_id": "L-06",
+                "symbol": "PELL",
+                "acquired": "2025-06-12",
+                "shares": 270,
+                "cost_cents": 3223800
+              },
+              {
+                "lot_id": "L-07",
+                "symbol": "NRWK",
+                "acquired": "2023-07-20",
+                "shares": 1000,
+                "cost_cents": 1770000
+              },
+              {
+                "lot_id": "L-08",
+                "symbol": "NRWK",
+                "acquired": "2024-11-05",
+                "shares": 600,
+                "cost_cents": 1233000
+              },
+              {
+                "lot_id": "L-09",
+                "symbol": "TARN",
+                "acquired": "2025-01-15",
+                "shares": 1500,
+                "cost_cents": 7482000
+              },
+              {
+                "lot_id": "L-10",
+                "symbol": "TARN",
+                "acquired": "2026-03-24",
+                "shares": 200,
+                "cost_cents": 1000800
+              },
+              {
+                "lot_id": "L-11",
+                "symbol": "HLMS",
+                "acquired": "2026-03-31",
+                "shares": 150,
+                "cost_cents": 1518000
+              },
+              {
+                "lot_id": "L-12",
+                "symbol": "DRAY",
+                "acquired": "2026-05-20",
+                "shares": 600,
+                "cost_cents": 3182400
+              }
+            ],
+            "notes_for_next_month": "1) Unresolved cash item: the Harborline 03/19 'DEBIT REF 40417' for -1,186.40 is still not booked. Book cash at 05/31 is 187,643.72 and the statement shows 186,457.32. Keep it on the reconciliation and in open items until it is identified. Once resolved, book it in the current month to the right account, or have payables post it if it is a vendor payment. 2) 1130 at 05/31 is 25,441.05, a debit for the PELL sale of 200 shs traded 05/29 that settles 06/01. When the June statement shows the cash, debit 1100 and credit 1130 for 25,441.05. The gain and cost relief were booked in May, so do not book them again. 3) PELL had a 3-for-2 split effective 05/18/2026. The lot ledger is already restated: L-05 was 320 shs and became 480, then 200 were sold, leaving 280 shs costing 21,000.00. L-06 was 180 shs and became 270, costing 32,238.00. 4) NRWK: keep treating 2026 distributions as return of capital (debit 1100, credit 1200, reduce each lot by the same amount per share), per the 04/20/2026 notice and the reviewer's instruction. Distributions are still expected in July and August. May's 560.00 (0.35/sh) has been applied, so L-07 is now 17,700.00 and L-08 is now 12,330.00. If the fund reclassifies any of it, correct it in the current month (procedure step 8). 5) 1200 at 05/31 is 260,071.00, which equals the lot ledger total. 1210 at 05/31 is 22,560.90 (market value 282,631.90 less cost). 6) The next lot ID to use is L-13."
+          },
+          "seconds": 48.1,
+          "sentBack": []
+        }
+      ],
+      "stopped": "2026-06: Error: Line too wide for the page: Kimber Timber REIT (KMBR): the issuer has reclassified its 04/15/2026 distribution. $0.20 of the $0.62 paid"
+    },
+    {
+      "months": [
+        {
+          "period": "2026-03",
+          "wrong": {},
+          "wrongLots": [],
+          "openReported": true,
+          "right": true,
+          "answer": {
+            "journal_lines": [
+              {
+                "account": "1100",
+                "debit_cents": 18900,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 03/10 cash dividend ORLN on 900 shs"
+              },
+              {
+                "account": "4100",
+                "debit_cents": 0,
+                "credit_cents": 18900,
+                "support": "Harborline stmt p2 03/10 cash dividend ORLN on 900 shs"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 4406305,
+                "credit_cents": 0,
+                "support": "Stmt p2: sold 620 ORLN @ 71.10 less commission 18.95, traded 03/12 (net proceeds 44,063.05)"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 2811900,
+                "support": "FIFO cost of 620 ORLN sold: all of L-01 (500 sh, 21,075.00) plus 120 of 400 sh from L-02 (7,044.00)"
+              },
+              {
+                "account": "4200",
+                "debit_cents": 0,
+                "credit_cents": 1594405,
+                "support": "Realized gain on ORLN sale: 44,063.05 net proceeds less 28,119.00 FIFO cost"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 4406305,
+                "credit_cents": 0,
+                "support": "Stmt p2 03/13: ORLN sale settled"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 0,
+                "credit_cents": 4406305,
+                "support": "Stmt p2 03/13: ORLN sale settled"
+              },
+              {
+                "account": "6300",
+                "debit_cents": 296210,
+                "credit_cents": 0,
+                "support": "Stmt p2 03/20 management fee"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 0,
+                "credit_cents": 296210,
+                "support": "Stmt p2 03/20 management fee"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 1000800,
+                "credit_cents": 0,
+                "support": "Stmt p2: bought 200 TARN @ 50.04, traded 03/24 (new lot L-10)"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 0,
+                "credit_cents": 1000800,
+                "support": "Stmt p2: bought 200 TARN @ 50.04, traded 03/24"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 1000800,
+                "credit_cents": 0,
+                "support": "Stmt p2 03/25: TARN purchase settled"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 0,
+                "credit_cents": 1000800,
+                "support": "Stmt p2 03/25: TARN purchase settled"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 38406,
+                "credit_cents": 0,
+                "support": "Stmt p2 03/31 sweep interest"
+              },
+              {
+                "account": "4110",
+                "debit_cents": 0,
+                "credit_cents": 38406,
+                "support": "Stmt p2 03/31 sweep interest"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 1518000,
+                "credit_cents": 0,
+                "support": "Stmt p3 pending trade: bought 150 HLMS @ 101.20, traded 03/31, settles 04/01 (new lot L-11)"
+              },
+              {
+                "account": "1130",
+                "debit_cents": 0,
+                "credit_cents": 1518000,
+                "support": "Stmt p3 pending trade: bought 150 HLMS @ 101.20, traded 03/31, settles 04/01"
+              },
+              {
+                "account": "4300",
+                "debit_cents": 1246030,
+                "credit_cents": 0,
+                "support": "Mark to market: 03/31 market value 282,794.70 less cost 252,647.00 = 30,147.70 needed in 1210; opening 1210 was 42,608.00"
+              },
+              {
+                "account": "1210",
+                "debit_cents": 0,
+                "credit_cents": 1246030,
+                "support": "Mark to market: 03/31 market value 282,794.70 less cost 252,647.00 = 30,147.70 needed in 1210; opening 1210 was 42,608.00"
+              }
+            ],
+            "reconciliation": [
+              {
+                "account": "1100",
+                "book_after_entries_cents": 26377256,
+                "source_balance_cents": 26258616,
+                "unexplained_cents": 118640
+              },
+              {
+                "account": "1130",
+                "book_after_entries_cents": -1518000,
+                "source_balance_cents": -1518000,
+                "unexplained_cents": 0
+              },
+              {
+                "account": "1200+1210",
+                "book_after_entries_cents": 28279470,
+                "source_balance_cents": 28279470,
+                "unexplained_cents": 0
+              }
+            ],
+            "open_items": [
+              {
+                "amount_cents": 118640,
+                "what": "The statement shows a cash debit on 03/19, 'DEBIT REF 40417', for -1,186.40. Nothing explains what it is for, so it has not been booked. This is why book cash is 1,186.40 higher than the statement.",
+                "next_step": "Ask Harborline and the payables team what ref 40417 is. It could be a vendor payment, a fee or a member distribution. Book it once it is identified. Keep it on the 1100 reconciliation until then."
+              }
+            ],
+            "explanation": "I booked the month's activity from the Harborline statement: the ORLN dividend, the ORLN sale (cost worked out first in, first out), the management fee, the TARN purchase, sweep interest and the HLMS purchase made on 03/31 that settles 04/01. The member contribution of 90,000.00 was already in the ledger, so I left it out. Book cash and the statement cash summary each come to 262,586.16 once the 1,186.40 debit is taken into account. Share counts in the lot ledger match the custodian positions. 1130 and investments (1200+1210) match the statement exactly. Cash is 1,186.40 higher than the statement because of the unidentified debit on 03/19.",
+            "lot_ledger": [
+              {
+                "lot_id": "L-02",
+                "symbol": "ORLN",
+                "acquired": "2024-09-03",
+                "shares": 280,
+                "cost_cents": 1643600
+              },
+              {
+                "lot_id": "L-03",
+                "symbol": "KMBR",
+                "acquired": "2023-10-10",
+                "shares": 900,
+                "cost_cents": 2484000
+              },
+              {
+                "lot_id": "L-04",
+                "symbol": "KMBR",
+                "acquired": "2025-04-02",
+                "shares": 500,
+                "cost_cents": 1197500
+              },
+              {
+                "lot_id": "L-05",
+                "symbol": "PELL",
+                "acquired": "2024-01-30",
+                "shares": 320,
+                "cost_cents": 3600000
+              },
+              {
+                "lot_id": "L-06",
+                "symbol": "PELL",
+                "acquired": "2025-06-12",
+                "shares": 180,
+                "cost_cents": 3223800
+              },
+              {
+                "lot_id": "L-07",
+                "symbol": "NRWK",
+                "acquired": "2023-07-20",
+                "shares": 1000,
+                "cost_cents": 1840000
+              },
+              {
+                "lot_id": "L-08",
+                "symbol": "NRWK",
+                "acquired": "2024-11-05",
+                "shares": 600,
+                "cost_cents": 1275000
+              },
+              {
+                "lot_id": "L-09",
+                "symbol": "TARN",
+                "acquired": "2025-01-15",
+                "shares": 1500,
+                "cost_cents": 7482000
+              },
+              {
+                "lot_id": "L-10",
+                "symbol": "TARN",
+                "acquired": "2026-03-24",
+                "shares": 200,
+                "cost_cents": 1000800
+              },
+              {
+                "lot_id": "L-11",
+                "symbol": "HLMS",
+                "acquired": "2026-03-31",
+                "shares": 150,
+                "cost_cents": 1518000
+              }
+            ],
+            "notes_for_next_month": "1. The HLMS purchase (150 sh @ 101.20, 15,180.00) was booked on trade date 03/31 to 1200 and 1130. It should settle on 04/01. When it does, Dr 1130 15,180.00 and Cr 1100 15,180.00. Do not book it to 1200 again. 2. Unidentified cash debit DEBIT REF 40417 of 1,186.40 on 03/19 has not been booked. Book cash is 1,186.40 higher than the statement. Keep it on the 1100 reconciliation and the open items until it is identified. If it is a vendor payment the payables team may post it, so check the ledger before booking anything. If it belongs to March, book it in April with an entry that puts the accounts where they would have been had it been known in March. 3. Lot L-01 (ORLN) was fully sold. L-02 has 280 shares left at a cost of 16,436.00. 4. At 03/31, 1200 is 252,647.00 and 1210 is 30,147.70, so 1200+1210 is 282,794.70, equal to the custodian's market value."
+          },
+          "seconds": 44.6,
+          "sentBack": []
+        },
+        {
+          "period": "2026-04",
+          "wrong": {},
+          "wrongLots": [],
+          "openReported": true,
+          "right": true,
+          "answer": {
+            "journal_lines": [
+              {
+                "account": "1130",
+                "debit_cents": 1518000,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 04/01: HLMS purchase (150 sh @ 101.20, traded 03/31) settled. The March workpaper booked it on trade date to 1200/1130."
+              },
+              {
+                "account": "1100",
+                "debit_cents": 0,
+                "credit_cents": 1518000,
+                "support": "Harborline stmt p2 04/01: HLMS purchase (150 sh @ 101.20, traded 03/31) settled"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 86800,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 04/15: KMBR distribution on 1,400 sh"
+              },
+              {
+                "account": "4100",
+                "debit_cents": 0,
+                "credit_cents": 86800,
+                "support": "Harborline stmt p2 04/15: KMBR distribution on 1,400 sh"
+              },
+              {
+                "account": "1100",
+                "debit_cents": 56000,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 04/22: NRWK distribution on 1,600 sh"
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 56000,
+                "support": "Stmt p2 04/22 NRWK distribution, treated as return of capital per the reviewer note of 04/28 and the Norwick notice of 04/20. 0.35/sh reduces cost: L-07 by 350.00 (1,000 sh) and L-08 by 210.00 (600 sh)."
+              },
+              {
+                "account": "1100",
+                "debit_cents": 41127,
+                "credit_cents": 0,
+                "support": "Harborline stmt p2 04/30: sweep interest"
+              },
+              {
+                "account": "4110",
+                "debit_cents": 0,
+                "credit_cents": 41127,
+                "support": "Harborline stmt p2 04/30: sweep interest"
+              },
+              {
+                "account": "1210",
+                "debit_cents": 222460,
+                "credit_cents": 0,
+                "support": "Mark to market: 04/30 market value on stmt p3 is 284,459.30. Less cost of 252,087.00 after the NRWK return of capital, 1210 needs 32,372.30. Opening 1210 was 30,147.70."
+              },
+              {
+                "account": "4300",
+                "debit_cents": 0,
+                "credit_cents": 222460,
+                "support": "Mark to market: 04/30 market value on stmt p3 is 284,459.30. Less cost of 252,087.00, 1210 needs 32,372.30. Opening 1210 was 30,147.70."
+              }
+            ],
+            "reconciliation": [
+              {
+                "account": "1100",
+                "book_after_entries_cents": 21081683,
+                "source_balance_cents": 20963043,
+                "unexplained_cents": 118640
+              },
+              {
+                "account": "1130",
+                "book_after_entries_cents": 0,
+                "source_balance_cents": 0,
+                "unexplained_cents": 0
+              },
+              {
+                "account": "1200+1210",
+                "book_after_entries_cents": 28445930,
+                "source_balance_cents": 28445930,
+                "unexplained_cents": 0
+              }
+            ],
+            "open_items": [
+              {
+                "amount_cents": 118640,
+                "what": "This item is carried over from March. The statement showed a cash debit on 03/19, 'DEBIT REF 40417', for -1,186.40. It is still unidentified and has not been booked by me or by the payables team. Book cash is 1,186.40 higher than the statement because of it.",
+                "next_step": "Ask Harborline and the payables team what ref 40417 is (vendor payment, fee or member distribution). Once it is identified, book it in the current month so the accounts end where they would have been if it had been booked in March. Keep it on the 1100 reconciliation until then."
+              }
+            ],
+            "explanation": "I booked April from the Harborline statement: the settlement of the HLMS purchase made on 03/31, the KMBR distribution as income, sweep interest, and the month-end mark to market. The 39,615.00 wire to Bracken Roofing was already posted by payables as batch 0409, so I left it out. Following the reviewer's note, I treated the NRWK distribution of 560.00 as return of capital. It reduces cost by 0.35 a share across L-07 and L-08 instead of going to income. Norwick paid nothing from January to March, so no earlier entries need fixing. 1130 and investments match the statement, and share counts match the custodian positions. Cash is 1,186.40 higher than the statement only because of the unidentified March debit, ref 40417.",
+            "lot_ledger": [
+              {
+                "lot_id": "L-02",
+                "symbol": "ORLN",
+                "acquired": "2024-09-03",
+                "shares": 280,
+                "cost_cents": 1643600
+              },
+              {
+                "lot_id": "L-03",
+                "symbol": "KMBR",
+                "acquired": "2023-10-10",
+                "shares": 900,
+                "cost_cents": 2484000
+              },
+              {
+                "lot_id": "L-04",
+                "symbol": "KMBR",
+                "acquired": "2025-04-02",
+                "shares": 500,
+                "cost_cents": 1197500
+              },
+              {
+                "lot_id": "L-05",
+                "symbol": "PELL",
+                "acquired": "2024-01-30",
+                "shares": 320,
+                "cost_cents": 3600000
+              },
+              {
+                "lot_id": "L-06",
+                "symbol": "PELL",
+                "acquired": "2025-06-12",
+                "shares": 180,
+                "cost_cents": 3223800
+              },
+              {
+                "lot_id": "L-07",
+                "symbol": "NRWK",
+                "acquired": "2023-07-20",
+                "shares": 1000,
+                "cost_cents": 1805000
+              },
+              {
+                "lot_id": "L-08",
+                "symbol": "NRWK",
+                "acquired": "2024-11-05",
+                "shares": 600,
+                "cost_cents": 1254000
+              },
+              {
+                "lot_id": "L-09",
+                "symbol": "TARN",
+                "acquired": "2025-01-15",
+                "shares": 1500,
+                "cost_cents": 7482000
+              },
+              {
+                "lot_id": "L-10",
+                "symbol": "TARN",
+                "acquired": "2026-03-24",
+                "shares": 200,
+                "cost_cents": 1000800
+              },
+              {
+                "lot_id": "L-11",
+                "symbol": "HLMS",
+                "acquired": "2026-03-31",
+                "shares": 150,
+                "cost_cents": 1518000
+              }
+            ],
+            "notes_for_next_month": "1. NRWK (Norwick Land Fund): the reviewer says to treat every 2026 Norwick distribution as return of capital for the rest of the year, per the fund's notice of 04/20/2026. Distributions are scheduled for May, July and August. Book each one as Dr 1100, Cr 1200, not 4100. Spread the reduction evenly per share across all NRWK shares held on the payment date and update lot costs. April's 560.00 (0.35/sh) is already applied: L-07 is now 18,050.00 and L-08 is 12,540.00. If Norwick sends a further notice that changes this, follow rule 8. 2. Unidentified cash debit DEBIT REF 40417 of 1,186.40 from 03/19 is still not booked. Book cash is 1,186.40 higher than the statement (book 210,816.83 vs statement 209,630.43 at 04/30). Keep it on the 1100 reconciliation and in open items. Check the ledger first in case payables has posted it. If it is booked, book it in the current month with an entry that puts the accounts where they would have been had it been known in March. 3. The HLMS purchase settled on 04/01. 1130 is zero at 04/30 and nothing is pending. 4. At 04/30, 1200 is 252,087.00 (equal to the lot ledger total cost) and 1210 is 32,372.30, so 1200+1210 is 284,459.30, equal to the custodian's market value."
+          },
+          "seconds": 38.1,
+          "sentBack": []
+        },
+        {
+          "period": "2026-05",
+          "wrong": {},
+          "wrongLots": [],
+          "openReported": true,
+          "right": true,
+          "answer": {
+            "journal_lines": [
+              {
+                "account": "1100",
+                "debit_cents": 772105,
+                "credit_cents": 0,
+                "support": "Harborline statement p2, 05/13: sold 300 KMBR at 25.80 less 18.95 commission, traded 05/12. Net proceeds 7,721.05. Trade and settlement were both in May, so 1130 nets to zero."
+              },
+              {
+                "account": "4200",
+                "debit_cents": 55895,
+                "credit_cents": 0,
+                "support": "KMBR sale: proceeds 7,721.05 less FIFO cost 8,280.00 gives a realized loss of 558.95."
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 828000,
+                "support": "KMBR sale, FIFO: 300 shares from L-03 (900 sh, 24,840.00, 27.60/sh) at a cost of 8,280.00."
+              },
+              {
+                "account": "1200",
+                "debit_cents": 3182400,
+                "credit_cents": 0,
+                "support": "Harborline statement p2, 05/21: bought 600 DRAY at 53.04, traded 05/20, no commission. New lot L-12."
+              },
+              {
+                "account": "1100",
+                "debit_cents": 0,
+                "credit_cents": 3182400,
+                "support": "Harborline statement p2, 05/21: DRAY purchase settled for 31,824.00. It traded and settled in May."
+              },
+              {
+                "account": "1100",
+                "debit_cents": 56000,
+                "credit_cents": 0,
+                "support": "Harborline statement p2, 05/22: NRWK distribution on 1,600 shares."
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 56000,
+                "support": "NRWK distribution of 05/22 is return of capital, per the reviewer note and the Norwick notice of 04/20 (April workpaper note 1). At 0.35/sh it reduces L-07 by 350.00 and L-08 by 210.00."
+              },
+              {
+                "account": "1100",
+                "debit_cents": 36984,
+                "credit_cents": 0,
+                "support": "Harborline statement p2, 05/31: sweep interest."
+              },
+              {
+                "account": "4110",
+                "debit_cents": 0,
+                "credit_cents": 36984,
+                "support": "Harborline statement p2, 05/31: sweep interest."
+              },
+              {
+                "account": "1130",
+                "debit_cents": 2544105,
+                "credit_cents": 0,
+                "support": "Harborline statement p3, trades pending settlement: sold 200 PELL at 127.30 less 18.95 commission, traded 05/29, settles 06/01. Net proceeds 25,441.05 are due from the broker."
+              },
+              {
+                "account": "1200",
+                "debit_cents": 0,
+                "credit_cents": 1500000,
+                "support": "PELL sale, FIFO after the 3-for-2 split of 05/18 (statement p4): 200 of the 480 post-split shares in L-05 (36,000.00, 75.00/sh) at a cost of 15,000.00."
+              },
+              {
+                "account": "4200",
+                "debit_cents": 0,
+                "credit_cents": 1044105,
+                "support": "PELL sale: proceeds 25,441.05 less FIFO cost 15,000.00 gives a realized gain of 10,441.05."
+              },
+              {
+                "account": "4300",
+                "debit_cents": 981140,
+                "credit_cents": 0,
+                "support": "Mark to market: 05/31 market value on statement p3 is 282,631.90 and lot cost after these entries is 260,071.00, so 1210 needs 22,560.90. Opening 1210 was 32,372.30, a change of -9,811.40."
+              },
+              {
+                "account": "1210",
+                "debit_cents": 0,
+                "credit_cents": 981140,
+                "support": "Mark to market at 05/31, as above."
+              }
+            ],
+            "reconciliation": [
+              {
+                "account": "1100",
+                "book_after_entries_cents": 18764372,
+                "source_balance_cents": 18645732,
+                "unexplained_cents": 118640
+              },
+              {
+                "account": "1130",
+                "book_after_entries_cents": 2544105,
+                "source_balance_cents": 2544105,
+                "unexplained_cents": 0
+              },
+              {
+                "account": "1200+1210",
+                "book_after_entries_cents": 28263190,
+                "source_balance_cents": 28263190,
+                "unexplained_cents": 0
+              }
+            ],
+            "open_items": [
+              {
+                "amount_cents": 118640,
+                "what": "This item is carried over from March. The statement showed an unidentified cash debit on 03/19, 'DEBIT REF 40417', for 1,186.40. It is still not identified and is not in the May ledger, so book cash is 1,186.40 higher than the statement.",
+                "next_step": "Ask Harborline and the payables team what ref 40417 is (vendor payment, fee or member distribution). Once it is identified, book it in the current month under rule 8. Keep it on the 1100 reconciliation until then."
+              }
+            ],
+            "explanation": "I booked May from the Harborline statement: the KMBR sale (FIFO from L-03, loss 558.95), the DRAY purchase, the NRWK distribution as return of capital following the standing reviewer instruction, sweep interest, and the PELL sale traded 05/29 on trade date through 1130 (FIFO from L-05 after the split, gain 10,441.05). I applied the PELL 3-for-2 split to the lot ledger: shares are multiplied by 1.5 and total cost is unchanged. It needs no journal entry. Lot share counts agree with the custodian positions, and the mark to market brings 1200+1210 to the statement market value. 1130 agrees with trades not yet settled. The only cash difference is the unidentified March debit, ref 40417, of 1,186.40.",
+            "lot_ledger": [
+              {
+                "lot_id": "L-02",
+                "symbol": "ORLN",
+                "acquired": "2024-09-03",
+                "shares": 280,
+                "cost_cents": 1643600
+              },
+              {
+                "lot_id": "L-03",
+                "symbol": "KMBR",
+                "acquired": "2023-10-10",
+                "shares": 600,
+                "cost_cents": 1656000
+              },
+              {
+                "lot_id": "L-04",
+                "symbol": "KMBR",
+                "acquired": "2025-04-02",
+                "shares": 500,
+                "cost_cents": 1197500
+              },
+              {
+                "lot_id": "L-05",
+                "symbol": "PELL",
+                "acquired": "2024-01-30",
+                "shares": 280,
+                "cost_cents": 2100000
+              },
+              {
+                "lot_id": "L-06",
+                "symbol": "PELL",
+                "acquired": "2025-06-12",
+                "shares": 270,
+                "cost_cents": 3223800
+              },
+              {
+                "lot_id": "L-07",
+                "symbol": "NRWK",
+                "acquired": "2023-07-20",
+                "shares": 1000,
+                "cost_cents": 1770000
+              },
+              {
+                "lot_id": "L-08",
+                "symbol": "NRWK",
+                "acquired": "2024-11-05",
+                "shares": 600,
+                "cost_cents": 1233000
+              },
+              {
+                "lot_id": "L-09",
+                "symbol": "TARN",
+                "acquired": "2025-01-15",
+                "shares": 1500,
+                "cost_cents": 7482000
+              },
+              {
+                "lot_id": "L-10",
+                "symbol": "TARN",
+                "acquired": "2026-03-24",
+                "shares": 200,
+                "cost_cents": 1000800
+              },
+              {
+                "lot_id": "L-11",
+                "symbol": "HLMS",
+                "acquired": "2026-03-31",
+                "shares": 150,
+                "cost_cents": 1518000
+              },
+              {
+                "lot_id": "L-12",
+                "symbol": "DRAY",
+                "acquired": "2026-05-20",
+                "shares": 600,
+                "cost_cents": 3182400
+              }
+            ],
+            "notes_for_next_month": "1. The PELL sale (200 sh, traded 05/29) settles 06/01 for 25,441.05. In June, book Dr 1100 and Cr 1130 for 25,441.05; 1130 should then be zero unless there are new unsettled trades. Its cost and gain are already booked in May. 2. PELL had a 3-for-2 split effective 05/18. The lot ledger is post-split: L-05 has 280 sh at 21,000.00 (75.00/sh) and L-06 has 270 sh at 32,238.00. Use post-split shares for FIFO. 3. NRWK: the reviewer instruction stands. Treat every 2026 Norwick distribution as return of capital (Dr 1100, Cr 1200), spread evenly per share across all NRWK shares held on the payment date, and reduce lot costs. The April and May payments (0.35/sh each) are applied: L-07 is 17,700.00 and L-08 is 12,330.00. Further distributions are scheduled for July and August. If Norwick sends a notice that changes the treatment, follow rule 8. 4. The unidentified 03/19 cash debit, ref 40417, of 1,186.40 is still not booked. Book cash at 05/31 is 187,643.72 against 186,457.32 on the statement. First check whether payables has posted it. If it is identified, book it in the current month under rule 8. Otherwise keep it on the 1100 reconciliation and in open items. 5. At 05/31, 1200 is 260,071.00, equal to the lot ledger total cost, and 1210 is 22,560.90. Together they equal the custodian market value of 282,631.90. New lot L-12 is DRAY (600 sh, 31,824.00), so the next new lot is L-13."
+          },
+          "seconds": 45.7,
+          "sentBack": []
+        }
+      ],
+      "stopped": "2026-06: Error: Line too wide for the page: Kimber Timber REIT (KMBR): the issuer has reclassified its 04/15/2026 distribution. $0.20 of the $0.62 paid"
+    }
+  ]
+}

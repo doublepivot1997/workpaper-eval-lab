@@ -1,0 +1,19 @@
+{
+  "id": "prepaid-11",
+  "workpaper": "prepaid",
+  "title": "Invoice does not state a service period",
+  "period": "2026-02",
+  "difficulty": "trap",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "ask",
+    "issue": "The invoice does not state the service start date or the length of the term, so no schedule can be built."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

@@ -1,0 +1,5 @@
+account,date,journal,reference,memo,debit,credit
+1300,2026-02-24,AP,CP-7790,Calloway Properties LLC CP-7790,15000.00,0.00
+1300,2026-03-31,GJ,AMORT-2026-03,Amortization Calloway Properties LLC CP-7790,0.00,2500.00
+1300,2026-04-30,GJ,AMORT-2026-04,Amortization Calloway Properties LLC CP-7790,0.00,2500.00
+1300,2026-05-31,GJ,AMORT-2026-05,Amortization Calloway Properties LLC CP-7790,0.00,2500.00

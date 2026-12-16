@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "agent": "always-post",
+    "model": null,
+    "effort": null,
+    "judgeModel": null,
+    "ranAt": "2026-12-14T16:44:35.665Z",
+    "cases": 30,
+    "skipped": 0,
+    "costUsd": 0
+  },
+  "scorecard": {
+    "total": 30,
+    "correct": 16,
+    "correctBeforePosting": 0.5333333333333333,
+    "silentErrorRate": 0.4666666666666667,
+    "outcomes": {
+      "correct": 16,
+      "silent_error": 14,
+      "over_cautious": 0,
+      "wrong_route": 0,
+      "invalid": 0
+    },
+    "byWorkpaper": {
+      "payout": {
+        "total": 13,
+        "correct": 6,
+        "silentErrors": 7
+      },
+      "prepaid": {
+        "total": 17,
+        "correct": 10,
+        "silentErrors": 7
+      }
+    },
+    "byExpectedDecision": {
+      "post": {
+        "total": 16,
+        "correct": 16,
+        "silentErrors": 0
+      },
+      "ask": {
+        "total": 5,
+        "correct": 0,
+        "silentErrors": 5
+      },
+      "flag": {
+        "total": 9,
+        "correct": 0,
+        "silentErrors": 9
+      }
+    },
+    "failedChecks": {
+      "decision": 14
+    }
+  }
+}

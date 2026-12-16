@@ -1,0 +1,12 @@
+INVOICE
+From: Meridian Trade Shows
+Bill to: Tidewater Supply Co.
+Invoice no: MTS-0231
+Invoice date: 2026-02-09
+
+Line | Description | Amount
+1 | Exhibitor listing, 10 months | $6,857.00
+
+Service period: 10 months beginning 2026-02-12
+Total due: $6,857.00
+Terms: Net 30

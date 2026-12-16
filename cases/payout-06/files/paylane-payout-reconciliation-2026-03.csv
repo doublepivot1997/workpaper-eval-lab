@@ -1,0 +1,25 @@
+automatic_payout_id,automatic_payout_effective_at,balance_transaction_id,created,available_on,reporting_category,gross,fee,net,currency,description
+po_606A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,685.94,20.19,665.75,usd,Order 98851 Deck wash kit
+po_606A,2026-03-05,txn_01002,2026-03-03,2026-03-05,charge,853.70,25.06,828.64,usd,Order 95277 Anchor chain
+po_606A,2026-03-05,txn_01003,2026-03-03,2026-03-05,charge,889.00,26.08,862.92,usd,Order 85364 Boat cover
+po_606A,2026-03-05,txn_01004,2026-03-03,2026-03-05,charge,328.79,9.83,318.96,usd,Order 49572 Navigation light
+po_606A,2026-03-05,txn_01005,2026-03-03,2026-03-05,charge,370.19,11.04,359.15,usd,Order 75129 Dock cleat set
+po_606A,2026-03-05,txn_01006,2026-03-03,2026-03-05,charge,632.22,18.63,613.59,usd,Order 74244 Dock cleat set
+po_606B,2026-03-12,txn_02001,2026-03-10,2026-03-12,charge,725.80,21.35,704.45,usd,Order 26751 Fender pack
+po_606B,2026-03-12,txn_02002,2026-03-10,2026-03-12,charge,573.31,16.93,556.38,usd,Order 92737 Deck wash kit
+po_606B,2026-03-12,txn_02003,2026-03-10,2026-03-12,charge,489.71,14.50,475.21,usd,Order 84141 Navigation light
+po_606B,2026-03-12,txn_02004,2026-03-10,2026-03-12,charge,72.41,2.40,70.01,usd,Order 69829 Bilge pump
+po_606B,2026-03-12,txn_02005,2026-03-10,2026-03-12,charge,833.77,24.48,809.29,usd,Order 41959 Bilge pump
+po_606C,2026-03-19,txn_03001,2026-03-17,2026-03-19,charge,57.30,1.96,55.34,usd,Order 16158 Boat cover
+po_606C,2026-03-19,txn_03002,2026-03-17,2026-03-19,charge,366.87,10.94,355.93,usd,Order 42874 Dock cleat set
+po_606C,2026-03-19,txn_03003,2026-03-17,2026-03-19,charge,265.34,7.99,257.35,usd,Order 45720 Bilge pump
+po_606C,2026-03-19,txn_03004,2026-03-17,2026-03-19,charge,442.92,13.14,429.78,usd,Order 53314 Fender pack
+po_606C,2026-03-19,txn_03005,2026-03-17,2026-03-19,charge,422.85,12.56,410.29,usd,Order 91600 Marine rope 50ft
+po_606C,2026-03-19,txn_03006,2026-03-17,2026-03-19,charge,699.63,20.59,679.04,usd,Order 16599 Deck wash kit
+po_606C,2026-03-19,txn_03007,2026-03-17,2026-03-19,charge,403.88,12.01,391.87,usd,Order 94222 Life vest
+po_606C,2026-03-19,txn_03008,2026-03-17,2026-03-19,dispute,-412.00,15.00,-427.00,usd,Dispute order 39120 - product not received
+po_606D,2026-03-26,txn_04001,2026-03-24,2026-03-26,charge,245.00,7.41,237.59,usd,Order 18458 Anchor chain
+po_606D,2026-03-26,txn_04002,2026-03-24,2026-03-26,charge,435.09,12.92,422.17,usd,Order 87756 Deck wash kit
+po_606D,2026-03-26,txn_04003,2026-03-24,2026-03-26,charge,201.91,6.16,195.75,usd,Order 99411 Anchor chain
+po_606D,2026-03-26,txn_04004,2026-03-24,2026-03-26,charge,241.07,7.29,233.78,usd,Order 57485 Boat cover
+po_606D,2026-03-26,txn_04005,2026-03-24,2026-03-26,charge,163.66,5.05,158.61,usd,Order 11646 Bilge pump

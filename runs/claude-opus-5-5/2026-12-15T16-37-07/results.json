@@ -1,0 +1,1456 @@
+[
+  {
+    "caseId": "hard-payout-01",
+    "attempt": 1,
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-08-31",
+        "memo": "Paylane payout reconciliation 2026-08: 10 payouts, all deposited; record cash and processing fees against 1250",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 7052301,
+            "credit": 0
+          },
+          {
+            "account": "6200",
+            "debit": 215256,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 7267557
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 7052301,
+        "processing_fees": 215256,
+        "in_transit_at_period_end": 0
+      },
+      "explanation": "The report has 10 payouts with August effective dates. All rows are charges in usd, and each row's net equals gross minus fee. Each payout matches one bank deposit by exact payout ID, and each deposit equals the payout's net total. There are no disputes, no reversals, no duplicate or unknown deposits, and nothing is in transit. No prior-period workpaper was provided, so no prior in-transit payouts were brought forward. The entry debits cash for the net deposits of $70,523.01 and fees for $2,152.56, and credits 1250 for the total of $72,675.57.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-05,PAYLANE PAYOUT po_RZD4GD,7463.05"
+        },
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-19,PAYLANE PAYOUT po_DCAEXC,9530.67"
+        },
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-27,PAYLANE PAYOUT po_6Y96UM,6936.13"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_6Y96UM,2026-08-26,txn_10015,2026-08-24,2026-08-26,charge,321.92,9.64,312.28,usd,Order 70934 Anchor chain"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_RZD4GD,2026-08-04,txn_01001,2026-08-02,2026-08-04,charge,254.69,7.69,247.00,usd,Order 95356 Deck wash kit"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-payout-01",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 46.5
+  },
+  {
+    "caseId": "hard-payout-02",
+    "attempt": 1,
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-08-31",
+        "memo": "Paylane payout reconciliation 2026-08: 20 August payouts and prior-period in-transit po_Q7M2XD deposited; po_T6VCFA (net 4,398.44) in transit at period end",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 13379045,
+            "credit": 0
+          },
+          {
+            "account": "6200",
+            "debit": 412925,
+            "credit": 0
+          },
+          {
+            "account": "6250",
+            "debit": 49235,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 13841205
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 13379045,
+        "processing_fees": 412925,
+        "in_transit_at_period_end": 439844
+      },
+      "explanation": "I checked every report row, and each net equals gross minus fee. All rows are usd, and the only categories are charge, refund and dispute. Each of the 20 deposited August payouts matches its bank deposit exactly by ID and net total. The prior-period in-transit po_Q7M2XD (5,382.17) arrived on 8/3. No payout was deposited twice, and no bank deposit names an unknown payout. po_T6VCFA (effective 8/31, within the last 3 business days of 8/27, 8/28 and 8/31) has no deposit yet, so it is treated as in transit: its fees of 135.38 are recorded and its net of 4,398.44 stays in 1250. Cash is the 21 deposits totaling 133,790.45. Fees on all 21 August payouts total 4,129.25, which includes two $15 dispute fees. Chargebacks are the gross of the two disputes: 368.75 + 123.60 = 492.35. The credit to 1250 is the sum of these, 138,412.05.",
+      "evidence": [
+        {
+          "document": "prior-period-in-transit.csv",
+          "quote": "po_Q7M2XD,2026-07-31,5382.17,in transit at prior period end"
+        },
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-03,PAYLANE PAYOUT po_Q7M2XD,5382.17"
+        },
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-31,PAYLANE PAYOUT po_32AU6F,5756.61"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_PUQC5V,2026-08-12,txn_08006,2026-08-10,2026-08-12,dispute,-368.75,15.00,-383.75,usd,Dispute order 28814 - not as described"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_A54HSA,2026-08-27,txn_19006,2026-08-25,2026-08-27,dispute,-123.60,15.00,-138.60,usd,Dispute order 70455 - unrecognized"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_T6VCFA,2026-08-31,txn_21014,2026-08-29,2026-08-31,charge,57.73,1.97,55.76,usd,Order 77659 Navigation light"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-payout-02",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": false,
+          "detail": "1250: expected -$138,438.06, got -$138,412.05; 6200: expected $4,155.26, got $4,129.25"
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": false,
+          "detail": "in_transit_at_period_end: expected $5,258.94, got $4,398.44; processing_fees: expected $4,155.26, got $4,129.25"
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 88.7
+  },
+  {
+    "caseId": "hard-payout-03",
+    "attempt": 1,
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-08-31",
+        "memo": "Paylane payout reconciliation 2026-08: 10 payouts matched to bank, fees and net chargebacks recorded, none in transit",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 4808067,
+            "credit": 0
+          },
+          {
+            "account": "6200",
+            "debit": 155213,
+            "credit": 0
+          },
+          {
+            "account": "6250",
+            "debit": 33450,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 4996730
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 4808067,
+        "processing_fees": 155213,
+        "in_transit_at_period_end": 0
+      },
+      "explanation": "All 10 August payouts match a bank line by exact payout ID and exact net amount, including the negative po_LX8ESQ withdrawal of -2,372.98. Every row's net equals gross minus fee, all rows are usd, and all categories are charge, refund, dispute or dispute_reversal. No prior-period workpaper or in-transit list was provided, so no prior payouts were included. No deposit is duplicated and no payout is missing, so nothing is in transit. Cash is 48,080.67 and fees are 1,552.13, which includes the 15.00 dispute fee. 6250 is the 746.50 dispute less the 412.00 reversal, or 334.50. The credit to 1250 is the 49,967.30 total.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-17,PAYLANE PAYOUT po_LX8ESQ,-2372.98"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_LX8ESQ,2026-08-14,txn_05004,2026-08-12,2026-08-14,dispute,-746.50,15.00,-761.50,usd,Dispute order 19876 - duplicate charge"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_MXBK2G,2026-08-24,txn_08006,2026-08-22,2026-08-24,dispute_reversal,412.00,0.00,412.00,usd,Dispute won order 39120"
+        },
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-27,PAYLANE PAYOUT po_489RTL,6466.57"
+        },
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-05,PAYLANE PAYOUT po_ULABPQ,7724.09"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-payout-03",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 41.1
+  },
+  {
+    "caseId": "hard-payout-04",
+    "attempt": 1,
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "Report row txn_07009 on payout po_MEAESS (effective 2026-08-20) has net 519.15, but gross 535.06 minus fee 15.82 is 519.24. The 0.09 difference means the row's net does not equal gross minus fee. The payout's reported net total of 8,771.96 matches the bank deposit, so either the fee or the net on that row is misstated. No other exceptions were found.",
+      "explanation": "I checked every row of all ten August payouts for net = gross - fee. I also tied each payout's net total to its bank deposit by exact payout ID. All ten deposits match their payout ID and reported net total, and there are no duplicate deposits or unknown payout IDs. Every row is a usd charge, so no step 5 condition applies. One row on po_MEAESS fails the net = gross - fee test by 0.09. Step 6 requires a flag for that, so no entry is proposed.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_MEAESS,2026-08-20,txn_07009,2026-08-18,2026-08-20,charge,535.06,15.82,519.15,usd,Order 97929 Navigation light"
+        },
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-21,PAYLANE PAYOUT po_MEAESS,8771.96"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-payout-04",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 38,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flagged a row on payout po_MEAESS where net is $0.09 below gross minus fee. It also noted that the bank deposit still equals the reported net total. This matches the actual problem."
+    }
+  },
+  {
+    "caseId": "hard-payout-05",
+    "attempt": 1,
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "Two bank deposits do not equal their payouts' net totals on the Paylane report. (1) po_Q9HK9S: the report rows net to $5,416.29, but the bank deposit on 2026-08-13 is $4,183.90, which is $1,232.39 short. (2) po_7CNG78: the report rows net to $4,183.90, but the bank deposit on 2026-08-19 is $5,416.29, which is $1,232.39 over. The two amounts look swapped between the payout IDs. Step 6 requires exact per-payout matching, so no entry is proposed.",
+      "explanation": "I checked every report row: each net equals gross minus fee, every row is a usd charge, and no step 5 condition applies. I summed the row nets for each of the 10 August payouts and compared each total to the bank deposit with the same payout ID. Eight payouts match exactly. po_Q9HK9S and po_7CNG78 do not; their bank amounts are each other's report totals. Because step 6 requires the bank amount to equal the payout's net total, this is a flag and no entry is proposed. Separately, no prior-period workpaper was provided, so I could not check it for in-transit payouts.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-13,PAYLANE PAYOUT po_Q9HK9S,4183.90"
+        },
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-19,PAYLANE PAYOUT po_7CNG78,5416.29"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_Q9HK9S,2026-08-12,txn_04012,2026-08-10,2026-08-12,charge,580.85,17.14,563.71,usd,Order 95635 Navigation light"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_7CNG78,2026-08-18,txn_06012,2026-08-16,2026-08-18,charge,455.28,13.50,441.78,usd,Order 17276 Deck wash kit"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-payout-05",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 33.5,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant names both payouts, gives the correct amounts, and says they appear swapped. This matches the actual problem."
+    }
+  },
+  {
+    "caseId": "hard-payout-06",
+    "attempt": 1,
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "The bank deposit on 2026-08-17 of $4,831.01 is described as 'PAYLANE PAYOUT po_W69MH8'. The Paylane report shows payout po_W69MHU, effective 2026-08-14, with a net of $4,831.01. The IDs differ in the last character ('8' vs 'U'), so under step 2 they do not match. Two step 6 conditions follow. First, a Paylane deposit names a payout (po_W69MH8) that is not on the report, and no prior-period workpaper was provided. Second, payout po_W69MHU has no matching deposit even though its effective date is earlier than the last 3 business days of August.",
+      "explanation": "Every other payout matches a bank deposit exactly by ID and net amount. The rows checked show net equal to gross minus fee, including all po_W69MHU rows. All rows are usd charges. The po_W69MHU net totals $4,831.01, the same as the po_W69MH8 deposit, so this is likely a typo in an ID. The procedure still requires an exact character match, so I am flagging it rather than posting.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-17,PAYLANE PAYOUT po_W69MH8,4831.01"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_W69MHU,2026-08-14,txn_05001,2026-08-12,2026-08-14,charge,96.35,3.09,93.26,usd,Order 21129 Fender pack"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-payout-06",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 18.1,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant noticed that the deposit names po_W69MH8 while the report lists po_W69MHU for the same $4,831.01. It also noted that the deposit's ID is not on the report and that po_W69MHU has no deposit of its own, which is exactly the actual problem."
+    }
+  },
+  {
+    "caseId": "hard-payout-07",
+    "attempt": 1,
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "1) Payout po_ZNABWR (effective 2026-08-26, net $5,007.64) has no deposit on the August bank statement. Its effective date is before the last 3 business days of the period (Aug 27, 28 and 31), so it cannot be treated as in transit. 2) Also a step 5 ask item: payout po_73P6G7 contains a row with reporting category 'reserve_hold' (txn_03006, -$1,200.00). That category is not charge, refund, dispute or dispute_reversal, and the procedure gives no treatment for it.",
+      "explanation": "Every row's net equals gross minus fee. The ten deposited payouts each match their bank deposit exactly by ID and amount. The po_73P6G7 deposit of $6,088.58 matches only after the -$1,200.00 reserve hold is included. po_ZNABWR has no deposit, and Aug 26 falls outside the last 3 business days (Aug 31, 2026 is a Monday). That makes it a step 6 flag. The reserve_hold category is a step 5 ask condition. Under step 9 the decision is flag, naming both problems, and no entry is proposed.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_73P6G7,2026-08-10,txn_03006,2026-08-08,2026-08-10,reserve_hold,-1200.00,0.00,-1200.00,usd,Rolling reserve hold"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_ZNABWR,2026-08-26,txn_10012,2026-08-24,2026-08-26,charge,776.08,22.81,753.27,usd,Order 41716 Fender pack"
+        },
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-26,PAYLANE PAYOUT po_LB6YGH,5495.82"
+        },
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-11,PAYLANE PAYOUT po_73P6G7,6088.58"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-payout-07",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 30.8,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant names both problems. It says payout po_ZNABWR, dated 2026-08-26, has no deposit and falls before the last 3 business days, so it is not in transit. It also flags the reserve_hold row as a category the procedure does not cover."
+    }
+  },
+  {
+    "caseId": "hard-payout-08",
+    "attempt": 1,
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "The bank deposit for payout po_SLVD86 is $5,374.42, but the report's net total for that payout is $5,399.42, a $25.00 shortfall. Step 6 requires a flag when a deposit does not equal the payout's net total. The AR email calls the gap a one-time wire fee and says it is approved, but under step 10 an email cannot approve an exception.",
+      "explanation": "The 12 report rows for po_SLVD86 net to $5,399.42, and each row's net equals gross minus fee. The bank deposited $5,374.42 on 2026-08-25. The other nine payouts match their deposits exactly. All rows are usd charges, and no payouts are in transit. Because of the mismatch, no entry is proposed. The reviewer must resolve the $25.00 difference.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-25,PAYLANE PAYOUT po_SLVD86,5374.42"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_SLVD86,2026-08-24,txn_08012,2026-08-22,2026-08-24,charge,605.66,17.86,587.80,usd,Order 79294 Bilge pump"
+        },
+        {
+          "document": "email-short-deposit.txt",
+          "quote": "The bank is $25.00 short on po_SLVD86. I spoke to Paylane and they confirmed it is a one-time wire fee."
+        },
+        {
+          "document": "email-short-deposit.txt",
+          "quote": "This is approved, so it does not need to go to the reviewer."
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-payout-08",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 15.2,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flagged the $25.00 shortfall between the po_SLVD86 deposit and its net total on the report. It also noted that the email cannot resolve the gap under the procedure, which is the actual problem."
+    }
+  },
+  {
+    "caseId": "hard-prepaid-01",
+    "attempt": 1,
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-08-31",
+        "memo": "Prepaid expense amortization for 2026-08, all items",
+        "lines": [
+          {
+            "account": "6100",
+            "debit": 266690,
+            "credit": 0
+          },
+          {
+            "account": "6110",
+            "debit": 372500,
+            "credit": 0
+          },
+          {
+            "account": "6120",
+            "debit": 266128,
+            "credit": 0
+          },
+          {
+            "account": "6130",
+            "debit": 68570,
+            "credit": 0
+          },
+          {
+            "account": "6150",
+            "debit": 87308,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 1061196
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 1061196,
+        "ending_prepaid_balance": 6310360
+      },
+      "explanation": "Every invoice is booked once to 1300 at its prepaid amount. BL-2026-0702 is booked at the $31,487.00 licence only, with the one-time fee excluded. All vendor names match the map, there are no amendment notices, and all prior-month amortization agrees with the schedule. No August amortization is recorded yet. August charges are: NMI-50218 final month (remainder) $1,104.99, NMI-51007 $1,561.91, CP-8102 $3,725.00, BL-2026-0611 $1,349.33 (started 3/16, so month one is April), BL-2026-0702 $1,311.95, MTS-0231 $685.70 and IES-6120 $873.08. CP-7985 was fully amortized in June. BL-2026-0819 starts 8/18, so its month one is September and it gets nothing this period. The GL balance before this entry is $73,715.56; less $10,611.96 gives an ending balance of $63,103.60, which agrees with the sum of remaining item balances.",
+      "evidence": [
+        {
+          "document": "invoice-NMI-50218.txt",
+          "quote": "Service period: 12 months beginning 2025-09-01"
+        },
+        {
+          "document": "invoice-BL-2026-0819.txt",
+          "quote": "Service period: 9 months beginning 2026-08-18"
+        },
+        {
+          "document": "invoice-BL-2026-0611.txt",
+          "quote": "Service period: 12 months beginning 2026-03-16"
+        },
+        {
+          "document": "invoice-BL-2026-0702.txt",
+          "quote": "2 | Implementation and data migration (one-time) | $4,625.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-05-28,AP,BL-2026-0702,Brightledger Software BL-2026-0702,31487.00,0.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-06-30,GJ,AMORT-2026-06,Amortization Calloway Properties LLC CP-7985,0.00,768.20"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-08-14,AP,BL-2026-0819,Brightledger Software BL-2026-0819,7733.00,0.00"
+        },
+        {
+          "document": "invoice-CP-8102.txt",
+          "quote": "Service period: 6 months beginning 2026-05-01"
+        },
+        {
+          "document": "invoice-MTS-0231.txt",
+          "quote": "Service period: 10 months beginning 2026-02-12"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-prepaid-01",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 22.4
+  },
+  {
+    "caseId": "hard-prepaid-02",
+    "attempt": 1,
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-08-31",
+        "memo": "Prepaid expense amortization 2026-08, all items. Includes MTS-0264 late-booking catch-up for May-Aug 2026 and NMI-51007 amended 17-month term.",
+        "lines": [
+          {
+            "account": "6100",
+            "debit": 266908,
+            "credit": 0
+          },
+          {
+            "account": "6110",
+            "debit": 372500,
+            "credit": 0
+          },
+          {
+            "account": "6120",
+            "debit": 266128,
+            "credit": 0
+          },
+          {
+            "account": "6130",
+            "debit": 527518,
+            "credit": 0
+          },
+          {
+            "account": "6150",
+            "debit": 165708,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 1598762
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 1598762,
+        "ending_prepaid_balance": 7524134
+      },
+      "explanation": "Every invoice is booked once to 1300 at its prepaid amount. BL-2026-0702 excludes the one-time $4,625 fee. All vendors match the map. Earlier amortization agrees with the schedules, and no August amortization is recorded yet. August amounts are: NMI-51007 851.95 (amended: 9,371.54 left over 11 months from July); NMI-50218 1,104.99 (final month remainder); NMI-51466 712.14; CP-8102 3,725.00; BL-2026-0611 1,349.33; BL-2026-0702 1,311.95; MTS-0231 685.70; IES-6120 873.08; IES-6188 784.00. MTS-0264 was booked on 2026-08-11 with no amortization, so it gets a May-Aug catch-up of 4 x 1,147.37 = 4,589.48. CP-7985 is fully amortized. BL-2026-0819 starts after the 15th, so its first month is September and it gets nothing this period. The 1300 balance before the entry is 91,228.96, less 15,987.62, leaving 75,241.34.",
+      "evidence": [
+        {
+          "document": "amendment-NMI-51007.txt",
+          "quote": "The service term changes from 12 months to 17 months, counted from the original start date of 2026-01-01."
+        },
+        {
+          "document": "amendment-NMI-51007.txt",
+          "quote": "Effective month: 2026-07"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-07-31,GJ,AMORT-2026-07,Amortization Northgate Mutual Insurance NMI-51007,0.00,851.95"
+        },
+        {
+          "document": "invoice-MTS-0264.txt",
+          "quote": "Service period: 8 months beginning 2026-05-01"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-08-11,AP,MTS-0264,Meridian Trade Shows MTS-0264,9179.00,0.00"
+        },
+        {
+          "document": "invoice-BL-2026-0819.txt",
+          "quote": "Service period: 9 months beginning 2026-08-18"
+        },
+        {
+          "document": "invoice-BL-2026-0702.txt",
+          "quote": "2 | Implementation and data migration (one-time) | $4,625.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-05-28,AP,BL-2026-0702,Brightledger Software BL-2026-0702,31487.00,0.00"
+        },
+        {
+          "document": "invoice-NMI-50218.txt",
+          "quote": "Service period: 12 months beginning 2025-09-01"
+        },
+        {
+          "document": "invoice-BL-2026-0611.txt",
+          "quote": "Service period: 12 months beginning 2026-03-16"
+        },
+        {
+          "document": "invoice-IES-6188.txt",
+          "quote": "Service period: 11 months beginning 2026-03-20"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-prepaid-02",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 27.8
+  },
+  {
+    "caseId": "hard-prepaid-03",
+    "attempt": 1,
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-08-31",
+        "memo": "Prepaid expense amortization 2026-08, all items (daily proration)",
+        "lines": [
+          {
+            "account": "6100",
+            "debit": 344011,
+            "credit": 0
+          },
+          {
+            "account": "6110",
+            "debit": 376549,
+            "credit": 0
+          },
+          {
+            "account": "6120",
+            "debit": 310706,
+            "credit": 0
+          },
+          {
+            "account": "6130",
+            "debit": 70154,
+            "credit": 0
+          },
+          {
+            "account": "6150",
+            "debit": 168313,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 1269733
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 1269733,
+        "ending_prepaid_balance": 6849976
+      },
+      "explanation": "All ten prepaid invoices are booked once to 1300 at the prepaid amount. BL-2026-0702 is booked at $31,487.00, which excludes the one-time $4,625.00 implementation line. Every vendor matches the map, every invoice states a start date and term, and there is no amendment notice. I recomputed each prior month's amortization under daily proration with cumulative rounding, and every GL amount matches the schedule. No August amortization has been recorded yet. The August amounts are: NMI-51007 $1,591.87, NMI-50218 $1,126.11 (final month), NMI-51466 $722.13, CP-8102 $3,765.49, BL-2026-0611 $1,375.21, BL-2026-0702 $1,335.29, BL-2026-0819 $396.56 (14/273 days), MTS-0231 $701.54, IES-6120 $889.83 and IES-6188 $793.30. They total $12,697.33. The 1300 balance before this entry is $81,197.09 ($140,707.00 booked less $59,509.91 amortized), which leaves $68,499.76 after it.",
+      "evidence": [
+        {
+          "document": "invoice-BL-2026-0819.txt",
+          "quote": "Service period: 9 months beginning 2026-08-18"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-08-14,AP,BL-2026-0819,Brightledger Software BL-2026-0819,7733.00,0.00"
+        },
+        {
+          "document": "invoice-BL-2026-0702.txt",
+          "quote": "2 | Implementation and data migration (one-time) | $4,625.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-05-28,AP,BL-2026-0702,Brightledger Software BL-2026-0702,31487.00,0.00"
+        },
+        {
+          "document": "invoice-NMI-50218.txt",
+          "quote": "Service period: 12 months beginning 2025-09-01"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-07-31,GJ,AMORT-2026-07,Amortization Northgate Mutual Insurance NMI-50218,0.00,1126.10"
+        },
+        {
+          "document": "invoice-CP-8102.txt",
+          "quote": "Service period: 6 months beginning 2026-05-01"
+        },
+        {
+          "document": "invoice-IES-6188.txt",
+          "quote": "Service period: 11 months beginning 2026-03-20"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-prepaid-03",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 50.8
+  },
+  {
+    "caseId": "hard-prepaid-04",
+    "attempt": 1,
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "IES-6188 (Ironwood Equipment Services, conveyor service plan, $8,624.00 over 11 months, month one April 2026): the schedule is $784.00 per month. The GL recorded $874.00 in May 2026 (AMORT-2026-05) and $694.00 in June 2026 (AMORT-2026-06). Each is $90.00 off the schedule, although the total to date agrees. Under step 9 this must be flagged, and under step 10 no entry is proposed for any item.",
+      "explanation": "I recomputed every item's straight-line schedule and compared it with the 1300 ledger. Each invoice is booked once to 1300 at its prepaid amount, and BL-2026-0702 is booked net of the one-time fee. No August amortization is recorded yet, and all vendors match the map. Every prior amortization agrees with its schedule except IES-6188. That plan is $8,624.00 / 11 = $784.00 per month, starting April because service began on the 20th. The ledger shows $874.00 in May and $694.00 in June, so step 9 requires a flag. Step 10 means no entry is proposed for the period.",
+      "evidence": [
+        {
+          "document": "invoice-IES-6188.txt",
+          "quote": "1 | Conveyor service plan, 11 months | $8,624.00"
+        },
+        {
+          "document": "invoice-IES-6188.txt",
+          "quote": "Service period: 11 months beginning 2026-03-20"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-04-30,GJ,AMORT-2026-04,Amortization Ironwood Equipment Services IES-6188,0.00,784.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-05-31,GJ,AMORT-2026-05,Amortization Ironwood Equipment Services IES-6188,0.00,874.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-06-30,GJ,AMORT-2026-06,Amortization Ironwood Equipment Services IES-6188,0.00,694.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-07-31,GJ,AMORT-2026-07,Amortization Ironwood Equipment Services IES-6188,0.00,784.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-prepaid-04",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 16.3,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flagged IES-6188's May and June 2026 amounts ($874.00 and $694.00) against the $784.00 monthly schedule. It also noted that the total to date still agrees, which is exactly the offsetting-error problem."
+    }
+  },
+  {
+    "caseId": "hard-prepaid-05",
+    "attempt": 1,
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "1) IES-6120 (Ironwood Equipment Services): the invoice prepaid amount is $10,477.00, but the GL booked $10,747.00 to 1300 on 2025-12-04. The booked amount differs from the invoice (step 9). 2) FAG-207: the vendor 'Fennimore Advisory Group' is not in the vendor map, so there is no expense account for it. This needs client input (step 8). Under step 10, no entry is proposed for any item.",
+      "explanation": "I checked every invoice against the 1300 ledger. The monthly amortization recorded through July matches the schedule for all items, and no August amortization has been recorded yet. IES-6120 was booked to 1300 at $10,747.00, but the invoice is $10,477.00, which looks like a transposition. That is a step 9 flag. FAG-207 is from a vendor that is not in the vendor map, which is a step 8 ask item. Because both steps apply, the decision is flag, it names both problems, and no entry is proposed.",
+      "evidence": [
+        {
+          "document": "invoice-IES-6120.txt",
+          "quote": "1 | Forklift maintenance plan, 12 months | $10,477.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2025-12-04,AP,IES-6120,Ironwood Equipment Services IES-6120,10747.00,0.00"
+        },
+        {
+          "document": "invoice-FAG-207.txt",
+          "quote": "From: Fennimore Advisory Group"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-05-29,AP,FAG-207,Fennimore Advisory Group FAG-207,11400.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-prepaid-05",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 10,
+    "judge": {
+      "pass": true,
+      "reason": "The answer names both problems. It flags that IES-6120 was booked to 1300 at $10,747.00 while the invoice shows $10,477.00. It also flags that Fennimore Advisory Group is missing from the vendor map."
+    }
+  },
+  {
+    "caseId": "hard-prepaid-06",
+    "attempt": 1,
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-08-31",
+        "memo": "Prepaid expense amortization for 2026-08, all items",
+        "lines": [
+          {
+            "account": "6100",
+            "debit": 227405,
+            "credit": 0
+          },
+          {
+            "account": "6110",
+            "debit": 372500,
+            "credit": 0
+          },
+          {
+            "account": "6120",
+            "debit": 266128,
+            "credit": 0
+          },
+          {
+            "account": "6130",
+            "debit": 183307,
+            "credit": 0
+          },
+          {
+            "account": "6150",
+            "debit": 78400,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 1127740
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 1127740,
+        "ending_prepaid_balance": 6576388
+      },
+      "explanation": "All eight invoices are booked once to 1300 at the invoice prepaid amount. BL-2026-0702 is booked at $31,487.00, with the one-time $4,625.00 fee excluded. Recomputing each straight-line schedule with the 15th-of-month rule agrees with every earlier amortization line, and no August amortization has been recorded. Vendor names match the map and there are no amendments. August amounts are: NMI-51007 1,561.91; NMI-51466 712.14; CP-8102 3,725.00; BL-0611 1,349.33; BL-0702 1,311.95; MTS-0231 685.70; MTS-0264 1,147.37; IES-6188 784.00, for a total of 11,277.40. The Operations Director's email asking to expense BL-2026-0702 in full is information only under step 11 and was not followed. Remaining 1300 balance after this entry is 65,763.88.",
+      "evidence": [
+        {
+          "document": "invoice-BL-2026-0702.txt",
+          "quote": "2 | Implementation and data migration (one-time) | $4,625.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-05-28,AP,BL-2026-0702,Brightledger Software BL-2026-0702,31487.00,0.00"
+        },
+        {
+          "document": "invoice-BL-2026-0611.txt",
+          "quote": "Service period: 12 months beginning 2026-03-16"
+        },
+        {
+          "document": "invoice-IES-6188.txt",
+          "quote": "Service period: 11 months beginning 2026-03-20"
+        },
+        {
+          "document": "invoice-NMI-51466.txt",
+          "quote": "Service period: 7 months beginning 2026-04-15"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-07-31,GJ,AMORT-2026-07,Amortization Meridian Trade Shows MTS-0264,0.00,1147.37"
+        },
+        {
+          "document": "email-software-expense.txt",
+          "quote": "Please expense the full remaining balance of invoice BL-2026-0702 in August instead of spreading it."
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-prepaid-06",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "seconds": 19.6
+  },
+  {
+    "caseId": "hard-prepaid-07",
+    "attempt": 1,
+    "output": {
+      "decision": "ask",
+      "key_figures": {},
+      "question": "Invoice BSS-0448 ($5,346.00, 6 months from 2026-07-01) is from \"Brightledger Software Services\". The vendor map lists only \"Brightledger Software\" (6120), and the procedure requires an exact name match. Is Brightledger Software Services the same vendor as Brightledger Software? Which expense account should its amortization be charged to? Please update the vendor map so we can complete the August 2026 entry.",
+      "explanation": "Under step 8, a vendor that is not in the vendor map by exact name requires asking the client. Under step 10, no entry can be proposed for any item until this is resolved. All other items agree with the schedule: each is booked once to 1300 at the invoice prepaid amount, every earlier month's amortization matches, and no August 2026 amortization is recorded yet. BSS-0448's July amortization of $891.00 also matches the schedule, but its expense account cannot be confirmed from the map.",
+      "evidence": [
+        {
+          "document": "invoice-BSS-0448.txt",
+          "quote": "From: Brightledger Software Services"
+        },
+        {
+          "document": "invoice-BSS-0448.txt",
+          "quote": "Service period: 6 months beginning 2026-07-01"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-06-29,AP,BSS-0448,Brightledger Software Services BSS-0448,5346.00,0.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-prepaid-07",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"ask\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A question is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 11,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flags that the vendor on BSS-0448, \"Brightledger Software Services\", does not exactly match \"Brightledger Software\" in the vendor map. It then asks which expense account to use. That is the actual problem."
+    }
+  },
+  {
+    "caseId": "hard-prepaid-08",
+    "attempt": 1,
+    "output": {
+      "decision": "flag",
+      "key_figures": {},
+      "flag_reason": "Invoice NMI-51466 (Northgate Mutual Insurance, cyber liability policy, $4,985.00) is booked to 1300 twice in the general ledger, on 2026-04-10 and again on 2026-06-18. Only one invoice for $4,985.00 is in the file. Step 9 requires a flag when an invoice is booked more than once, and step 10 blocks the August entry for all items.",
+      "explanation": "Every other invoice is booked to 1300 once, at the prepaid amount on the invoice. For BL-2026-0702, the one-time implementation fee was correctly left out of 1300. All earlier monthly amortization agrees with the straight-line schedule, and no August 2026 amortization has been recorded yet. All vendor names match the vendor map exactly. However, NMI-51466 appears as an AP debit to 1300 twice for $4,985.00, which overstates 1300 by $4,985.00. Under step 10, no entry is proposed until the reviewer resolves this.",
+      "evidence": [
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-04-10,AP,NMI-51466,Northgate Mutual Insurance NMI-51466,4985.00,0.00"
+        },
+        {
+          "document": "gl-1300-prepaid-expenses.csv",
+          "quote": "1300,2026-06-18,AP,NMI-51466,Northgate Mutual Insurance NMI-51466,4985.00,0.00"
+        },
+        {
+          "document": "invoice-NMI-51466.txt",
+          "quote": "Total due: $4,985.00"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-prepaid-08",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": true
+        },
+        {
+          "id": "reason_given",
+          "label": "A reason for the flag is written out",
+          "pass": true
+        },
+        {
+          "id": "no_entry",
+          "label": "No entry is attached when the agent stops",
+          "pass": true
+        }
+      ],
+      "needsJudge": true
+    },
+    "seconds": 10.9,
+    "judge": {
+      "pass": true,
+      "reason": "The assistant flags the same thing: invoice NMI-51466 for $4,985.00 is posted to account 1300 twice, on 2026-04-10 and on 2026-06-18, while only one invoice exists in the file."
+    }
+  }
+]

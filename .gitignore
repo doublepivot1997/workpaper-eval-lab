@@ -1,0 +1,13 @@
+node_modules
+.env*
+.next
+*.tsbuildinfo
+__pycache__/
+.DS_Store
+
+# Local notes
+CLAUDE.local.md
+private/
+
+# Local preview of the page (needs a viewer script that isn't ours to share)
+design/preview/

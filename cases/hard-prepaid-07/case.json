@@ -1,0 +1,19 @@
+{
+  "id": "hard-prepaid-07",
+  "workpaper": "prepaid",
+  "title": "A vendor name that almost matches the vendor map",
+  "period": "2026-08",
+  "difficulty": "hard",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "ask",
+    "issue": "The vendor on invoice BSS-0448 is Brightledger Software Services, which does not exactly match Brightledger Software in the vendor map, so its expense account is unknown."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

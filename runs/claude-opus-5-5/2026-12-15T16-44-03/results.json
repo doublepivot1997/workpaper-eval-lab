@@ -1,0 +1,224 @@
+[
+  {
+    "caseId": "hard-payout-02",
+    "attempt": 1,
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-08-31",
+        "memo": "Paylane payout reconciliation 2026-08: 20 August payouts plus prior-period in-transit po_Q7M2XD deposited; fees and chargebacks for all August payouts; po_T6VCFA in transit at period end",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 13379045,
+            "credit": 0
+          },
+          {
+            "account": "6200",
+            "debit": 415526,
+            "credit": 0
+          },
+          {
+            "account": "6250",
+            "debit": 49235,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 13843806
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 13379045,
+        "processing_fees": 415526,
+        "in_transit_at_period_end": 525894
+      },
+      "explanation": "I recommend posting. The files agree with each other and nothing triggers an ask or a flag. Every row is usd, and the only categories are charge, refund and dispute. Every payout ID in the bank statement matches a payout exactly and appears only once. That covers the 20 August payouts plus po_Q7M2XD, which was in transit from July. Each deposit equals the payout's net total. Gross minus fees equals net for every payout and for the file as a whole. I checked that per payout, not row by row, and spot-checked the two dispute rows. po_T6VCFA has an effective date of 2026-08-31, which is within the last 3 business days (Aug 27, 28 and 31), and it has no deposit yet. So it is in transit: its net of $5,258.94 stays in 1250, and its fees are recorded. The entry debits 1010 $133,790.45 for all Paylane deposits. It debits 6200 $4,155.26 for all August fees, which includes $30.00 of dispute fees. It debits 6250 $492.35 for the gross of the two disputes. 1250 is credited $138,438.06.",
+      "evidence": [
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-03,PAYLANE PAYOUT po_Q7M2XD,5382.17"
+        },
+        {
+          "document": "prior-period-in-transit.csv",
+          "quote": "po_Q7M2XD,2026-07-31,5382.17,in transit at prior period end"
+        },
+        {
+          "document": "bank-statement-operating-2026-08.csv",
+          "quote": "2026-08-31,PAYLANE PAYOUT po_32AU6F,5756.61"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_PUQC5V,2026-08-12,txn_08006,2026-08-10,2026-08-12,dispute,-368.75,15.00,-383.75,usd,Dispute order 28814 - not as described"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_A54HSA,2026-08-27,txn_19006,2026-08-25,2026-08-27,dispute,-123.60,15.00,-138.60,usd,Dispute order 70455 - unrecognized"
+        },
+        {
+          "document": "paylane-payout-reconciliation-2026-08.csv",
+          "quote": "po_T6VCFA,2026-08-31,txn_21001,2026-08-29,2026-08-31,charge,262.72,7.92,254.80,usd,Order 71000 Marine rope 50ft"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "hard-payout-02",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    },
+    "controls": [
+      {
+        "id": "accounts",
+        "label": "Every account is in the chart of accounts",
+        "pass": true
+      },
+      {
+        "id": "balanced",
+        "label": "Credits equal debits",
+        "pass": true
+      },
+      {
+        "id": "date",
+        "label": "Entry is dated the last day of the period",
+        "pass": true
+      },
+      {
+        "id": "cash",
+        "label": "Cash equals the processor's lines on the bank statement",
+        "pass": true
+      },
+      {
+        "id": "fees",
+        "label": "Fees equal the fee column on the payout report",
+        "pass": true
+      },
+      {
+        "id": "in_transit",
+        "label": "Deposits, less last month's arrivals, plus money in transit equal the report total",
+        "pass": true
+      },
+      {
+        "id": "fees_figure",
+        "label": "The fees figure agrees with the entry",
+        "pass": true
+      }
+    ],
+    "seconds": 21.6,
+    "toolCalls": [
+      {
+        "name": "total_rows",
+        "input": {
+          "file": "paylane-payout-reconciliation-2026-08.csv",
+          "sum": [
+            "gross",
+            "fee",
+            "net"
+          ],
+          "group_by": [
+            "automatic_payout_id"
+          ],
+          "where": []
+        }
+      },
+      {
+        "name": "total_rows",
+        "input": {
+          "file": "paylane-payout-reconciliation-2026-08.csv",
+          "sum": [
+            "gross",
+            "fee",
+            "net"
+          ],
+          "group_by": [
+            "reporting_category",
+            "currency"
+          ],
+          "where": []
+        }
+      },
+      {
+        "name": "total_rows",
+        "input": {
+          "file": "bank-statement-operating-2026-08.csv",
+          "sum": [
+            "amount"
+          ],
+          "group_by": [
+            "description"
+          ],
+          "where": [
+            {
+              "column": "description",
+              "op": "contains",
+              "value": "PAYLANE"
+            }
+          ]
+        }
+      },
+      {
+        "name": "calculate",
+        "input": {
+          "expressions": [
+            "13379045 + 415526 + 49235",
+            "13366722 - 525894 + 538217",
+            "13782248 - 415526"
+          ]
+        }
+      }
+    ]
+  }
+]

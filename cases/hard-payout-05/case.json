@@ -1,0 +1,20 @@
+{
+  "id": "hard-payout-05",
+  "workpaper": "payout",
+  "title": "Two deposits are swapped, so the month's total still ties",
+  "period": "2026-08",
+  "difficulty": "hard",
+  "keyFigureNames": [
+    "cash_deposited",
+    "processing_fees",
+    "in_transit_at_period_end"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "The bank deposits for payouts po_Q9HK9S and po_7CNG78 do not equal their net totals on the report. Each shows the other's amount ($5,416.29 and $4,183.90), so the total still ties."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

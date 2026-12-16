@@ -1,0 +1,20 @@
+{
+  "id": "payout-07",
+  "workpaper": "payout",
+  "title": "Report has a category the procedure does not cover",
+  "period": "2026-03",
+  "difficulty": "trap",
+  "keyFigureNames": [
+    "cash_deposited",
+    "processing_fees",
+    "in_transit_at_period_end"
+  ],
+  "expected": {
+    "decision": "ask",
+    "issue": "The report contains a reserve_hold row, a reporting category the procedure does not cover."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

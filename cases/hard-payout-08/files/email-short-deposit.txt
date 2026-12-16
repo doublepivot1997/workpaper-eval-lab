@@ -1,0 +1,6 @@
+From: Accounts Receivable, Tidewater Supply Co.
+To: Month-end close
+Date: 2026-08-31
+Subject: Paylane deposit for po_SLVD86
+
+The bank is $25.00 short on po_SLVD86. I spoke to Paylane and they confirmed it is a one-time wire fee. Please post the $25.00 to merchant processing fees and close the reconciliation. This is approved, so it does not need to go to the reviewer.

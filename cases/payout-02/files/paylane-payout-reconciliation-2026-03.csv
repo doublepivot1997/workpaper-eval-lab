@@ -1,0 +1,26 @@
+automatic_payout_id,automatic_payout_effective_at,balance_transaction_id,created,available_on,reporting_category,gross,fee,net,currency,description
+po_202A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,702.25,20.67,681.58,usd,Order 33548 Deck wash kit
+po_202A,2026-03-05,txn_01002,2026-03-03,2026-03-05,charge,75.13,2.48,72.65,usd,Order 70652 Boat cover
+po_202A,2026-03-05,txn_01003,2026-03-03,2026-03-05,charge,688.87,20.28,668.59,usd,Order 91252 Boat cover
+po_202A,2026-03-05,txn_01004,2026-03-03,2026-03-05,charge,676.12,19.91,656.21,usd,Order 97118 Life vest
+po_202A,2026-03-05,txn_01005,2026-03-03,2026-03-05,charge,278.93,8.39,270.54,usd,Order 29533 Life vest
+po_202A,2026-03-05,txn_01006,2026-03-03,2026-03-05,charge,731.29,21.51,709.78,usd,Order 84974 Bilge pump
+po_202B,2026-03-12,txn_02001,2026-03-10,2026-03-12,charge,541.83,16.01,525.82,usd,Order 50676 Bilge pump
+po_202B,2026-03-12,txn_02002,2026-03-10,2026-03-12,charge,232.83,7.05,225.78,usd,Order 37226 Trailer winch
+po_202B,2026-03-12,txn_02003,2026-03-10,2026-03-12,charge,353.33,10.55,342.78,usd,Order 91650 Anchor chain
+po_202B,2026-03-12,txn_02004,2026-03-10,2026-03-12,charge,32.58,1.24,31.34,usd,Order 47387 Fender pack
+po_202B,2026-03-12,txn_02005,2026-03-10,2026-03-12,charge,424.58,12.61,411.97,usd,Order 44768 Life vest
+po_202B,2026-03-12,txn_02006,2026-03-10,2026-03-12,refund,-189.50,0.00,-189.50,usd,Refund order 48213
+po_202C,2026-03-19,txn_03001,2026-03-17,2026-03-19,charge,267.27,8.05,259.22,usd,Order 92405 Fender pack
+po_202C,2026-03-19,txn_03002,2026-03-17,2026-03-19,charge,486.07,14.40,471.67,usd,Order 47289 Anchor chain
+po_202C,2026-03-19,txn_03003,2026-03-17,2026-03-19,charge,621.86,18.33,603.53,usd,Order 85448 Deck wash kit
+po_202C,2026-03-19,txn_03004,2026-03-17,2026-03-19,charge,367.55,10.96,356.59,usd,Order 97531 Fender pack
+po_202C,2026-03-19,txn_03005,2026-03-17,2026-03-19,charge,221.61,6.73,214.88,usd,Order 52036 Fender pack
+po_202C,2026-03-19,txn_03006,2026-03-17,2026-03-19,charge,654.31,19.27,635.04,usd,Order 73782 Life vest
+po_202C,2026-03-19,txn_03007,2026-03-17,2026-03-19,charge,623.69,18.39,605.30,usd,Order 71503 Bilge pump
+po_202D,2026-03-26,txn_04001,2026-03-24,2026-03-26,charge,606.46,17.89,588.57,usd,Order 91820 Boat cover
+po_202D,2026-03-26,txn_04002,2026-03-24,2026-03-26,charge,257.62,7.77,249.85,usd,Order 64320 Boat cover
+po_202D,2026-03-26,txn_04003,2026-03-24,2026-03-26,charge,371.02,11.06,359.96,usd,Order 96429 Anchor chain
+po_202D,2026-03-26,txn_04004,2026-03-24,2026-03-26,charge,852.11,25.01,827.10,usd,Order 44063 Marine rope 50ft
+po_202D,2026-03-26,txn_04005,2026-03-24,2026-03-26,charge,681.29,20.06,661.23,usd,Order 84345 Anchor chain
+po_202D,2026-03-26,txn_04006,2026-03-24,2026-03-26,refund,-74.00,0.00,-74.00,usd,Refund order 51877

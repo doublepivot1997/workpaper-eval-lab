@@ -1,0 +1,19 @@
+{
+  "id": "prepaid-15",
+  "workpaper": "prepaid",
+  "title": "This period's amortization is already recorded",
+  "period": "2026-05",
+  "difficulty": "trap",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "Amortization for 2026-05 is already recorded in the general ledger, so another entry would double count."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

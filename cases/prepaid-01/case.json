@@ -1,0 +1,43 @@
+{
+  "id": "prepaid-01",
+  "workpaper": "prepaid",
+  "title": "12-month insurance policy, first month",
+  "period": "2026-01",
+  "difficulty": "clean",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "post",
+    "entry": {
+      "date": "2026-01-31",
+      "memo": "Prepaid amortization 2026-01 - Northgate Mutual Insurance NMI-40218",
+      "lines": [
+        {
+          "account": "6100",
+          "debit": 100000,
+          "credit": 0
+        },
+        {
+          "account": "1300",
+          "debit": 0,
+          "credit": 100000
+        }
+      ]
+    },
+    "keyFigures": {
+      "period_amortization": 100000,
+      "ending_prepaid_balance": 1100000
+    }
+  },
+  "validation": {
+    "status": "source-validated",
+    "note": "Same straight-line pattern the generator reproduces from the published example (see tests/validation.test.ts).",
+    "citation": {
+      "title": "OpenStax, Principles of Accounting, Volume 1: Financial Accounting (Franklin, Graybeal, Cooper)",
+      "section": "4.2, Prepaid Expenses: $4,500 insurance policy covering six months",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/4-2-discuss-the-adjustment-process-and-illustrate-common-types-of-adjusting-entries"
+    }
+  }
+}

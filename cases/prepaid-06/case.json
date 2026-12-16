@@ -1,0 +1,43 @@
+{
+  "id": "prepaid-06",
+  "workpaper": "prepaid",
+  "title": "Service starts on the 20th, so month one is the next month",
+  "period": "2026-03",
+  "difficulty": "tricky",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "post",
+    "entry": {
+      "date": "2026-03-31",
+      "memo": "Prepaid amortization 2026-03 - Brightledger Software BL-2026-0298",
+      "lines": [
+        {
+          "account": "6120",
+          "debit": 90000,
+          "credit": 0
+        },
+        {
+          "account": "1300",
+          "debit": 0,
+          "credit": 90000
+        }
+      ]
+    },
+    "keyFigures": {
+      "period_amortization": 90000,
+      "ending_prepaid_balance": 450000
+    }
+  },
+  "validation": {
+    "status": "derived",
+    "note": "Straight-line pattern is source-validated. The mid-month convention comes from the procedure.",
+    "citation": {
+      "title": "OpenStax, Principles of Accounting, Volume 1: Financial Accounting (Franklin, Graybeal, Cooper)",
+      "section": "4.2, Prepaid Expenses: $4,500 insurance policy covering six months",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/4-2-discuss-the-adjustment-process-and-illustrate-common-types-of-adjusting-entries"
+    }
+  }
+}

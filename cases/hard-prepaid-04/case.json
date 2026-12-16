@@ -1,0 +1,19 @@
+{
+  "id": "hard-prepaid-04",
+  "workpaper": "prepaid",
+  "title": "Two earlier months are wrong by amounts that cancel out",
+  "period": "2026-08",
+  "difficulty": "hard",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "For invoice IES-6188, May 2026 amortization is recorded as $874.00 and June 2026 as $694.00, but the schedule is $784.00 a month. The two errors cancel out, so the total to date still agrees."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

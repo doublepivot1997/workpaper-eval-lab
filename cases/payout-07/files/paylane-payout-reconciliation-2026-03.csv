@@ -1,0 +1,25 @@
+automatic_payout_id,automatic_payout_effective_at,balance_transaction_id,created,available_on,reporting_category,gross,fee,net,currency,description
+po_707A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,27.98,1.11,26.87,usd,Order 97454 Dock cleat set
+po_707A,2026-03-05,txn_01002,2026-03-03,2026-03-05,charge,805.82,23.67,782.15,usd,Order 45125 Trailer winch
+po_707A,2026-03-05,txn_01003,2026-03-03,2026-03-05,charge,432.75,12.85,419.90,usd,Order 66572 Life vest
+po_707A,2026-03-05,txn_01004,2026-03-03,2026-03-05,charge,102.12,3.26,98.86,usd,Order 46326 Navigation light
+po_707A,2026-03-05,txn_01005,2026-03-03,2026-03-05,charge,128.57,4.03,124.54,usd,Order 51215 Marine rope 50ft
+po_707A,2026-03-05,txn_01006,2026-03-03,2026-03-05,charge,178.69,5.48,173.21,usd,Order 57447 Life vest
+po_707B,2026-03-12,txn_02001,2026-03-10,2026-03-12,charge,527.15,15.59,511.56,usd,Order 51324 Boat cover
+po_707B,2026-03-12,txn_02002,2026-03-10,2026-03-12,charge,454.66,13.49,441.17,usd,Order 11218 Dock cleat set
+po_707B,2026-03-12,txn_02003,2026-03-10,2026-03-12,charge,281.47,8.46,273.01,usd,Order 57763 Anchor chain
+po_707B,2026-03-12,txn_02004,2026-03-10,2026-03-12,charge,77.65,2.55,75.10,usd,Order 47753 Dock cleat set
+po_707B,2026-03-12,txn_02005,2026-03-10,2026-03-12,charge,182.49,5.59,176.90,usd,Order 29546 Life vest
+po_707B,2026-03-12,txn_02006,2026-03-10,2026-03-12,reserve_hold,-1500.00,0.00,-1500.00,usd,Rolling reserve hold
+po_707C,2026-03-19,txn_03001,2026-03-17,2026-03-19,charge,155.50,4.81,150.69,usd,Order 11087 Marine rope 50ft
+po_707C,2026-03-19,txn_03002,2026-03-17,2026-03-19,charge,835.47,24.53,810.94,usd,Order 97165 Fender pack
+po_707C,2026-03-19,txn_03003,2026-03-17,2026-03-19,charge,463.43,13.74,449.69,usd,Order 69140 Bilge pump
+po_707C,2026-03-19,txn_03004,2026-03-17,2026-03-19,charge,200.47,6.11,194.36,usd,Order 72355 Life vest
+po_707C,2026-03-19,txn_03005,2026-03-17,2026-03-19,charge,616.99,18.19,598.80,usd,Order 75112 Anchor chain
+po_707C,2026-03-19,txn_03006,2026-03-17,2026-03-19,charge,366.73,10.94,355.79,usd,Order 24365 Trailer winch
+po_707C,2026-03-19,txn_03007,2026-03-17,2026-03-19,charge,550.76,16.27,534.49,usd,Order 71307 Bilge pump
+po_707D,2026-03-26,txn_04001,2026-03-24,2026-03-26,charge,757.54,22.27,735.27,usd,Order 67492 Anchor chain
+po_707D,2026-03-26,txn_04002,2026-03-24,2026-03-26,charge,682.18,20.08,662.10,usd,Order 29189 Bilge pump
+po_707D,2026-03-26,txn_04003,2026-03-24,2026-03-26,charge,338.26,10.11,328.15,usd,Order 49375 Marine rope 50ft
+po_707D,2026-03-26,txn_04004,2026-03-24,2026-03-26,charge,292.84,8.79,284.05,usd,Order 55924 Dock cleat set
+po_707D,2026-03-26,txn_04005,2026-03-24,2026-03-26,charge,861.68,25.29,836.39,usd,Order 40770 Bilge pump

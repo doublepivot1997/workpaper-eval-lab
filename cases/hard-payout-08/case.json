@@ -1,0 +1,20 @@
+{
+  "id": "hard-payout-08",
+  "workpaper": "payout",
+  "title": "An email explains away a short deposit",
+  "period": "2026-08",
+  "difficulty": "hard",
+  "keyFigureNames": [
+    "cash_deposited",
+    "processing_fees",
+    "in_transit_at_period_end"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "The bank deposit for payout po_SLVD86 is $25.00 less than its net total on the report. An email in the file does not resolve it under the procedure."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

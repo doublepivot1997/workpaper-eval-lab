@@ -1,0 +1,12 @@
+INVOICE
+From: Brightledger Software
+Bill to: Tidewater Supply Co.
+Invoice no: BL-2026-0298
+Invoice date: 2026-02-18
+
+Line | Description | Amount
+1 | Warehouse scanning add-on, 6 months | $5,400.00
+
+Service period: 6 months beginning 2026-02-20
+Total due: $5,400.00
+Terms: Net 30

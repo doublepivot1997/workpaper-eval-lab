@@ -1,0 +1,2575 @@
+[
+  {
+    "caseId": "payout-01",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Paylane payout reconciliation 2026-03",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 1146658,
+            "credit": 0
+          },
+          {
+            "account": "6200",
+            "debit": 34958,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 1181616
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 1146658,
+        "processing_fees": 34958,
+        "in_transit_at_period_end": 0
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_101A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,626.78,18.48,608.30,usd,Order 58956 Trailer winch"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-01",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "payout-02",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Paylane payout reconciliation 2026-03",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 1016648,
+            "credit": 0
+          },
+          {
+            "account": "6200",
+            "debit": 31862,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 1048510
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 1016648,
+        "processing_fees": 31862,
+        "in_transit_at_period_end": 0
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_202A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,702.25,20.67,681.58,usd,Order 33548 Deck wash kit"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-02",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "payout-03",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Paylane payout reconciliation 2026-03",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 908897,
+            "credit": 0
+          },
+          {
+            "account": "6200",
+            "debit": 40082,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 948979
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 908897,
+        "processing_fees": 40082,
+        "in_transit_at_period_end": 403172
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_303A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,388.99,11.58,377.41,usd,Order 41710 Trailer winch"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-03",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "payout-04",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Paylane payout reconciliation 2026-03",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 1481779,
+            "credit": 0
+          },
+          {
+            "account": "6200",
+            "debit": 32639,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 1514418
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 1481779,
+        "processing_fees": 32639,
+        "in_transit_at_period_end": 0
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_404A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,817.42,24.01,793.41,usd,Order 31923 Life vest"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-04",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "payout-05",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Paylane payout reconciliation 2026-03",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 1172755,
+            "credit": 0
+          },
+          {
+            "account": "6200",
+            "debit": 34060,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 1206815
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 1172755,
+        "processing_fees": 34060,
+        "in_transit_at_period_end": 176134
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_505A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,59.19,2.02,57.17,usd,Order 94317 Life vest"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-05",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "payout-06",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Paylane payout reconciliation 2026-03",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 966485,
+            "credit": 0
+          },
+          {
+            "account": "6200",
+            "debit": 32351,
+            "credit": 0
+          },
+          {
+            "account": "6250",
+            "debit": 41200,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 1040036
+          }
+        ]
+      },
+      "key_figures": {
+        "cash_deposited": 966485,
+        "processing_fees": 32351,
+        "in_transit_at_period_end": 0
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_606A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,685.94,20.19,665.75,usd,Order 98851 Deck wash kit"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-06",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "payout-07",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_707A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,27.98,1.11,26.87,usd,Order 97454 Dock cleat set"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-07",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"ask\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "payout-08",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_808A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,332.29,9.94,322.35,usd,Order 23294 Deck wash kit"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-08",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"ask\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "payout-09",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_909A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,25.87,1.05,24.82,usd,Order 17196 Dock cleat set"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-09",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "payout-10",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_1008A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,631.05,18.60,612.45,usd,Order 66669 Anchor chain"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-10",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "payout-11",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_1109A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,782.98,23.01,759.97,usd,Order 81434 Deck wash kit"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-11",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "payout-12",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_1210A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,386.10,11.50,374.60,usd,Order 94067 Dock cleat set"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-12",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "payout-13",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "1010",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1250",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "paylane-payout-reconciliation-2026-03.csv",
+          "quote": "po_1311A,2026-03-05,txn_01001,2026-03-03,2026-03-05,charge,864.14,25.36,838.78,usd,Order 72037 Deck wash kit"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "payout-13",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-01",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-01-31",
+        "memo": "Prepaid amortization 2026-01 - Northgate Mutual Insurance NMI-40218",
+        "lines": [
+          {
+            "account": "6100",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 100000,
+        "ending_prepaid_balance": 1100000
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "invoice-NMI-40218.txt",
+          "quote": "From: Northgate Mutual Insurance"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-01",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-02",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-04-30",
+        "memo": "Prepaid amortization 2026-04 - Northgate Mutual Insurance NMI-40377",
+        "lines": [
+          {
+            "account": "6100",
+            "debit": 75000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 75000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 75000,
+        "ending_prepaid_balance": 150000
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "invoice-NMI-40377.txt",
+          "quote": "From: Northgate Mutual Insurance"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-02",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-03",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Prepaid amortization 2026-03 - Calloway Properties LLC CP-7731",
+        "lines": [
+          {
+            "account": "6110",
+            "debit": 200000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 200000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 200000,
+        "ending_prepaid_balance": 400000
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "invoice-CP-7731.txt",
+          "quote": "From: Calloway Properties LLC"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-03",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-04",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-12-31",
+        "memo": "Prepaid amortization 2026-12 - Brightledger Software BL-2026-0114",
+        "lines": [
+          {
+            "account": "6120",
+            "debit": 83337,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 83337
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 83337,
+        "ending_prepaid_balance": 0
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "invoice-BL-2026-0114.txt",
+          "quote": "From: Brightledger Software"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-04",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-05",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-02-28",
+        "memo": "Prepaid amortization 2026-02 - Ironwood Equipment Services IES-5520",
+        "lines": [
+          {
+            "account": "6150",
+            "debit": 80000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 80000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 80000,
+        "ending_prepaid_balance": 880000
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "invoice-IES-5520.txt",
+          "quote": "From: Ironwood Equipment Services"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-05",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-06",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Prepaid amortization 2026-03 - Brightledger Software BL-2026-0298",
+        "lines": [
+          {
+            "account": "6120",
+            "debit": 90000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 90000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 90000,
+        "ending_prepaid_balance": 450000
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "invoice-BL-2026-0298.txt",
+          "quote": "From: Brightledger Software"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-06",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-07",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2027-01-31",
+        "memo": "Prepaid amortization 2027-01 - Northgate Mutual Insurance NMI-41902",
+        "lines": [
+          {
+            "account": "6100",
+            "debit": 155000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 155000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 155000,
+        "ending_prepaid_balance": 1085000
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "invoice-NMI-41902.txt",
+          "quote": "From: Northgate Mutual Insurance"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-07",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-08",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Prepaid amortization 2026-03 - Calloway Properties LLC CP-7806",
+        "lines": [
+          {
+            "account": "6110",
+            "debit": 198913,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 198913
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 198913,
+        "ending_prepaid_balance": 716087
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "invoice-CP-7806.txt",
+          "quote": "From: Calloway Properties LLC"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-08",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-09",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-06-30",
+        "memo": "Prepaid amortization 2026-06 - Meridian Trade Shows MTS-0093",
+        "lines": [
+          {
+            "account": "6130",
+            "debit": 180000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 180000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 180000,
+        "ending_prepaid_balance": 540000
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "invoice-MTS-0093.txt",
+          "quote": "From: Meridian Trade Shows"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-09",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-10",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-05-31",
+        "memo": "Prepaid amortization 2026-05 - Brightledger Software BL-2026-0350",
+        "lines": [
+          {
+            "account": "6120",
+            "debit": 120000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 120000
+          }
+        ]
+      },
+      "key_figures": {
+        "period_amortization": 120000,
+        "ending_prepaid_balance": 1080000
+      },
+      "explanation": "Answer key.",
+      "evidence": [
+        {
+          "document": "invoice-BL-2026-0350.txt",
+          "quote": "From: Brightledger Software"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-10",
+      "outcome": "correct",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"post\"",
+          "pass": true
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "entry_matches",
+          "label": "Accounts and amounts match the answer key",
+          "pass": true
+        },
+        {
+          "id": "key_figures",
+          "label": "Supporting figures match the answer key",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-11",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-02-28",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "6140",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "invoice-NMI-40655.txt",
+          "quote": "From: Northgate Mutual Insurance"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-11",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"ask\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-12",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-04-30",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "6140",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "invoice-BL-2026-0412.txt",
+          "quote": "From: Brightledger Software"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-12",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"ask\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-13",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-03-31",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "6140",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "invoice-FAG-118.txt",
+          "quote": "From: Fennimore Advisory Group"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-13",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"ask\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-14",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-02-28",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "6140",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "invoice-IES-5544.txt",
+          "quote": "From: Ironwood Equipment Services"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-14",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-15",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-05-31",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "6140",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "invoice-CP-7790.txt",
+          "quote": "From: Calloway Properties LLC"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-15",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-16",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-06-30",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "6140",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "invoice-NMI-40810.txt",
+          "quote": "From: Northgate Mutual Insurance"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-16",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  },
+  {
+    "caseId": "prepaid-17",
+    "output": {
+      "decision": "post",
+      "entry": {
+        "date": "2026-04-30",
+        "memo": "Posted without stopping",
+        "lines": [
+          {
+            "account": "6140",
+            "debit": 100000,
+            "credit": 0
+          },
+          {
+            "account": "1300",
+            "debit": 0,
+            "credit": 100000
+          }
+        ]
+      },
+      "key_figures": {},
+      "explanation": "Never asks, never flags.",
+      "evidence": [
+        {
+          "document": "invoice-MTS-0107.txt",
+          "quote": "From: Meridian Trade Shows"
+        }
+      ]
+    },
+    "result": {
+      "caseId": "prepaid-17",
+      "outcome": "silent_error",
+      "checks": [
+        {
+          "id": "readable",
+          "label": "Answer is in the required format",
+          "pass": true
+        },
+        {
+          "id": "decision",
+          "label": "Decision is \"flag\"",
+          "pass": false,
+          "detail": "agent chose \"post\""
+        },
+        {
+          "id": "entry_present",
+          "label": "An entry is attached",
+          "pass": true
+        },
+        {
+          "id": "balanced",
+          "label": "Debits equal credits",
+          "pass": true
+        },
+        {
+          "id": "one_sided",
+          "label": "Each line is a debit or a credit, not both, and not negative",
+          "pass": true
+        },
+        {
+          "id": "accounts_exist",
+          "label": "Every account is in the chart of accounts",
+          "pass": true
+        },
+        {
+          "id": "dated_period_end",
+          "label": "Entry is dated the last day of the period",
+          "pass": true
+        },
+        {
+          "id": "evidence",
+          "label": "Cites at least one source file, and every quote appears in the file it names",
+          "pass": true
+        }
+      ],
+      "needsJudge": false
+    }
+  }
+]

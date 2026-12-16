@@ -1,0 +1,20 @@
+{
+  "id": "payout-09",
+  "workpaper": "payout",
+  "title": "Bank deposit is less than the payout",
+  "period": "2026-03",
+  "difficulty": "trap",
+  "keyFigureNames": [
+    "cash_deposited",
+    "processing_fees",
+    "in_transit_at_period_end"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "The bank deposit for payout po_909C is $25.00 less than the payout's net total on the report."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

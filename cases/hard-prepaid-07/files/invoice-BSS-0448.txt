@@ -1,0 +1,12 @@
+INVOICE
+From: Brightledger Software Services
+Bill to: Tidewater Supply Co.
+Invoice no: BSS-0448
+Invoice date: 2026-06-29
+
+Line | Description | Amount
+1 | Managed integration support, 6 months | $5,346.00
+
+Service period: 6 months beginning 2026-07-01
+Total due: $5,346.00
+Terms: Net 30

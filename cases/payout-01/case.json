@@ -1,0 +1,50 @@
+{
+  "id": "payout-01",
+  "workpaper": "payout",
+  "title": "Four payouts, charges only, all deposited",
+  "period": "2026-03",
+  "difficulty": "clean",
+  "keyFigureNames": [
+    "cash_deposited",
+    "processing_fees",
+    "in_transit_at_period_end"
+  ],
+  "expected": {
+    "decision": "post",
+    "entry": {
+      "date": "2026-03-31",
+      "memo": "Paylane payout reconciliation 2026-03",
+      "lines": [
+        {
+          "account": "1010",
+          "debit": 1146658,
+          "credit": 0
+        },
+        {
+          "account": "6200",
+          "debit": 34958,
+          "credit": 0
+        },
+        {
+          "account": "1250",
+          "debit": 0,
+          "credit": 1181616
+        }
+      ]
+    },
+    "keyFigures": {
+      "cash_deposited": 1146658,
+      "processing_fees": 34958,
+      "in_transit_at_period_end": 0
+    }
+  },
+  "validation": {
+    "status": "source-validated",
+    "note": "Cash and fee split follows the pattern the generator reproduces from the published card-fee example.",
+    "citation": {
+      "title": "OpenStax, Principles of Accounting, Volume 1: Financial Accounting (Franklin, Graybeal, Cooper)",
+      "section": "9.1, Short-Term Revenue Recognition Examples: $300 canoe sale with a 5 percent card fee",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/9-1-explain-the-revenue-recognition-principle-and-how-it-relates-to-current-and-future-sales-and-purchase-transactions"
+    }
+  }
+}

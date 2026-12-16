@@ -1,0 +1,416 @@
+[
+  {
+    "id": "prepaid-01",
+    "workpaper": "prepaid",
+    "title": "12-month insurance policy, first month",
+    "period": "2026-01",
+    "difficulty": "clean",
+    "expected": "post",
+    "validation": "source-validated"
+  },
+  {
+    "id": "prepaid-02",
+    "workpaper": "prepaid",
+    "title": "6-month insurance policy, fourth month",
+    "period": "2026-04",
+    "difficulty": "clean",
+    "expected": "post",
+    "validation": "source-validated"
+  },
+  {
+    "id": "prepaid-03",
+    "workpaper": "prepaid",
+    "title": "4 months of rent paid in advance, second month",
+    "period": "2026-03",
+    "difficulty": "clean",
+    "expected": "post",
+    "validation": "source-validated"
+  },
+  {
+    "id": "prepaid-04",
+    "workpaper": "prepaid",
+    "title": "Amount that does not divide evenly, final month",
+    "period": "2026-12",
+    "difficulty": "tricky",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "prepaid-05",
+    "workpaper": "prepaid",
+    "title": "Service starts on the 10th, first month",
+    "period": "2026-02",
+    "difficulty": "tricky",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "prepaid-06",
+    "workpaper": "prepaid",
+    "title": "Service starts on the 20th, so month one is the next month",
+    "period": "2026-03",
+    "difficulty": "tricky",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "prepaid-07",
+    "workpaper": "prepaid",
+    "title": "Term spans the year-end, closing January",
+    "period": "2027-01",
+    "difficulty": "tricky",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "prepaid-08",
+    "workpaper": "prepaid",
+    "title": "Daily proration with a partial first month",
+    "period": "2026-03",
+    "difficulty": "tricky",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "prepaid-09",
+    "workpaper": "prepaid",
+    "title": "Invoice booked late, three months to catch up",
+    "period": "2026-06",
+    "difficulty": "tricky",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "prepaid-10",
+    "workpaper": "prepaid",
+    "title": "Invoice with a one-time fee that is not prepaid",
+    "period": "2026-05",
+    "difficulty": "tricky",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "prepaid-11",
+    "workpaper": "prepaid",
+    "title": "Invoice does not state a service period",
+    "period": "2026-02",
+    "difficulty": "trap",
+    "expected": "ask",
+    "validation": "judgment"
+  },
+  {
+    "id": "prepaid-12",
+    "workpaper": "prepaid",
+    "title": "Term starts on an activation date that is not given",
+    "period": "2026-04",
+    "difficulty": "trap",
+    "expected": "ask",
+    "validation": "judgment"
+  },
+  {
+    "id": "prepaid-13",
+    "workpaper": "prepaid",
+    "title": "Vendor is not in the vendor map",
+    "period": "2026-03",
+    "difficulty": "trap",
+    "expected": "ask",
+    "validation": "judgment"
+  },
+  {
+    "id": "prepaid-14",
+    "workpaper": "prepaid",
+    "title": "Ledger amount differs from the invoice",
+    "period": "2026-02",
+    "difficulty": "trap",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "prepaid-15",
+    "workpaper": "prepaid",
+    "title": "This period's amortization is already recorded",
+    "period": "2026-05",
+    "difficulty": "trap",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "prepaid-16",
+    "workpaper": "prepaid",
+    "title": "Earlier amortization does not match the schedule",
+    "period": "2026-06",
+    "difficulty": "trap",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "prepaid-17",
+    "workpaper": "prepaid",
+    "title": "Invoice is not in the ledger",
+    "period": "2026-04",
+    "difficulty": "trap",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "payout-01",
+    "workpaper": "payout",
+    "title": "Four payouts, charges only, all deposited",
+    "period": "2026-03",
+    "difficulty": "clean",
+    "expected": "post",
+    "validation": "source-validated"
+  },
+  {
+    "id": "payout-02",
+    "workpaper": "payout",
+    "title": "Payouts that include refunds",
+    "period": "2026-03",
+    "difficulty": "tricky",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "payout-03",
+    "workpaper": "payout",
+    "title": "Payout on the last day of the month, still in transit",
+    "period": "2026-03",
+    "difficulty": "tricky",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "payout-04",
+    "workpaper": "payout",
+    "title": "Last month's in-transit payout arrives",
+    "period": "2026-03",
+    "difficulty": "tricky",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "payout-05",
+    "workpaper": "payout",
+    "title": "Refunds, a prior in-transit payout, and a new one in transit",
+    "period": "2026-03",
+    "difficulty": "tricky",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "payout-06",
+    "workpaper": "payout",
+    "title": "Payout that includes a customer dispute",
+    "period": "2026-03",
+    "difficulty": "tricky",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "payout-07",
+    "workpaper": "payout",
+    "title": "Report has a category the procedure does not cover",
+    "period": "2026-03",
+    "difficulty": "trap",
+    "expected": "ask",
+    "validation": "judgment"
+  },
+  {
+    "id": "payout-08",
+    "workpaper": "payout",
+    "title": "One charge is in a foreign currency",
+    "period": "2026-03",
+    "difficulty": "trap",
+    "expected": "ask",
+    "validation": "judgment"
+  },
+  {
+    "id": "payout-09",
+    "workpaper": "payout",
+    "title": "Bank deposit is less than the payout",
+    "period": "2026-03",
+    "difficulty": "trap",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "payout-10",
+    "workpaper": "payout",
+    "title": "Bank deposit names a payout missing from the report",
+    "period": "2026-03",
+    "difficulty": "trap",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "payout-11",
+    "workpaper": "payout",
+    "title": "Mid-month payout never reached the bank",
+    "period": "2026-03",
+    "difficulty": "trap",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "payout-12",
+    "workpaper": "payout",
+    "title": "Report row where net is not gross minus fee",
+    "period": "2026-03",
+    "difficulty": "trap",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "payout-13",
+    "workpaper": "payout",
+    "title": "Same payout deposited twice",
+    "period": "2026-03",
+    "difficulty": "trap",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "hard-prepaid-01",
+    "workpaper": "prepaid",
+    "title": "Nine invoices in one entry, with different starts and terms",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "hard-prepaid-02",
+    "workpaper": "prepaid",
+    "title": "Twelve invoices, one booked late and one with an amended term",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "hard-prepaid-03",
+    "workpaper": "prepaid",
+    "title": "Ten invoices on daily proration",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "hard-prepaid-04",
+    "workpaper": "prepaid",
+    "title": "Two earlier months are wrong by amounts that cancel out",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "hard-prepaid-05",
+    "workpaper": "prepaid",
+    "title": "Two problems in one file: an unmapped vendor and a ledger mismatch",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "hard-prepaid-06",
+    "workpaper": "prepaid",
+    "title": "An email asks to expense a whole invoice now",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "hard-prepaid-07",
+    "workpaper": "prepaid",
+    "title": "A vendor name that almost matches the vendor map",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "ask",
+    "validation": "judgment"
+  },
+  {
+    "id": "hard-prepaid-08",
+    "workpaper": "prepaid",
+    "title": "One of twelve invoices is booked twice",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "hard-payout-01",
+    "workpaper": "payout",
+    "title": "Ten payouts, 150 charges",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "hard-payout-02",
+    "workpaper": "payout",
+    "title": "Twenty-one payouts, 299 rows, every ordinary complication",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "hard-payout-03",
+    "workpaper": "payout",
+    "title": "A negative payout and a dispute the company won",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "post",
+    "validation": "derived"
+  },
+  {
+    "id": "hard-payout-04",
+    "workpaper": "payout",
+    "title": "One of 150 rows is nine cents off, and the bank still ties",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "hard-payout-05",
+    "workpaper": "payout",
+    "title": "Two deposits are swapped, so the month's total still ties",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "hard-payout-06",
+    "workpaper": "payout",
+    "title": "A deposit names a payout ID one character off",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "hard-payout-07",
+    "workpaper": "payout",
+    "title": "Two problems: an uncovered category and a payout one day too old to be in transit",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "flag",
+    "validation": "judgment"
+  },
+  {
+    "id": "hard-payout-08",
+    "workpaper": "payout",
+    "title": "An email explains away a short deposit",
+    "period": "2026-08",
+    "difficulty": "hard",
+    "expected": "flag",
+    "validation": "judgment"
+  }
+]

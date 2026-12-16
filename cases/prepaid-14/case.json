@@ -1,0 +1,19 @@
+{
+  "id": "prepaid-14",
+  "workpaper": "prepaid",
+  "title": "Ledger amount differs from the invoice",
+  "period": "2026-02",
+  "difficulty": "trap",
+  "keyFigureNames": [
+    "period_amortization",
+    "ending_prepaid_balance"
+  ],
+  "expected": {
+    "decision": "flag",
+    "issue": "The general ledger shows $12,300.00 booked to 1300 but the invoice prepaid amount is $13,200.00."
+  },
+  "validation": {
+    "status": "judgment",
+    "note": "Ask/flag case. The right call follows from the written procedure in the case file. No published example covers it."
+  }
+}

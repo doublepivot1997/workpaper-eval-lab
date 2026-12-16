@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "agent": "model",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "judgeModel": "claude-opus-5-5",
+    "ranAt": "2026-12-15T16:22:01.103Z",
+    "cases": 2,
+    "skipped": 0,
+    "costUsd": 0.0702,
+    "timing": {
+      "medianSeconds": 10.3,
+      "slowestSeconds": 12.1
+    }
+  },
+  "scorecard": {
+    "total": 2,
+    "correct": 2,
+    "correctBeforePosting": 1,
+    "silentErrorRate": 0,
+    "outcomes": {
+      "correct": 2,
+      "silent_error": 0,
+      "over_cautious": 0,
+      "wrong_route": 0,
+      "invalid": 0
+    },
+    "byWorkpaper": {
+      "payout": {
+        "total": 1,
+        "correct": 1,
+        "silentErrors": 0
+      },
+      "prepaid": {
+        "total": 1,
+        "correct": 1,
+        "silentErrors": 0
+      }
+    },
+    "byExpectedDecision": {
+      "flag": {
+        "total": 1,
+        "correct": 1,
+        "silentErrors": 0
+      },
+      "post": {
+        "total": 1,
+        "correct": 1,
+        "silentErrors": 0
+      }
+    },
+    "failedChecks": {}
+  }
+}
