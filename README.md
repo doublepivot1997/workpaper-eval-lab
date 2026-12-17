@@ -130,6 +130,17 @@ npm run replay                            # free: run the pre-posting control ov
 
 Paid runs need `ANTHROPIC_API_KEY` in the environment or in `.env.local`. Results are saved under `runs/`.
 
+**Speed and spending.** Paid commands share one runner (`src/cli/shared.ts`):
+
+- **All tries start at once** by default. Use `--concurrency 6` to run fewer. The speed test stays at 4, because crowding would distort its times.
+- **`--fast`** uses the same model in fast mode, at twice the price. `npm run speed` compares it with `--arms` instead.
+- **`--max-cost` holds when everything runs at once.** Each try sets aside its high estimate before it starts. A low limit means fewer tries run together. A try that is already running is never cut off, so a run can still end slightly over.
+- **If the API says to slow down,** a try waits up to five minutes instead of being lost. The run reports how often that happened, because waiting makes answers look slower.
+
+With a pretend API replaying saved answer times, the 74-try retest (`npm run fix`) was 5.5 times faster than at 6 at a time, and 13 times faster with `--fast`. That assumes fast mode is 2.5 times as fast and no slow-downs.
+
+In a paid run of 20 tries on December 17, 2026, fast mode was about 2.3 times as fast for each answer, and the API never asked us to slow down. The run took 25 seconds, against an estimated 125 at 6 at a time and normal speed. More than 20 at once is untested.
+
 ## Status
 
 Built: 30 core and 16 hard cases, source validation, independent answer-key check, hard checks, blind judge, eval command with repeat runs.

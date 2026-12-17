@@ -1,9 +1,7 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-import type { Usage } from "../agent/model";
-import { RunFailed } from "../agent/model";
-import { usageOf } from "../close/agent";
+import { readUsage, RunFailed, type Usage } from "../agent/model";
 import type { Instructions } from "../open/careful";
 import { SETTLED_CASES } from "../open/fix-cases";
 import { CLOSE_CALLS, isLearn } from "./pressure";
@@ -138,6 +136,6 @@ export async function suggestChange(client: Anthropic, model: string, now: Instr
     messages: [{ role: "user", content: `<sorter>\n${now.sorter}\n</sorter>\n\n<agent>\n${now.agent}\n</agent>\n\n<tries>\n${JSON.stringify(shown, null, 1)}\n</tries>\n\n<already_tried>\n${JSON.stringify(before, null, 1)}\n</already_tried>` }],
   }).finalMessage();
   try {
-    return { change: Change.parse(JSON.parse(r.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join(""))), usage: usageOf(r.usage) };
-  } catch (e) { throw new RunFailed(e, usageOf(r.usage)); }
+    return { change: Change.parse(JSON.parse(r.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join(""))), usage: readUsage(r.usage) };
+  } catch (e) { throw new RunFailed(e, readUsage(r.usage)); }
 }

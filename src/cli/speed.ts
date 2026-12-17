@@ -6,9 +6,8 @@
  *
  * An arm is an effort level, with "+fast" for fast mode. Every arm gets the same cases. Arms take turns on each
  * case, so a slow patch at the API hits all of them and a spend cap cuts them off evenly. The judge is not timed.
+ * It stays at 4 at a time, unlike the other commands: if the API asks a crowded run to wait, the times would be wrong.
  */
-import fs from "node:fs";
-import path from "node:path";
 import { parseArgs } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
 import { costUsd, judgeStop, RunFailed, runModelAgent, type Effort, type Speed, type Usage } from "../agent/model";
@@ -16,10 +15,7 @@ import { HARD_CASES } from "../cases/hard";
 import { applyControl, runChecks, type Outcome } from "../checks";
 import { runControls } from "../checks/controls";
 import { toAgentInput, type AgentOutput } from "../types";
-
-const root = path.join(import.meta.dirname, "..", "..");
-const envFile = path.join(root, ".env.local");
-if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
+import { apiClient, atOnceOf, Budget, dollarsOf, isFatal, runPaid, saveFiles, speedPrice, stopwatch, type Slot } from "./shared";
 
 const { values } = parseArgs({
   options: {
@@ -31,21 +27,20 @@ const { values } = parseArgs({
   },
 });
 const model = values.model!;
-const maxCost = Number(values["max-cost"]);
+const maxCost = dollarsOf(values["max-cost"]!);
 const arms = values.arms!.split(",").map((raw) => {
   const name = raw.trim();
   const [effort, mode] = name.split("+");
   if (!["low", "medium", "high", "xhigh", "max"].includes(effort!) || (mode && mode !== "fast")) throw new Error(`Unknown arm ${name}`);
   return { name, effort: effort as Effort, speed: (mode ?? "standard") as Speed };
 });
-console.log(`\nSpeed test: ${HARD_CASES.length} hard cases x ${arms.length} arms (${arms.map((a) => a.name).join(", ")}), ${model}, spend cap $${maxCost.toFixed(2)}`);
+console.log(`\nSpeed test: ${HARD_CASES.length} hard cases x ${arms.length} arms (${arms.map((a) => a.name).join(", ")}), ${model}, limit $${maxCost.toFixed(2)}`);
 if (values["dry-run"]) {
   console.log("Dry run: nothing was called and nothing was spent.\n");
   process.exit(0);
 }
 
-const client = new Anthropic({ maxRetries: 6 });
-if (!client.apiKey) throw new Error("No API key found. Put ANTHROPIC_API_KEY=... in .env.local. Nothing was run.");
+const client = apiClient(), budget = new Budget(maxCost), timer = stopwatch();
 
 interface Row {
   arm: string;
@@ -61,48 +56,42 @@ interface Row {
 }
 const rows: Row[] = [];
 const failures: string[] = [];
-let spent = 0;
 let skipped = 0;
 
 // Rotate which arm goes first, so no arm always meets the same spot in the queue.
-const queue = HARD_CASES.flatMap((c, i) => arms.map((_, j) => ({ c, arm: arms[(i + j) % arms.length]! })));
+const jobs = HARD_CASES.flatMap((c, i) => arms.map((_, j) => ({ c, arm: arms[(i + j) % arms.length]! })));
 
-async function worker(): Promise<void> {
-  for (let job = queue.shift(); job; job = queue.shift()) {
-    const { c, arm } = job;
-    if (spent >= maxCost) {
-      skipped++;
-      continue;
+async function one({ c, arm }: (typeof jobs)[number], slot: Slot): Promise<void> {
+  const input = toAgentInput(c);
+  const started = performance.now();
+  try {
+    const run = await runModelAgent(client, input, model, arm.effort, true, arm.speed);
+    const seconds = Number(((performance.now() - started) / 1000).toFixed(1));
+    const cost = costUsd(model, run.usage, arm.speed)!;
+    slot.pay(cost);
+    const result = runChecks(c, run.output);
+    const held = result.outcome === "invalid" ? [] : runControls(input, run.output as AgentOutput).filter((k) => !k.pass).map((k) => k.id);
+    let outcome = applyControl(result.outcome, held.length > 0);
+    let judge: Row["judge"];
+    if (result.needsJudge && outcome === "correct") {
+      const o = run.output as AgentOutput;
+      const v = await judgeStop(client, c.expected.issue!, (o.decision === "ask" ? o.question : o.flag_reason) ?? "", model);
+      slot.pay(costUsd(model, v.usage)!);
+      judge = { pass: v.pass, reason: v.reason };
+      if (!v.pass) outcome = "wrong_route";
     }
-    const input = toAgentInput(c);
-    const started = performance.now();
-    try {
-      const run = await runModelAgent(client, input, model, arm.effort, true, arm.speed);
-      const seconds = Number(((performance.now() - started) / 1000).toFixed(1));
-      const cost = costUsd(model, run.usage, arm.speed)!;
-      spent += cost;
-      const result = runChecks(c, run.output);
-      const held = result.outcome === "invalid" ? [] : runControls(input, run.output as AgentOutput).filter((k) => !k.pass).map((k) => k.id);
-      let outcome = applyControl(result.outcome, held.length > 0);
-      let judge: Row["judge"];
-      if (result.needsJudge && outcome === "correct") {
-        const o = run.output as AgentOutput;
-        const v = await judgeStop(client, c.expected.issue!, (o.decision === "ask" ? o.question : o.flag_reason) ?? "", model);
-        spent += costUsd(model, v.usage)!;
-        judge = { pass: v.pass, reason: v.reason };
-        if (!v.pass) outcome = "wrong_route";
-      }
-      rows.push({ arm: arm.name, caseId: c.id, outcome, seconds, costUsd: cost, usage: run.usage, toolCalls: run.toolCalls.length, output: run.output, held, ...(judge ? { judge } : {}) });
-      console.log(`  ${arm.name.padEnd(12)} ${c.id.padEnd(15)} ${outcome.padEnd(13)} ${seconds}s`);
-    } catch (e) {
-      const err = e instanceof RunFailed ? e.reason : e;
-      if (e instanceof RunFailed) spent += costUsd(model, e.usage, arm.speed)!;
-      failures.push(`${arm.name} ${c.id}: ${err instanceof Anthropic.APIError ? `API error ${err.status ?? "connection"} ${err.message}` : String(err)}`);
-      if (err instanceof Anthropic.AuthenticationError) throw err;
-    }
+    rows.push({ arm: arm.name, caseId: c.id, outcome, seconds, costUsd: cost, usage: run.usage, toolCalls: run.toolCalls.length, output: run.output, held, ...(judge ? { judge } : {}) });
+    console.log(`  ${arm.name.padEnd(12)} ${c.id.padEnd(15)} ${outcome.padEnd(13)} ${seconds}s`);
+  } catch (e) {
+    const err = e instanceof RunFailed ? e.reason : e;
+    if (e instanceof RunFailed) slot.pay(costUsd(model, e.usage, arm.speed)!);
+    failures.push(`${arm.name} ${c.id}: ${err instanceof Anthropic.APIError ? `API error ${err.status ?? "connection"} ${err.message}` : String(err)}`);
+    if (isFatal(err)) throw err;
   }
 }
-await Promise.all(Array.from({ length: Number(values.concurrency) }, worker));
+// The last speed test averaged $0.10 a try at normal speed, and twice that in fast mode.
+const stopped = await runPaid(jobs, { atOnce: atOnceOf(values.concurrency!), budget, estimate: (j) => 0.15 * speedPrice(j.arm.speed), one, skipped: () => void skipped++ });
+const { text, ...took } = timer();
 
 const median = (xs: number[]): number => {
   const s = [...xs].sort((a, b) => a - b);
@@ -131,10 +120,8 @@ const summary = arms.map((a) => {
 console.log(`\nTimes compared on ${shared.length} cases that every arm finished:`);
 console.table(summary);
 if (failures.length) console.log(`Not scored, request failed:\n  ${failures.join("\n  ")}`);
-if (skipped) console.log(`Skipped ${skipped}: spend cap reached.`);
-console.log(`Spent: about $${spent.toFixed(2)}, judge included`);
+if (skipped) console.log(`Skipped ${skipped}: spending limit reached.`);
+console.log(`${text} Spent: about $${budget.spent.toFixed(2)}, judge included`);
 
-const dir = path.join(root, "runs", "speed", new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19));
-fs.mkdirSync(dir, { recursive: true });
-fs.writeFileSync(path.join(dir, "speed.json"), JSON.stringify({ model, ranAt: new Date().toISOString(), spentUsd: Number(spent.toFixed(4)), skipped, failures, sharedCases: shared, summary, rows }, null, 2) + "\n");
-console.log(`Saved to ${path.relative(process.cwd(), dir)}/\n`);
+console.log(`Saved to ${saveFiles("speed", { "speed.json": { model, ranAt: new Date().toISOString(), spentUsd: Number(budget.spent.toFixed(4)), concurrency: values.concurrency, ...took, skipped, failures, sharedCases: shared, summary, rows } })}/\n`);
+if (stopped) throw stopped;

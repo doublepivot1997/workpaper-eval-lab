@@ -33,7 +33,7 @@ If an idea doesn't move one of these, say so and leave it out.
 
 ## Rules for testing
 
-- **Paid runs need a yes first.** State the expected cost and a cap. Approval covers that run only. Set `--max-cost`.
+- **Paid runs need a yes first.** State the expected cost and a cap. Approval covers that run only. Set `--max-cost`. `--fast` doubles the price, so include it in the estimate.
 - `eval` with `--agent model` and `speed` spend money **unless** you add `--dry-run`. `close`, `chain`, `open`, `fix` and `loop` spend **only** with `-- --run`. `npm test`, `npm run replay` and `npm run loop -- guard` are free.
 - Decide what counts as success before the run. Don't change cases or scoring afterward to improve a result.
 - Read the answers as well as the scores. Report misses, and any case where you disagree with the scorer.
@@ -72,6 +72,6 @@ If an idea doesn't move one of these, say so and leave it out.
 | `design/` | The summary page: edit `template.html`, then run `python3 design/build.py` |
 | `design/explorer/` | The interactive explorer: run `npx tsx design/explorer/export.ts`, edit `template.html`, then run `python3 design/explorer/build.py` |
 
-Before finishing a code change, run `npm run typecheck` and `npm test`. Amounts are whole cents. Reuse `src/cli/shared.ts` and `runCloseAgent` rather than adding another runner or model loop.
+Before finishing a code change, run `npm run typecheck` and `npm test`. Amounts are whole cents. Reuse `runPaid` and `Budget` in `src/cli/shared.ts`, and `converse` in `src/agent/model.ts`, rather than adding another runner or model loop.
 
 Never print, commit or copy `.env.local`. Commit or push only when the owner asks.

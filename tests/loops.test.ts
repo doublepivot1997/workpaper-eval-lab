@@ -62,7 +62,7 @@ function fake(answer: object, seen: string[] = []) {
   const usage = { input_tokens: 1, output_tokens: 1 };
   return { messages: {
     parse: async (p: { system: string }) => { seen.push(p.system); return { parsed_output: { wish_sentences: [] }, usage }; },
-    stream: (p: { system: string }) => ({ finalMessage: async () => { seen.push(p.system); return { stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(answer) }], usage }; } }),
+    stream: (p: { system: string }) => ({ on() {}, finalMessage: async () => { seen.push(p.system); return { stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(answer) }], usage }; } }),
   } } as unknown as Anthropic;
 }
 

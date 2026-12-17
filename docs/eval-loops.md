@@ -9,7 +9,7 @@ Four loops that keep the agent improving without fooling ourselves. Each one fee
 | **Find** | Where does the agent still fail? | When the current tests are nearly all passing | About $4 to $7 |
 | **Improve** | Does a change really fix it? | After Find turns up at least four misses | About $2 to $7 for each full test. It runs up to six |
 
-Judge, Find and Improve show a plan and spend nothing until you add `--run`. Each paid answer is written to `runs/partial/` as it arrives. They won't start if the cases, the scoring or a saved result changed without approval.
+Judge, Find and Improve show a plan and spend nothing until you add `--run`. Each paid answer is written to `runs/partial/` as it arrives. All tries start at once, and the spending limit still holds. Add `--fast` for quicker answers at twice the price. They won't start if the cases, the scoring or a saved result changed without approval.
 
 ## 1. Guard
 

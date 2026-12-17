@@ -1,10 +1,7 @@
-import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import type Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
-import { addUsage, noUsage, RunFailed, type Effort, type Usage } from "../agent/model";
-import { runTool, TOOL_INSTRUCTIONS, TOOLS } from "../agent/tools";
-import type { AgentInput } from "../types";
-import { CLOSE_SYSTEM, renderClose } from "./agent";
+import { converse, RunFailed, type Effort, type Speed, type Usage } from "../agent/model";
+import { CLOSE_SYSTEM, renderClose, toolFiles } from "./agent";
 import { CHAIN, CHAIN_CHART, CHAIN_PROCEDURE, chainFiles, OPENING_LOTS, type Balances, type ChainLot } from "./chain";
 import { CloseAnswer } from "./types";
 
@@ -105,34 +102,21 @@ export async function runChain(ask: Ask, done: (m: ChainMonthRun) => void = () =
   return { months };
 }
 
-export function modelAsk(client: Anthropic, model: string, effort: Effort, spent: Usage, beforeCall: () => void): Ask {
+export function modelAsk(client: Anthropic, model: string, effort: Effort, onUsage: (u: Usage) => void, speed?: Speed): Ask {
   return async (i, files) => {
     const started = performance.now();
     const input = { id: "chain", family: "rollforward" as const, period: CHAIN.months[i]!.period, request: CHAIN_REQUEST, procedure: CHAIN_PROCEDURE, chartOfAccounts: CHAIN_CHART, files, reconcile: RECONCILE };
     const messages: Anthropic.MessageParam[] = [{ role: "user", content: renderClose(input) }];
-    const toolInput = { documents: files.filter((f) => f.name.endsWith(".csv")).map((f) => ({ name: f.name, kind: "gl_extract", content: f.pages.join("\n") })) } as unknown as AgentInput;
     const sentBack: string[] = [];
-    for (let turn = 0; turn < 24; turn++) {
-      beforeCall();
-      const r = await client.messages.stream({
-        model, max_tokens: 64000, system: `${CHAIN_SYSTEM}\n${TOOL_INSTRUCTIONS}`, messages, tools: TOOLS, cache_control: { type: "ephemeral" },
-        output_config: { effort, format: { type: "json_schema", schema: zodOutputFormat(ChainAnswer).schema } },
-      }).finalMessage();
-      const u = noUsage();
-      Object.assign(u, { input_tokens: r.usage.input_tokens, output_tokens: r.usage.output_tokens, cache_write_tokens: r.usage.cache_creation_input_tokens ?? 0, cache_read_tokens: r.usage.cache_read_input_tokens ?? 0 });
-      addUsage(spent, u);
-      if (r.stop_reason === "tool_use") {
-        messages.push({ role: "assistant", content: r.content }, { role: "user", content: r.content.flatMap((b): Anthropic.ToolResultBlockParam[] => (b.type === "tool_use" ? [{ type: "tool_result", tool_use_id: b.id, ...runTool(toolInput, b.name, b.input) }] : [])) });
-        continue;
-      }
-      if (r.stop_reason !== "end_turn") throw new Error(`Stopped: ${r.stop_reason}`);
-      const answer = ChainAnswer.parse(JSON.parse(r.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("")));
+    for (;;) {
+      const r = await converse(client, messages, { model, effort, speed, system: CHAIN_SYSTEM, schema: ChainAnswer, toolInput: toolFiles(files, (name) => name.endsWith(".csv")), maxTurns: 24, onUsage });
+      if (r.stopReason !== "end_turn") throw new Error(`Stopped: ${r.stopReason}`);
+      const answer = ChainAnswer.parse(JSON.parse(r.text));
       const errors = importErrors(answer);
       if (!errors.length) return { answer, seconds: Number(((performance.now() - started) / 1000).toFixed(1)), sentBack };
       if (sentBack.length) throw new Error(`The ledger refused the entry twice: ${errors.join(" ")}`);
       sentBack.push(errors.join(" "));
-      messages.push({ role: "assistant", content: r.content }, { role: "user", content: `The ledger did not accept the entry. ${errors.join(" ")} Please send the complete workpaper again.` });
+      messages.push({ role: "user", content: `The ledger did not accept the entry. ${errors.join(" ")} Please send the complete workpaper again.` });
     }
-    throw new Error("No answer after 24 turns");
   };
 }

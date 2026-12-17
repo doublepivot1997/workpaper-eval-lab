@@ -10,21 +10,16 @@
  *
  * Results are written to runs/<agent>/<timestamp>/ so the scorecard page can read them with no live model.
  */
-import fs from "node:fs";
-import path from "node:path";
 import { parseArgs } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
 import { alwaysPostAgent, answerKeyAgent } from "../agent/baselines";
-import { addUsage, costUsd, judgeStop, noUsage, PRICES, RunFailed, runModelAgent, type Effort, type ModelRun } from "../agent/model";
+import { addUsage, costUsd, judgeStop, noUsage, PRICES, RunFailed, runModelAgent, type Effort, type ModelRun, type Usage } from "../agent/model";
 import { CASES } from "../cases/catalog";
 import { HARD_CASES } from "../cases/hard";
 import { applyControl, buildScorecard, runChecks, type CaseResult } from "../checks";
 import { runControls, type Control } from "../checks/controls";
 import { toAgentInput, type AgentOutput } from "../types";
-
-// Optional: read ANTHROPIC_API_KEY from this project's own .env.local (never committed) for paid runs.
-const envFile = path.join(import.meta.dirname, "..", "..", ".env.local");
-if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
+import { apiClient, atOnceOf, Budget, dollarsOf, PAID_OPTIONS, planLine, runPaid, saveFiles, speedOf, stopwatch, type Slot } from "./shared";
 
 const { values } = parseArgs({
   options: {
@@ -35,7 +30,7 @@ const { values } = parseArgs({
     set: { type: "string", default: "core" },
     cases: { type: "string" },
     repeat: { type: "string", default: "1" },
-    concurrency: { type: "string", default: "4" },
+    ...PAID_OPTIONS,
     "max-cost": { type: "string", default: "5" },
     "no-tools": { type: "boolean", default: false }, // the agent adds in its head, as in the first runs
     "no-control": { type: "boolean", default: false }, // no pre-posting check, as in the first runs
@@ -61,21 +56,31 @@ if (values.cases) {
 const paid = agent === "model";
 const model = values.model!;
 const judgeModel = values["judge-model"]!;
-const maxCost = Number(values["max-cost"]);
+const maxCost = dollarsOf(values["max-cost"]!);
+const speed = speedOf(values.fast), atOnce = atOnceOf(values.concurrency!);
+const jobs = Array.from({ length: repeat }, (_, i) => cases.map((c) => ({ c, attempt: i + 1 }))).flat();
+type Job = (typeof jobs)[number];
 const useTools = paid && !values["no-tools"];
 const useControl = paid && !values["no-control"]; // the free stand-ins exist to test scoring, so nothing is held
 const useJudge = paid && !values["no-judge"];
 
+/**
+ * Set aside for each try, and a rough guide to the total. The core runs measured about 2.1 characters per token in (these
+ * files are mostly numbers). Output is a guess: 4,000 tokens, plus as many again as the file is long.
+ */
+function estimate({ c }: Job): number {
+  const tokens = Math.ceil(JSON.stringify(toAgentInput(c)).length / 2.1) + 600;
+  return (costUsd(model, { ...noUsage(), input_tokens: tokens, output_tokens: 4000 + tokens }, speed) ?? NaN) + (useJudge ? 0.01 : 0);
+}
+
 console.log(`\nEval plan: ${values.cases ? "chosen" : values.set} set, ${cases.length} cases${repeat > 1 ? ` x ${repeat} attempts` : ""}, agent "${agent}"${paid ? ` (${model}, effort ${values.effort})` : " (no model, free)"}`);
 if (paid) {
-  // Rough guide only. The core runs measured about 2.1 characters per token in (these files are mostly numbers).
-  // Output is a guess: 4,000 tokens, plus as many again as the file is long, since every row has to be worked through.
-  const inTok = cases.map((c) => Math.ceil(JSON.stringify(toAgentInput(c)).length / 2.1) + 600);
-  const est = costUsd(model, { ...noUsage(), input_tokens: repeat * inTok.reduce((a, b) => a + b, 0), output_tokens: repeat * inTok.reduce((a, b) => a + 4000 + b, 0) });
+  const est = jobs.reduce((a, j) => a + estimate(j), 0);
   if (!PRICES[model]) throw new Error(`No price on file for ${model}, so the spend cap could not work. Add it to PRICES in src/agent/model.ts.`);
   console.log(`  totals tool: ${useTools ? "on" : "off"}  |  pre-posting control: ${useControl ? "on" : "off"}`);
   console.log(`  judge: ${useJudge ? `${judgeModel}, on ask/flag answers only` : "off"}`);
-  console.log(`  rough cost estimate: ${est === null ? "unknown model price" : `about $${est.toFixed(2)}`}  |  spend cap: $${maxCost.toFixed(2)} (no new case starts past this)`);
+  console.log(`  rough cost estimate: about $${est.toFixed(2)}  |  limit: $${maxCost.toFixed(2)}`);
+  console.log(`  ${planLine(jobs.map(estimate), maxCost, atOnce, speed)}`);
 }
 if (values["dry-run"]) {
   console.log("\nDry run: nothing was called and nothing was spent.\n");
@@ -90,6 +95,7 @@ interface Row {
   judge?: { pass: boolean; reason: string };
   /** Wall-clock time for the agent's answer only: includes API retries, excludes checks and the judge. */
   seconds?: number;
+  costUsd?: number;
   /** Pre-posting control results, when the agent proposed an entry. Any failure holds the entry. */
   controls?: Control[];
   toolCalls?: ModelRun["toolCalls"];
@@ -97,18 +103,16 @@ interface Row {
 
 const rows: Row[] = [];
 const spent = noUsage();
-let judgeSpent = 0;
 let skipped = 0;
 const failedRequests: string[] = [];
-const client = paid ? new Anthropic({ maxRetries: 6 }) : null;
-if (client && !client.apiKey) throw new Error("No API key found. Put ANTHROPIC_API_KEY=... in .env.local. Nothing was run.");
-const spentUsd = () => (costUsd(model, spent) ?? 0) + judgeSpent;
+const client = paid ? apiClient() : null;
+const budget = new Budget(maxCost), timer = stopwatch();
 
-async function runOne(c: (typeof cases)[number], attempt: number): Promise<void> {
-  if (paid && spentUsd() >= maxCost) {
-    skipped++;
-    return;
-  }
+async function runOne({ c, attempt }: Job, slot?: Slot): Promise<void> {
+  const pay = (u: Usage) => {
+    addUsage(spent, u);
+    slot!.pay(costUsd(model, u, speed)!);
+  };
   let output: unknown;
   let toolCalls: ModelRun["toolCalls"] = [];
   const started = performance.now();
@@ -116,12 +120,12 @@ async function runOne(c: (typeof cases)[number], attempt: number): Promise<void>
   else if (agent === "always-post") output = alwaysPostAgent(c);
   else {
     try {
-      const run = await runModelAgent(client!, toAgentInput(c), model, values.effort as Effort, useTools);
+      const run = await runModelAgent(client!, toAgentInput(c), model, values.effort as Effort, useTools, speed);
       output = run.output;
       toolCalls = run.toolCalls;
-      addUsage(spent, run.usage);
+      pay(run.usage);
     } catch (e) {
-      if (e instanceof RunFailed) addUsage(spent, e.usage);
+      if (e instanceof RunFailed) pay(e.usage);
       const err = e instanceof RunFailed ? e.reason : e;
       // Setup problems (bad key, no credit, unknown model) are not the model's answers; stop instead of scoring them.
       if (err instanceof Anthropic.APIError && err.status !== undefined && err.status >= 400 && err.status < 500 && err.status !== 429) throw err;
@@ -138,18 +142,17 @@ async function runOne(c: (typeof cases)[number], attempt: number): Promise<void>
     const o = output as AgentOutput;
     const v = await judgeStop(client!, c.expected.issue!, (o.decision === "ask" ? o.question : o.flag_reason) ?? "", judgeModel);
     row.judge = { pass: v.pass, reason: v.reason };
-    judgeSpent += costUsd(judgeModel, v.usage) ?? 0;
+    slot!.pay(costUsd(judgeModel, v.usage)!);
   }
+  if (slot) row.costUsd = Number(slot.paid.toFixed(4));
   rows.push(row);
   console.log(`  ${repeat > 1 ? `#${attempt} ` : ""}${c.id.padEnd(15)} expected ${c.expected.decision.padEnd(4)} -> ${final(row).outcome}${row.judge ? (row.judge.pass ? " (judge: names the problem)" : " (judge: wrong reason)") : ""}${paid ? `  ${seconds}s` : ""}`);
 }
 
-const queue = Array.from({ length: repeat }, (_, i) => cases.map((c) => ({ c, attempt: i + 1 }))).flat();
-await Promise.all(
-  Array.from({ length: Math.max(1, Number(values.concurrency)) }, async () => {
-    for (let job = queue.shift(); job; job = queue.shift()) await runOne(job.c, job.attempt);
-  }),
-);
+let stopped: unknown;
+if (paid) stopped = await runPaid(jobs, { atOnce, budget, estimate, one: runOne, skipped: () => void skipped++ });
+else for (const j of jobs) await runOne(j);
+const { text, ...took } = timer();
 rows.sort((a, b) => a.caseId.localeCompare(b.caseId) || a.attempt - b.attempt);
 
 // Apply each judge verdict to its own attempt, so repeats of one case can differ.
@@ -175,8 +178,8 @@ if (repeat > 1) {
   for (const b of byCase.filter((x) => x.correct < x.attempts)) console.log(`  ${b.caseId}: ${b.correct} of ${b.attempts}`);
 }
 if (failedRequests.length) console.log(`Not scored, request failed:\n  ${failedRequests.join("\n  ")}`);
-if (skipped) console.log(`Skipped ${skipped} attempt(s): spend cap reached.`);
-if (paid) console.log(`Spent: about $${spentUsd().toFixed(2)} (${spent.input_tokens + spent.cache_write_tokens + spent.cache_read_tokens} tokens in, ${spent.output_tokens} out, plus judge)`);
+if (skipped) console.log(`Skipped ${skipped} attempt(s): spending limit reached.`);
+if (paid) console.log(`${text} Spent: about $${budget.spent.toFixed(2)} (${spent.input_tokens + spent.cache_write_tokens + spent.cache_read_tokens} tokens in, ${spent.output_tokens} out, plus judge)`);
 
 const times = rows.flatMap((r) => (r.seconds === undefined ? [] : [r.seconds])).sort((a, b) => a - b);
 const mid = Math.floor(times.length / 2);
@@ -185,10 +188,7 @@ const timing = times.length
   : null;
 if (timing) console.log(`Speed per workpaper:    median ${timing.medianSeconds}s, slowest ${timing.slowestSeconds}s`);
 
-const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-const dir = path.join(import.meta.dirname, "..", "..", "runs", agent === "model" ? model : agent, stamp);
-fs.mkdirSync(dir, { recursive: true });
-const meta = { agent, tools: useTools, control: useControl, set: values.cases ? "chosen" : values.set, repeat, model: paid ? model : null, effort: paid ? values.effort : null, judgeModel: useJudge ? judgeModel : null, ranAt: new Date().toISOString(), cases: cases.length, skipped, failedRequests, costUsd: paid ? Number(spentUsd().toFixed(4)) : 0, timing };
-fs.writeFileSync(path.join(dir, "scorecard.json"), JSON.stringify({ meta, scorecard, ...(repeat > 1 ? { byAttempt, byCase } : {}) }, null, 2) + "\n");
-fs.writeFileSync(path.join(dir, "results.json"), JSON.stringify(rows, null, 2) + "\n");
-console.log(`\nSaved to ${path.relative(process.cwd(), dir)}/\n`);
+const meta = { agent, tools: useTools, control: useControl, set: values.cases ? "chosen" : values.set, repeat, model: paid ? model : null, effort: paid ? values.effort : null, ...(paid ? { speed, concurrency: values.concurrency, ...took } : {}), judgeModel: useJudge ? judgeModel : null, ranAt: new Date().toISOString(), cases: cases.length, skipped, failedRequests, costUsd: Number(budget.spent.toFixed(4)), timing };
+const dir = saveFiles(agent === "model" ? model : agent, { "scorecard.json": { meta, scorecard, ...(repeat > 1 ? { byAttempt, byCase } : {}) }, "results.json": rows });
+console.log(`\nSaved to ${dir}/\n`);
+if (stopped) throw stopped; // after saving, because the answers that came back are already paid for

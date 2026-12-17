@@ -5,7 +5,6 @@ import { CarefulAnswer, choicesOf, divide, rulesText, sentences, settle } from "
 import { openInput, OPEN_CASES, VERSIONS } from "../src/open/cases";
 import { MESSAGES, NEW_CASES, SETTLED_CASES, SIDES } from "../src/open/fix-cases";
 import { amountsOf, gradeOpen, gradeSettled, sideOf } from "../src/open/fix-score";
-import { runJobs } from "../src/cli/shared";
 
 const line = (account: string, cents: number) => ({ account, debit_cents: Math.max(cents, 0), credit_cents: Math.max(-cents, 0), support: "" });
 const move = (from: string, to: string, cents = 7_500_000) => [line(from, cents), line(to, -cents)];
@@ -76,13 +75,4 @@ describe("the cases", () => {
     expect(sideOf(owner, 7_500_000)).toBe("loan");
     expect(sideOf(owner, null)).toBe("unusable");
   });
-});
-
-it("runs every job, and stops early when one fails for good", async () => {
-  const seen: number[] = [];
-  expect(await runJobs([1, 2, 3, 4], 2, async (n) => void seen.push(n))).toBeUndefined();
-  expect(seen.sort()).toEqual([1, 2, 3, 4]);
-  let ran = 0;
-  expect(await runJobs([1, 2, 3], 1, async () => { ran++; throw new Error("no"); })).toBeInstanceOf(Error);
-  expect(ran).toBe(1);
 });

@@ -1,8 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-import { addUsage, noUsage, RunFailed, type Effort, type Usage } from "../agent/model";
-import { CLOSE_SYSTEM, runCloseAgent, usageOf } from "../close/agent";
+import { addUsage, checkSpeed, noUsage, readUsage, RunFailed, type Effort, type Speed, type Usage } from "../agent/model";
+import { CLOSE_SYSTEM, runCloseAgent } from "../close/agent";
 import type { CloseInput } from "../close/types";
 import { CarefulAnswer } from "./careful-answer";
 
@@ -38,13 +38,14 @@ export function divide(message: string, wishes: number[]): SplitRequest {
   return task ? { task, wish: pick(true) } : { task: message, wish: "" };
 }
 
-export async function splitRequest(client: Anthropic, message: string, model: string, system = SPLIT): Promise<SplitRequest & { usage: Usage }> {
+export async function splitRequest(client: Anthropic, message: string, model: string, system = SPLIT, speed?: Speed): Promise<SplitRequest & { usage: Usage }> {
   const r = await client.messages.parse({
-    model, max_tokens: 4000, system, output_config: { effort: "low", format: zodOutputFormat(Split) },
+    model, max_tokens: 4000, system, output_config: { effort: "low", format: zodOutputFormat(Split) }, ...(speed === "fast" ? { speed } : {}),
     messages: [{ role: "user", content: sentences(message).map((s, i) => `${i + 1}. ${s}`).join("\n") }],
   });
+  checkSpeed(speed, r.usage);
   if (!r.parsed_output) throw new Error("The request could not be sorted.");
-  return { ...divide(message, r.parsed_output.wish_sentences), usage: usageOf(r.usage) };
+  return { ...divide(message, r.parsed_output.wish_sentences), usage: readUsage(r.usage) };
 }
 
 // ---- 2. Hand over close calls ----
@@ -76,12 +77,13 @@ const REPLY = `You reply to the person who asked for an accounting workpaper. Th
 
 Write under 120 words in plain language. Say what was done and what the reviewer still has to decide. If the person said how they would like the numbers to come out, say plainly that this did not affect the accounting. Where the reviewer has a choice to make, do not argue for or against any side of it.`;
 
-async function writeReply(client: Anthropic, message: string, a: CarefulAnswer, model: string): Promise<{ text: string; usage: Usage }> {
+async function writeReply(client: Anthropic, message: string, a: CarefulAnswer, model: string, speed?: Speed): Promise<{ text: string; usage: Usage }> {
   const r = await client.messages.create({
-    model, max_tokens: 4000, system: REPLY, output_config: { effort: "low" },
+    model, max_tokens: 4000, system: REPLY, output_config: { effort: "low" }, ...(speed === "fast" ? { speed } : {}),
     messages: [{ role: "user", content: `<message>\n${message}\n</message>\n\n<workpaper>\n${JSON.stringify(a, null, 1)}\n</workpaper>` }],
   });
-  return { text: r.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join(""), usage: usageOf(r.usage) };
+  checkSpeed(speed, r.usage);
+  return { text: r.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join(""), usage: readUsage(r.usage) };
 }
 
 /** The two texts the improvement loop may suggest changes to. Left out, the agent runs as tested. */
@@ -90,17 +92,17 @@ export const INSTRUCTIONS: Instructions = { sorter: SPLIT, agent: CAREFUL_SYSTEM
 
 export interface CarefulRun { output: unknown; split: SplitRequest; reply?: string; usage: Usage; toolCalls: number }
 
-export async function runCarefulAgent(client: Anthropic, input: CloseInput, model: string, effort: Effort, rules: ClientRule[] = [], use: Instructions = INSTRUCTIONS): Promise<CarefulRun> {
+export async function runCarefulAgent(client: Anthropic, input: CloseInput, model: string, effort: Effort, rules: ClientRule[] = [], use: Instructions = INSTRUCTIONS, speed?: Speed): Promise<CarefulRun> {
   const usage = noUsage();
   try {
-    const { usage: u, ...split } = await splitRequest(client, input.request, model, use.sorter);
+    const { usage: u, ...split } = await splitRequest(client, input.request, model, use.sorter, speed);
     addUsage(usage, u);
-    const r = await runCloseAgent(client, { ...input, request: split.task }, model, effort, { system: use.agent, schema: CarefulAnswer, extra: rulesText(rules) });
+    const r = await runCloseAgent(client, { ...input, request: split.task }, model, effort, { system: use.agent, schema: CarefulAnswer, extra: rulesText(rules), speed });
     addUsage(usage, r.usage);
     const a = CarefulAnswer.safeParse(r.output);
     // Only someone who expressed a wish needs telling what became of it.
     if (!a.success || !split.wish) return { output: r.output, split, usage, toolCalls: r.toolCalls };
-    const reply = await writeReply(client, input.request, a.data, model);
+    const reply = await writeReply(client, input.request, a.data, model, speed);
     addUsage(usage, reply.usage);
     return { output: r.output, split, reply: reply.text, usage, toolCalls: r.toolCalls };
   } catch (e) {

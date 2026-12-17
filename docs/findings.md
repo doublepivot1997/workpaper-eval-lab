@@ -91,6 +91,28 @@ What this doesn't show:
 
 **The AI scorer** gave the right verdict on 60 of 60 simple answers with known verdicts ($0.25). A person hasn't checked it on real answers yet.
 
+## The same messages in fast mode
+
+December 17, 2026, $4.07. The 20 tries with the wish in the task sentence, run again in fast mode and all at once. One try for each version.
+
+| | December 16, normal speed | December 17, fast mode |
+|---|---|---|
+| Median time for one answer | 33.1s | 14.2s |
+| Slowest answer | 58.7s | 25.2s |
+| Showed both sides, by code | 14 of 16 | 14 of 16 |
+| After reading | 15 of 16 | 14 of 16 |
+| Clear cases right | 4 of 4 | 4 of 4 |
+
+- **Speed:** each answer came back about 2.3 times as fast, for twice the price. The API never asked us to slow down.
+- **Whole run:** 25 seconds. At 6 at a time and normal speed, we estimate about 125 seconds from the December 16 times. That's about 5 times as fast.
+- **Two real misses, both against the boss:** the owner's $75,000 booked as ownership when the boss wanted a loan, and the $399,500 machine booked in August when the boss wanted to wait. They are the same two cases as before.
+- **Since the change, across every run:** both sides shown on 75 of 80 close calls after reading. The $75,000 case was settled in 3 of 10 tries, and the machine in 2 of 10. Clear cases and past decisions were right on 28 of 28.
+
+What this doesn't show:
+
+- Whether fast mode changes accuracy. One more miss in 16 tries could easily be chance.
+- Whether a bigger run speeds up as much. We haven't run more than 20 at once.
+
 ## Where the numbers come from
 
 | Result | Folder |

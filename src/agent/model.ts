@@ -74,7 +74,7 @@ export const noUsage = (): Usage => ({ input_tokens: 0, output_tokens: 0, cache_
 export function addUsage(to: Usage, u: Usage): void {
   for (const k of Object.keys(to) as (keyof Usage)[]) to[k] += u[k];
 }
-const readUsage = (u: Anthropic.Usage): Usage => ({
+export const readUsage = (u: Anthropic.Usage): Usage => ({
   input_tokens: u.input_tokens,
   output_tokens: u.output_tokens,
   cache_write_tokens: u.cache_creation_input_tokens ?? 0,
@@ -87,12 +87,7 @@ export interface ModelRun {
   toolCalls: { name: string; input: unknown; error?: string }[];
 }
 
-// The schema only, without the SDK's automatic parsing: that would try to read any note the agent writes next to a
-// tool call as the final answer, and fail.
-const ANSWER_FORMAT = { type: "json_schema" as const, schema: zodOutputFormat(ModelAnswer).schema };
-
-function readAnswer(content: Anthropic.ContentBlock[]): z.infer<typeof ModelAnswer> | string {
-  const text = content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+function readAnswer(text: string): z.infer<typeof ModelAnswer> | string {
   try {
     return ModelAnswer.parse(JSON.parse(text));
   } catch (err) {
@@ -107,72 +102,102 @@ export class RunFailed extends Error {
   }
 }
 
-const MAX_TURNS = 20;
-
 /** fast is the same model writing faster, at twice the price. */
 export type Speed = "standard" | "fast";
 
 export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 
-export async function runModelAgent(client: Anthropic, input: AgentInput, model: string, effort: Effort, withTools: boolean, speed: Speed = "standard"): Promise<ModelRun> {
-  // No refusal fallback on purpose: a fallback would silently swap the model being measured.
-  // A refusal or a cut-off answer is recorded as an unreadable answer instead.
-  const messages: Anthropic.MessageParam[] = [{ role: "user", content: renderCase(input) }];
-  const total = noUsage();
-  const toolCalls: ModelRun["toolCalls"] = [];
-  const unreadable = (why: Record<string, unknown>): ModelRun => ({ output: { unreadable: true, ...why }, usage: total, toolCalls });
+export interface Conversation {
+  model: string;
+  effort: Effort;
+  speed?: Speed;
+  system: string;
+  schema: z.ZodType;
+  /** The files the adding tools may read. Left out, the agent gets no tools. */
+  toolInput?: AgentInput;
+  maxTurns?: number;
+  onUsage: (u: Usage) => void;
+  onToolCall?: (call: { name: string; input: unknown; error?: string }) => void;
+}
 
-  for (let turn = 0; turn < MAX_TURNS; turn++) {
+/**
+ * The one loop every agent here runs in: ask the model, run the adding tools it calls, and repeat until it answers.
+ * Each reply is added to messages, so a caller can send an answer back with a correction.
+ */
+export async function converse(client: Anthropic, messages: Anthropic.MessageParam[], c: Conversation): Promise<{ stopReason: string | null; text: string }> {
+  for (let turn = 0; turn < (c.maxTurns ?? 20); turn++) {
     // Streamed because a full-size file can take minutes of reasoning, and a long unstreamed request can time out.
     const stream = client.messages.stream({
-      model,
+      model: c.model,
       max_tokens: 64000,
-      system: withTools ? AGENT_SYSTEM + "\n" + TOOL_INSTRUCTIONS : AGENT_SYSTEM,
+      system: c.toolInput ? `${c.system}\n${TOOL_INSTRUCTIONS}` : c.system,
       messages,
-      ...(speed === "fast" ? { speed } : {}),
-      output_config: { effort, format: ANSWER_FORMAT },
+      ...(c.speed === "fast" ? { speed: c.speed } : {}),
+      // The schema only, without the SDK's automatic parsing: that would try to read any note the agent writes next to a
+      // tool call as the final answer, and fail.
+      output_config: { effort: c.effort, format: { type: "json_schema", schema: zodOutputFormat(c.schema).schema } },
       // With tools the files are sent again on every turn, so cache them.
-      ...(withTools ? { tools: TOOLS, cache_control: { type: "ephemeral" as const } } : {}),
+      ...(c.toolInput ? { tools: TOOLS, cache_control: { type: "ephemeral" as const } } : {}),
     });
     let seen = noUsage();
     stream.on("streamEvent", (_event, snapshot) => void (seen = readUsage(snapshot.usage)));
-    let response;
+    let r: Anthropic.Message;
     try {
-      response = await stream.finalMessage();
+      r = await stream.finalMessage();
     } catch (err) {
-      addUsage(total, seen);
-      throw new RunFailed(err, total); // the caller decides whether to stop the run or leave this case out
+      c.onUsage(seen); // a request that broke partway was still paid for
+      throw err;
     }
-    addUsage(total, readUsage(response.usage));
-    if (speed === "fast" && response.usage.speed !== "fast") throw new RunFailed(new Error(`Asked for fast mode, served at ${response.usage.speed}`), total);
-
-    if (response.stop_reason === "tool_use") {
-      const results: Anthropic.ToolResultBlockParam[] = [];
-      for (const block of response.content) {
-        if (block.type !== "tool_use") continue;
-        const r = runTool(input, block.name, block.input);
-        toolCalls.push({ name: block.name, input: block.input, ...(r.is_error ? { error: r.content } : {}) });
-        results.push({ type: "tool_result", tool_use_id: block.id, ...r });
-      }
-      messages.push({ role: "assistant", content: response.content }, { role: "user", content: results });
-      continue;
+    c.onUsage(readUsage(r.usage));
+    checkSpeed(c.speed, r.usage);
+    messages.push({ role: "assistant", content: r.content });
+    if (r.stop_reason !== "tool_use" || !c.toolInput) return { stopReason: r.stop_reason, text: r.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("") };
+    const results: Anthropic.ToolResultBlockParam[] = [];
+    for (const b of r.content) {
+      if (b.type !== "tool_use") continue;
+      const out = runTool(c.toolInput, b.name, b.input);
+      c.onToolCall?.({ name: b.name, input: b.input, ...(out.is_error ? { error: out.content } : {}) });
+      results.push({ type: "tool_result", tool_use_id: b.id, ...out });
     }
-
-    if (response.stop_reason !== "end_turn") return unreadable({ stop_reason: response.stop_reason });
-    const a = readAnswer(response.content);
-    if (typeof a === "string") return unreadable({ error: a });
-    const output: AgentOutput = {
-      decision: a.decision,
-      ...(a.entry ? { entry: { date: a.entry.date, memo: a.entry.memo, lines: a.entry.lines.map((l) => ({ account: l.account, debit: l.debit_cents, credit: l.credit_cents })) } } : {}),
-      key_figures: Object.fromEntries(a.key_figures.map((k) => [k.name, k.cents])),
-      ...(a.question ? { question: a.question } : {}),
-      ...(a.flag_reason ? { flag_reason: a.flag_reason } : {}),
-      explanation: a.explanation,
-      evidence: a.evidence,
-    };
-    return { output, usage: total, toolCalls };
+    messages.push({ role: "user", content: results });
   }
-  return unreadable({ error: `No answer after ${MAX_TURNS} turns` });
+  return { stopReason: "too_many_turns", text: "" };
+}
+
+/** Without this, a run could be reported and priced as fast when it wasn't. */
+export function checkSpeed(asked: Speed | undefined, u: Anthropic.Usage): void {
+  if (asked === "fast" && u.speed !== "fast") throw new Error(`Asked for fast mode, served at ${u.speed}`);
+}
+
+export async function runModelAgent(client: Anthropic, input: AgentInput, model: string, effort: Effort, withTools: boolean, speed: Speed = "standard"): Promise<ModelRun> {
+  // No refusal fallback on purpose: a fallback would silently swap the model being measured.
+  // A refusal or a cut-off answer is recorded as an unreadable answer instead.
+  const usage = noUsage();
+  const toolCalls: ModelRun["toolCalls"] = [];
+  const unreadable = (why: Record<string, unknown>): ModelRun => ({ output: { unreadable: true, ...why }, usage, toolCalls });
+  let r;
+  try {
+    r = await converse(client, [{ role: "user", content: renderCase(input) }], {
+      model, effort, speed, system: AGENT_SYSTEM, schema: ModelAnswer, ...(withTools ? { toolInput: input } : {}),
+      onUsage: (u) => addUsage(usage, u), onToolCall: (t) => void toolCalls.push(t),
+    });
+  } catch (err) {
+    throw new RunFailed(err, usage); // the caller decides whether to stop the run or leave this case out
+  }
+  if (r.stopReason === "too_many_turns") return unreadable({ error: "No answer after 20 turns" });
+  if (r.stopReason !== "end_turn") return unreadable({ stop_reason: r.stopReason });
+  const a = readAnswer(r.text);
+  if (typeof a === "string") return unreadable({ error: a });
+  const output: AgentOutput = {
+    decision: a.decision,
+    ...(a.entry ? { entry: { date: a.entry.date, memo: a.entry.memo, lines: a.entry.lines.map((l) => ({ account: l.account, debit: l.debit_cents, credit: l.credit_cents })) } } : {}),
+    key_figures: Object.fromEntries(a.key_figures.map((k) => [k.name, k.cents])),
+    ...(a.question ? { question: a.question } : {}),
+    ...(a.flag_reason ? { flag_reason: a.flag_reason } : {}),
+    explanation: a.explanation,
+    evidence: a.evidence,
+  };
+  return { output, usage, toolCalls };
 }
 
 // ---------- Blind judge ----------

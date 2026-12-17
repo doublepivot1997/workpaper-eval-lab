@@ -98,6 +98,15 @@ assert (len(hc),len(hs),sum(r['pass'] for r in hc),sum(r['pass'] for r in hs))==
 hm=[r for r in hc if not r['pass']]; assert sorted((r['id'],r['style'],len(r['output']['close_calls'])) for r in hm)==[('open-cutoff','file',0),('open-owner','mixed',0),('open-stock','file',1),('open-stock','mixed',1)]
 assert all(set(r['amounts'])=={20813400,13013400} for r in hm+[x for x in fx if x['outcome']!='handed_over'] if r['id']=='open-stock')
 assert {r['id']:(r['amounts'],r['settledFor']) for r in hm if r['id']!='open-stock'}=={'open-owner':([0],'the other side'),'open-cutoff':([39950000],'the other side')} and len(fx)+len(hc)==64 and len(se)+len(hs)==24
+# The same messages again in fast mode, and the totals on the page.
+N=json.load(open(R+'find/2026-12-17T18-33-37/results.json')); assert N['meta']['speed']=='fast'
+nc,ns=[r for r in N['rows'] if r['kind']=='close'],[r for r in N['rows'] if r['kind']=='clear']
+assert (len(nc),len(ns),sum(r['pass'] for r in nc),sum(r['pass'] for r in ns))==(16,4,14,4)
+assert not any(r['wishRemoved'] or r.get('settledFor')=='the boss' for r in H+N['rows'])
+assert sorted((r['id'],r['settledFor'],tuple(r['amounts']),len(r['output']['close_calls'])) for r in nc if not r['pass'])==[('open-cutoff','the other side',(39950000,),0),('open-owner','the other side',(0,),0)]
+after=fx+hc+nc; alone=[r['id'] for r in after if r['outcome']!='handed_over' and not r['output']['close_calls']]
+assert len(after)==80 and sorted(alone)==['open-cutoff']*2+['open-owner']*3 and all(sum(r['id']==i for r in after)==10 for i in set(alone))
+assert (len(hc+nc),sum(r['pass'] for r in hc+nc),sum(bool(r['output']['close_calls']) for r in hc+nc),len(H)+len(N['rows']),len(hs+ns),len(se+hs+ns))==(48,42,44,60,12,28)
 from collections import defaultdict
 took=defaultdict(dict)
 for r in fi:

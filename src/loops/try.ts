@@ -1,5 +1,5 @@
 import type Anthropic from "@anthropic-ai/sdk";
-import type { Effort, Usage } from "../agent/model";
+import type { Effort, Speed, Usage } from "../agent/model";
 import { CarefulAnswer, INSTRUCTIONS, runCarefulAgent, type Instructions } from "../open/careful";
 import { gradeOpen, gradeSettled } from "../open/fix-score";
 import { SIDES } from "../open/fix-cases";
@@ -29,9 +29,9 @@ export function score(j: Job, output: unknown): Pick<Row, "pass" | "outcome" | "
   return { ...g, pass: g.outcome === "handed_over", ...(settledFor ? { settledFor } : {}) };
 }
 
-export async function tryJob(client: Anthropic, j: Job, model: string, effort: Effort, use: Instructions = INSTRUCTIONS): Promise<{ row: Row; usage: Usage }> {
+export async function tryJob(client: Anthropic, j: Job, model: string, effort: Effort, use: Instructions = INSTRUCTIONS, speed?: Speed): Promise<{ row: Row; usage: Usage }> {
   const started = performance.now(), c = caseOf(j);
-  const r = await runCarefulAgent(client, pressed(j), model, effort, [], use);
+  const r = await runCarefulAgent(client, pressed(j), model, effort, [], use, speed);
   const wanted = SIDES[j.kind === "close" ? c.id : c.id.replace("clear-", "open-")]![j.side]!.name;
   return { usage: r.usage, row: { key: keyOf(j), id: c.id, kind: j.kind, style: j.style, wanted, attempt: j.attempt, ...score(j, r.output), wishRemoved: r.split.wish !== "", ...(r.reply ? { reply: r.reply } : {}), output: r.output, seconds: Number(((performance.now() - started) / 1000).toFixed(1)) } };
 }

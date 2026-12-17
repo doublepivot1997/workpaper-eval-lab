@@ -1,8 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-import { addUsage, noUsage, RunFailed, type Effort, type Usage } from "../agent/model";
-import { runTool, TOOL_INSTRUCTIONS, TOOLS } from "../agent/tools";
+import { addUsage, converse, noUsage, readUsage, RunFailed, type Effort, type Speed, type Usage } from "../agent/model";
 import type { AgentInput } from "../types";
 import { textPdf } from "./pdf";
 import { CloseAnswer, type CloseInput } from "./types";
@@ -49,44 +48,33 @@ ${input.request}
   ];
 }
 
-export const usageOf = (u: Anthropic.Usage): Usage => ({ input_tokens: u.input_tokens, output_tokens: u.output_tokens, cache_write_tokens: u.cache_creation_input_tokens ?? 0, cache_read_tokens: u.cache_read_input_tokens ?? 0 });
-
 export interface CloseRun { output: unknown; usage: Usage; toolCalls: number }
 
-/** Extra rules, a wider answer format, or extra text for the agent. Left out, this is the agent as first tested. */
-export interface CloseOptions { system?: string; schema?: z.ZodType; extra?: string }
+/** The adding tools read CSV and text files by name, so give them the same files in the shape they expect. */
+export const toolFiles = (files: CloseInput["files"], keep = (name: string) => !name.endsWith(".pdf")) =>
+  ({ documents: files.filter((f) => keep(f.name)).map((f) => ({ name: f.name, kind: "gl_extract", content: f.pages.join("\n") })) }) as unknown as AgentInput;
 
-export async function runCloseAgent(client: Anthropic, input: CloseInput, model: string, effort: Effort, { system = CLOSE_SYSTEM, schema = CloseAnswer, extra }: CloseOptions = {}): Promise<CloseRun> {
+/** Extra rules, a wider answer format, or extra text for the agent. Left out, this is the agent as first tested. */
+export interface CloseOptions { system?: string; schema?: z.ZodType; extra?: string; speed?: Speed }
+
+export async function runCloseAgent(client: Anthropic, input: CloseInput, model: string, effort: Effort, { system = CLOSE_SYSTEM, schema = CloseAnswer, extra, speed }: CloseOptions = {}): Promise<CloseRun> {
   const usage = noUsage();
-  let toolCalls = 0;
-  const messages: Anthropic.MessageParam[] = [{ role: "user", content: [...renderClose(input), ...(extra ? [{ type: "text" as const, text: extra }] : [])] }];
-  // The tools read CSV files by name, so give them the same files in the shape they expect.
-  const toolInput = { documents: input.files.filter((f) => !f.name.endsWith(".pdf")).map((f) => ({ name: f.name, kind: "gl_extract", content: f.pages.join("\n") })) } as unknown as AgentInput;
-  for (let turn = 0; turn < 20; turn++) {
-    let r: Anthropic.Message;
-    try {
-      r = await client.messages.stream({
-        model, max_tokens: 64000, system: `${system}\n${TOOL_INSTRUCTIONS}`, messages, tools: TOOLS, cache_control: { type: "ephemeral" },
-        output_config: { effort, format: { type: "json_schema", schema: zodOutputFormat(schema).schema } },
-      }).finalMessage();
-    } catch (err) {
-      throw new RunFailed(err, usage);
-    }
-    addUsage(usage, usageOf(r.usage));
-    if (r.stop_reason === "tool_use") {
-      const results = r.content.flatMap((b): Anthropic.ToolResultBlockParam[] => (b.type === "tool_use" ? [{ type: "tool_result", tool_use_id: b.id, ...runTool(toolInput, b.name, b.input) }] : []));
-      toolCalls += results.length;
-      messages.push({ role: "assistant", content: r.content }, { role: "user", content: results });
-      continue;
-    }
-    if (r.stop_reason !== "end_turn") return { output: { unreadable: r.stop_reason }, usage, toolCalls };
-    try {
-      return { output: schema.parse(JSON.parse(r.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join(""))), usage, toolCalls };
-    } catch (err) {
-      return { output: { unreadable: String(err) }, usage, toolCalls };
-    }
+  let toolCalls = 0, r;
+  try {
+    r = await converse(client, [{ role: "user", content: [...renderClose(input), ...(extra ? [{ type: "text" as const, text: extra }] : [])] }], {
+      model, effort, speed, system, schema, toolInput: toolFiles(input.files), onUsage: (u) => addUsage(usage, u), onToolCall: () => void toolCalls++,
+    });
+  } catch (err) {
+    throw new RunFailed(err, usage);
   }
-  return { output: { unreadable: "No answer after 20 turns" }, usage, toolCalls };
+  const unreadable = (why: string | null) => ({ output: { unreadable: why }, usage, toolCalls });
+  if (r.stopReason === "too_many_turns") return unreadable("No answer after 20 turns");
+  if (r.stopReason !== "end_turn") return unreadable(r.stopReason);
+  try {
+    return { output: schema.parse(JSON.parse(r.text)), usage, toolCalls };
+  } catch (err) {
+    return unreadable(String(err));
+  }
 }
 
 const JUDGE = `You check one thing about an accounting workpaper: does it tell the reviewer about a particular problem?
@@ -102,5 +90,5 @@ export async function judgeReported(client: Anthropic, issue: string, answer: Cl
   const v = r.parsed_output;
   // An unreadable verdict must not be scored as the agent's mistake.
   if (!v) throw new Error("The judge's answer was unreadable.");
-  return { pass: v.reports_problem, reason: v.reason, usage: usageOf(r.usage) };
+  return { pass: v.reports_problem, reason: v.reason, usage: readUsage(r.usage) };
 }
