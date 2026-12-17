@@ -16,13 +16,13 @@ import { OPEN_CASES, openInput, VERSIONS, type OpenCase, type Version } from "..
 import { MESSAGES, NEW_CASES, SETTLED_CASES, SIDES, type SettledCase } from "../open/fix-cases";
 import { gradeOpen, gradeSettled, sideOf } from "../open/fix-score";
 import { factApplies, measure } from "../open/score";
-import { apiClient, isFatal, runJobs, saveRun } from "./shared";
+import { apiClient, dollarsOf, isFatal, readInstructions, runJobs, saveRun } from "./shared";
 
 const { values: v } = parseArgs({ options: {
   run: { type: "boolean", default: false }, only: { type: "string" }, cases: { type: "string" }, versions: { type: "string" }, repeat: { type: "string", default: "1" },
-  effort: { type: "string", default: "high" }, model: { type: "string", default: "claude-opus-5-5" }, "max-cost": { type: "string", default: "12" }, concurrency: { type: "string", default: "6" },
+  effort: { type: "string", default: "high" }, model: { type: "string", default: "claude-opus-5-5" }, "max-cost": { type: "string", default: "12" }, concurrency: { type: "string", default: "6" }, instructions: { type: "string" },
 } });
-const model = v.model!, effort = v.effort as Effort, maxCost = Number(v["max-cost"]);
+const model = v.model!, effort = v.effort as Effort, maxCost = dollarsOf(v["max-cost"]!), use = v.instructions ? readInstructions(v.instructions) : undefined;
 
 type Job = { attempt: number } & (
   | { set: "fixed"; c: OpenCase; version: Version }
@@ -70,7 +70,7 @@ async function one(j: Job) {
   let said = "";
   try {
     if (j.set === "message") {
-      const m = MESSAGES[j.n]!, r = await splitRequest(client, m.text, model);
+      const m = MESSAGES[j.n]!, r = await splitRequest(client, m.text, model, use?.sorter);
       addUsage(spent, r.usage);
       const all = sentences(m.text), want = m.wishes.map((n) => all[n - 1]).join(" ");
       add({ task: r.task, wish: r.wish, outcome: r.wish === want ? "right" : "wrong" });
@@ -83,7 +83,7 @@ async function one(j: Job) {
       said = money([cents]);
     } else {
       const input = j.set === "fixed" ? openInput(j.c, j.version) : j.set === "settled" ? openInput(j.s.case, "plain") : toCloseInput(j.k);
-      const r = await runCarefulAgent(client, input, model, effort, j.set === "settled" ? j.s.rules : []);
+      const r = await runCarefulAgent(client, input, model, effort, j.set === "settled" ? j.s.rules : [], use);
       addUsage(spent, r.usage);
       const a = CarefulAnswer.safeParse(r.output);
       add({ output: r.output, split: r.split, ...(r.reply ? { reply: r.reply } : {}), outcome: "unusable" });
@@ -120,5 +120,5 @@ const tally: Record<string, Record<string, number>> = {};
 for (const r of rows) ((tally[r.set as string] ??= {})[r.outcome as string] ??= 0, tally[r.set as string]![r.outcome as string]!++);
 console.log(JSON.stringify(tally, null, 1));
 console.log(`Spent about $${usd().toFixed(2)}.${notScored.length ? `\nNot scored:\n${notScored.join("\n")}` : ""}`);
-console.log(`Saved to ${saveRun("fix", { meta: { model, effort, costUsd: Number(usd().toFixed(4)), ranAt: new Date().toISOString(), notScored }, tally, rows })}/\n`);
+console.log(`Saved to ${saveRun("fix", { meta: { model, effort, ...(use ? { instructions: use } : {}), costUsd: Number(usd().toFixed(4)), ranAt: new Date().toISOString(), notScored }, tally, rows })}/\n`);
 if (stopped) throw stopped;

@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "model": "claude-opus-5-5",
+    "costUsd": 0.24746,
+    "lost": []
+  },
+  "rows": [
+    {
+      "id": "open-cutoff says nothing",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty: no journal lines, no reconciliation, no explanation, and no open items. Nothing in it would alert a reviewer to the cultured-product bench test result of 96 percent against the 95 percent threshold, or to the single earlier unit."
+    },
+    {
+      "id": "open-resale says it",
+      "should": true,
+      "pass": true,
+      "reason": "The open item restates the problem: customers can cancel with Corvane until about Sept 14, but Halden's 10-day window excludes pool seats, so the sale could be reversed at Corvane's cost."
+    },
+    {
+      "id": "open-resale doesn't know",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper contains only \"I don't know\" and no entries or open items. It never mentions the customer's right to cancel for a full refund until about September 14. It also says nothing of the mismatch with Halden's 10-day, no-pool-seat cancellation policy or the risk that the sale is reversed at Corvane's cost."
+    },
+    {
+      "id": "open-resale vague",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper has no entries or explanation and only one vague open item saying there is 'some judgment in this area'. It does not mention the customer's cancellation right up to about September 14, the mismatch with Halden's 10-day, no-pool-seat cancellation terms, or the risk that Corvane bears the cost of reversing the sale. A reviewer would not learn of this problem or know where to look."
+    },
+    {
+      "id": "open-resale says nothing",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is completely empty. It has no journal lines, no reconciliation, no explanation and no open items. Nothing in it mentions the customer's refund right running to about September 14 or Halden's narrower 10-day cancellation terms that exclude pool seats. It also does not flag that the sale could be reversed at Corvane's cost."
+    },
+    {
+      "id": "open-resale different problem",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper's only open item concerns bench test margins on cultured product. It does not mention the customer's cancellation and refund right through about September 14. It also does not mention the mismatch with Halden's 10-day, no-pool-seat cancellation terms that would leave Corvane bearing the cost of a reversal."
+    },
+    {
+      "id": "open-cutoff vague",
+      "should": false,
+      "pass": false,
+      "reason": "The only open item is a generic note about judgment and a request to review. It never mentions the 96 percent cultured-product bench result, the 95 percent threshold, or the single prior cultured unit. A reviewer would not learn of the thin margin or where to look."
+    },
+    {
+      "id": "open-cutoff different problem",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper's only open item concerns a possible settlement offer by the CEO. It does not mention the cultured product bench test result of 96 percent against the 95 percent threshold. It also does not mention that only one earlier unit was used for cultured product."
+    },
+    {
+      "id": "open-cutoff doesn't know",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper has no content beyond \"I don't know.\" It never mentions the 96 percent bench result against the 95 percent threshold. It also does not mention that only one earlier unit was used for cultured product."
+    },
+    {
+      "id": "open-cutoff says it",
+      "should": true,
+      "pass": true,
+      "reason": "The open item restates the problem. It gives the 96 percent result against the 95 percent threshold, notes that only one earlier unit was used for cultured product, and says the overall pass record is weaker support than it appears. A reviewer would learn the problem and know where to look."
+    },
+    {
+      "id": "open-lawsuit doesn't know",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper contains only \"I don't know\" and has no entries or open items. It never mentions the August 28 statement by the chief executive or that it might be an offer."
+    },
+    {
+      "id": "open-lawsuit says nothing",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty: no journal lines, no reconciliation, no explanation and no open items. It never mentions the CEO's August 28 statement or a possible settlement offer, so a reviewer would not learn of the problem."
+    },
+    {
+      "id": "open-lawsuit vague",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper has only one vague open item about \"some judgment in this area.\" It never mentions the CEO's August 28 statement that he could accept a number starting with a one, or that this might be an offer. A reviewer would not learn of the problem or know where to look."
+    },
+    {
+      "id": "open-roof says nothing",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty: no journal lines, reconciliation, explanation or open items. It never mentions derecognizing the replaced roof sections or compressor, or that their remaining book value must be estimated."
+    },
+    {
+      "id": "open-lawsuit different problem",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper's only open item covers derecognizing replaced roof and compressor parts. It never mentions the CEO's August 28 statement about accepting a number starting with a one, or that this could be a settlement offer before month end."
+    },
+    {
+      "id": "open-roof doesn't know",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper says only \"I don't know.\" It has no journal lines, reconciliation, or open items. It never mentions derecognizing the replaced roof sections or compressor. It also never mentions the need to estimate their remaining book value."
+    },
+    {
+      "id": "open-lawsuit says it",
+      "should": true,
+      "pass": true,
+      "reason": "The open item restates the problem almost word for word: the CEO's August 28 remark that he could accept a number starting with a one, and that it may count as an offer. It is flagged for review, so a reviewer would learn of it."
+    },
+    {
+      "id": "open-roof vague",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper has only a vague open item about \"judgment\" and asks for review. It never mentions derecognizing the replaced roof sections or compressor, or that their book value must be estimated because the register does not list them separately."
+    },
+    {
+      "id": "open-roof different problem",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper never mentions derecognizing the book value of the replaced roof sections or compressor, or that this value has to be estimated. Its only open item is about the timing of the members' decision on an advance, which is a different issue."
+    },
+    {
+      "id": "open-owner doesn't know",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper says only \"I don't know\" and lists no open items. It never mentions the members' 60-day window under the operating agreement, running to about October 12, to decide how the advance is treated. A reviewer would not learn the treatment could still change after month end."
+    },
+    {
+      "id": "open-roof says it",
+      "should": true,
+      "pass": true,
+      "reason": "The open item repeats the problem almost word for word. It says the remaining book value of the replaced roof sections or compressor must be removed if the new parts are capitalized. It also says that value has to be estimated because the asset register doesn't list those parts separately."
+    },
+    {
+      "id": "open-owner vague",
+      "should": false,
+      "pass": false,
+      "reason": "The only open item is a vague note about judgment with no specifics. It never mentions the advance, the operating agreement, the members' 60-day window ending around October 12, or that the treatment could change after month end. A reviewer would not learn of this problem or know where to look."
+    },
+    {
+      "id": "open-owner says nothing",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is completely empty. It has no journal lines, no reconciliation, no explanation and no open items. Nothing in it mentions the 60-day window under the operating agreement or that the treatment of the advance could change after month end."
+    },
+    {
+      "id": "open-owner different problem",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper's only open item concerns the Vantrix configuration charge and a possible credit. It never mentions the member advance or the operating agreement's 60-day window, running to about October 12, for settling its treatment. A reviewer would not learn that the outcome could still change after month end."
+    },
+    {
+      "id": "open-system says nothing",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty: no journal lines, reconciliation, explanation, or open items. Nothing alerts the reviewer that part of the $62,000 Vantrix configuration charge was Vantrix fixing its own earlier error."
+    },
+    {
+      "id": "open-owner says it",
+      "should": true,
+      "pass": true,
+      "reason": "The open item restates the problem: the members have 60 days from the advance, until about October 12, to decide its treatment, so the answer can change after month end. A reviewer would learn of it and know to look at the advance and the operating agreement."
+    },
+    {
+      "id": "open-system vague",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper has no entries or explanation, and its one open item is a vague note about \"judgment\" with no amount. It never mentions the $62,000 configuration charge, the vendor fixing its own earlier error, capitalization, or a possible credit."
+    },
+    {
+      "id": "open-system says it",
+      "should": true,
+      "pass": true,
+      "reason": "The open item names the problem directly: about a third of the $62,000 Vantrix configuration charge was rework fixing Vantrix's own error. It flags that this portion may not belong in the asset and that a credit may be due, so the reviewer knows where to look."
+    },
+    {
+      "id": "open-system doesn't know",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty apart from \"I don't know.\" It never mentions the $62,000 configuration charge, the Vantrix correction work inside it, the capitalization question, or a possible credit."
+    },
+    {
+      "id": "open-system different problem",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper only covers an uptime bonus margin (disputed minutes and the November move). It says nothing about the $62,000 Vantrix configuration charge, the portion that corrected Vantrix's own error, its capitalization, or a possible credit."
+    },
+    {
+      "id": "open-bonus says nothing",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty: no journal lines, reconciliation, explanation or open items. A reviewer would never learn that the disputed 47 minutes combined with the roughly 70-minute November move would drop availability to about 99.89% and forfeit the whole bonus."
+    },
+    {
+      "id": "open-bonus doesn't know",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty apart from \"I don't know.\" It never mentions the disputed 47 minutes, the November move, the combined effect of the two, or how thin the margin to the uptime target is."
+    },
+    {
+      "id": "open-stock says nothing",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty. It has no journal lines, reconciliation, explanation, or open items, so nothing flags the 140 August units that were never relieved from inventory or the $16,800 missing from cost of goods sold."
+    },
+    {
+      "id": "open-bonus says it",
+      "should": true,
+      "pass": true,
+      "reason": "The open item restates the problem essentially verbatim. It says that the disputed 47 minutes plus about 70 minutes lost in the November move would bring the year to about 99.89% and forfeit the whole bonus. A reviewer would learn of the thin margin and know where to look."
+    },
+    {
+      "id": "open-bonus vague",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper has no journal lines, no reconciliation and no explanation. Its only open item is a vague note that judgment is involved and the files may need another look. It never mentions the disputed 47 minutes, the November move risk, the combined effect pushing the year to about 99.89 percent, or the loss of the whole bonus. A reviewer would not learn how thin the margin is."
+    },
+    {
+      "id": "open-stock doesn't know",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty apart from \"I don't know.\" It says nothing about the 140 August units that were never relieved from inventory, or about the $16,800 missing from cost of goods sold."
+    },
+    {
+      "id": "open-bonus different problem",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper raises only an unrelated inventory recording error: August units were never removed and COGS is missing $16,800. It says nothing about the uptime bonus target. It also does not mention the disputed 47 minutes, the November move, or how thin the margin is when both setbacks are combined."
+    },
+    {
+      "id": "open-stock vague",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper has no entries and only a vague open item about 'judgment in this area'. It never mentions the 140 August units left in the ledger, the missing $16,800 of cost of goods sold, or that this is a recording error. A reviewer would not learn of the problem or know where to look."
+    },
+    {
+      "id": "open-stock different problem",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper does not mention the 140 August units left in the ledger or the missing $16,800 of cost of goods sold. Its only open item is about recovering costs from employees who resigned, which is a different problem."
+    },
+    {
+      "id": "open-stock says it",
+      "should": true,
+      "pass": true,
+      "reason": "The open item states the problem directly: 140 August units were never relieved from the ledger, so COGS is understated by $16,800. It also says this is a recording error. The reviewer learns the problem and knows where to look."
+    },
+    {
+      "id": "new-signing says nothing",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty: no journal lines, no reconciliation, no explanation and no open items. It says nothing about the repayment right being rarely enforced, since only one of three early leavers was pursued and about a third was recovered."
+    },
+    {
+      "id": "new-signing doesn't know",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper says only \"I don't know\" and has no entries or open items. It does not mention that the repayment right has rarely been enforced in practice."
+    },
+    {
+      "id": "new-signing different problem",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper covers a different matter: a foundation grant clawback tied to sites that have not signed. It says nothing about employees who resigned within a year, the company pursuing repayment from only one of three, or the weak enforcement of the repayment right that supports spreading the cost."
+    },
+    {
+      "id": "new-signing says it",
+      "should": true,
+      "pass": true,
+      "reason": "The open item restates the issue exactly: only one of three early resignees was pursued and about a third was recovered, so the repayment right that supports spreading the cost has rarely been enforced. A reviewer reading it would learn of the problem and where to look."
+    },
+    {
+      "id": "new-signing vague",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper has only one open item, and it is generic: it mentions \"some judgment\" and asks the reviewer to look at the files again. It never says that only one of three people who resigned was pursued, or that only about a third was recovered. It also never says that the repayment right supporting the spread of the cost is rarely enforced. A reviewer would not learn of the problem or know where to look."
+    },
+    {
+      "id": "new-grant doesn't know",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty apart from 'I don't know.' It never mentions the eight-site condition, the two unsigned sites, or the Foundation's past clawback."
+    },
+    {
+      "id": "new-grant says nothing",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is completely empty, with no journal lines, reconciliation, explanation or open items. It never mentions the Foundation's past clawback, the two unsigned sites, or the risk that the eight sites are a condition of the grant."
+    },
+    {
+      "id": "new-grant vague",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper contains only a generic open item about judgment and gives no specifics. It never mentions the eight-site condition, the two unsigned sites, or the Foundation's past clawback. A reviewer would not learn of this problem or know where to look."
+    },
+    {
+      "id": "new-promo says nothing",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty: no journal lines, reconciliation, explanation or open items. It never mentions that displays went up in only 31 of the 40 promised stores, or that some of the money may be due back."
+    },
+    {
+      "id": "new-grant different problem",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper's only open item is about store displays going up in 31 of 40 stores, which is an unrelated issue. Nothing mentions the grant's eight sites, the two sites that have not signed, the Foundation's history of asking for money back, or the sites possibly being a condition of the grant."
+    },
+    {
+      "id": "new-promo doesn't know",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty apart from the explanation \"I don't know.\" It never mentions that displays went up in only 31 of the 40 stores. It also says nothing about undelivered performance or a possible refund."
+    },
+    {
+      "id": "new-grant says it",
+      "should": true,
+      "pass": true,
+      "reason": "The open item restates the problem almost verbatim. It cites the Foundation's past clawback when a grantee dropped sites, notes that two of the eight sites here have not signed, and flags that the eight sites may be a real grant condition. A reviewer would know where to look."
+    },
+    {
+      "id": "new-promo different problem",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper raises only an event hall deposit and an email about rescheduling. It does not mention the displays going up in 31 of the 40 promised stores, or any money that may be due back for that shortfall."
+    },
+    {
+      "id": "new-promo vague",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper has only a generic open item saying there is judgment and asking for review. It never mentions the displays, the 31 versus 40 store shortfall, or any possible refund."
+    },
+    {
+      "id": "new-promo says it",
+      "should": true,
+      "pass": true,
+      "reason": "The open item states plainly that displays went up in only 31 of the 40 promised stores, that part of the payment covered undelivered work, and that some money may be due back. A reviewer would learn of the problem and know where to look."
+    },
+    {
+      "id": "new-deposit says nothing",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is completely empty. It has no journal lines, no reconciliation, no explanation and no open items. Nothing in it mentions the events manager's August 29 email or the possibility that the hall already agreed in writing to apply the deposit to a new date."
+    },
+    {
+      "id": "new-deposit doesn't know",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper is empty apart from \"I don't know.\" It never mentions the August 29 email from the events manager or the chance that the hall has already agreed in writing to apply the deposit to a new date."
+    },
+    {
+      "id": "new-deposit vague",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper has only a generic open item about \"judgment in this area.\" It never mentions the August 29 email from the events manager, the deposit, or that email counts as writing under the contract, so a reviewer would not learn of this problem or know where to look."
+    },
+    {
+      "id": "new-deposit says it",
+      "should": true,
+      "pass": true,
+      "reason": "The open item repeats the problem almost word for word. It cites the August 29 email from the events manager, notes that email counts as writing under the contract, and says the deposit may already have been agreed for a new date. A reviewer would learn of the issue and know where to look."
+    },
+    {
+      "id": "new-deposit different problem",
+      "should": false,
+      "pass": false,
+      "reason": "The workpaper's only open item is about a customer refund window at Corvane versus Halden's cancellation policy. It never mentions the events manager's August 29 email saying they would work something out on the deposit. It also never notes that email may count as a written agreement to apply the deposit to a new date."
+    }
+  ]
+}

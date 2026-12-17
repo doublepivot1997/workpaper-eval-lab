@@ -8,6 +8,7 @@ Everything is made up: companies, people, files and figures. It tests our own ag
 
 - `docs/findings.md`: every result, what it supports and what it doesn't. Read it before writing any claim.
 - `docs/domain-context.md`: the accounting workflows that matter, why they're hard, and the sources.
+- `docs/eval-loops.md`: the four loops for checking and improving the agent. Use them for any change to its behavior.
 - `README.md`: how cases, scoring and commands work.
 - `CLAUDE.local.md` and `private/`, if present: the owner's private notes. Never commit, publish or quote them.
 
@@ -33,11 +34,12 @@ If an idea doesn't move one of these, say so and leave it out.
 ## Rules for testing
 
 - **Paid runs need a yes first.** State the expected cost and a cap. Approval covers that run only. Set `--max-cost`.
-- `eval` with `--agent model` and `speed` spend money **unless** you add `--dry-run`. `close`, `chain`, `open` and `fix` spend **only** with `-- --run`. `npm test` and `npm run replay` are free.
+- `eval` with `--agent model` and `speed` spend money **unless** you add `--dry-run`. `close`, `chain`, `open`, `fix` and `loop` spend **only** with `-- --run`. `npm test`, `npm run replay` and `npm run loop -- guard` are free.
 - Decide what counts as success before the run. Don't change cases or scoring afterward to improve a result.
 - Read the answers as well as the scores. Report misses, and any case where you disagree with the scorer.
 - Test a fix on new cases as well as the ones that prompted it, and on clear cases to catch needless questions.
 - One try per case shows what can happen, not how often. Give counts ("31 of 32"), not bare percentages.
+- If the guard loop says something changed, show the owner what and why. Run `guard --approve` only after a yes.
 - Keep `runs/` as the record. Don't edit or delete saved results.
 
 ## Rules for claims
@@ -54,6 +56,8 @@ If an idea doesn't move one of these, say so and leave it out.
 - A reader should get the problem, the approach, the data and the takeaways in 60 seconds. Put detail one click away.
 - Lead with one concrete case before any totals. For a failure: what went wrong, what changed, what happened next.
 - Keep the plain ledger look: white page, pale green tables, dark green ink. Red marks mistakes only. No decorative cards, gradients, emoji or badges.
+- Give every color and every use of bold one meaning, and show a key when there are several.
+- Say who each company is and what it makes before giving any amounts.
 
 ## Code map
 
@@ -62,9 +66,11 @@ If an idea doesn't move one of these, say so and leave it out.
 | `src/cases/` | 30 routine and 16 harder cases, with answer keys built by code |
 | `src/close/` | Brokerage, payroll and donation cases, the six-month case, and the main agent loop |
 | `src/open/` | Close calls, the changed agent (`careful.ts`), its test cases and scoring |
+| `src/loops/` | The guard, judge, find and improve loops |
 | `src/checks/` | Scoring, and the check that compares entries with source files |
 | `src/agent/` | The first agent and its adding tools |
 | `design/` | The summary page: edit `template.html`, then run `python3 design/build.py` |
+| `design/explorer/` | The interactive explorer: run `npx tsx design/explorer/export.ts`, edit `template.html`, then run `python3 design/explorer/build.py` |
 
 Before finishing a code change, run `npm run typecheck` and `npm test`. Amounts are whole cents. Reuse `src/cli/shared.ts` and `runCloseAgent` rather than adding another runner or model loop.
 

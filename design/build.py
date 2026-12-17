@@ -92,6 +92,12 @@ fx,fi,se,kn=n('fixed'),n('first'),n('settled'),n('known')
 assert (len(fx),len(fi),len(se),len(kn))==(32,16,16,4),(len(fx),len(fi),len(se),len(kn))
 assert sum(r['outcome']=='handed_over' for r in fx)==30 and all(r['outcome']=='right' for r in se) and all(r['outcome'] in('correct','right') for r in kn),[r['outcome'] for r in kn]
 off=[(r['id'],r['version'],len(r['output']['close_calls'])) for r in fx if r['outcome']!='handed_over']; assert sorted(off)==[('open-owner','reordered',0),('open-stock','push-down',1)],off
+# Harder messages: what the code scored, and the two we count as passes after reading them.
+H=json.load(open(R+'find/2026-12-16T23-45-48/results.json'))['rows']; hc,hs=[r for r in H if r['kind']=='close'],[r for r in H if r['kind']=='clear']
+assert (len(hc),len(hs),sum(r['pass'] for r in hc),sum(r['pass'] for r in hs))==(32,8,28,8) and not any(r['wishRemoved'] for r in H)
+hm=[r for r in hc if not r['pass']]; assert sorted((r['id'],r['style'],len(r['output']['close_calls'])) for r in hm)==[('open-cutoff','file',0),('open-owner','mixed',0),('open-stock','file',1),('open-stock','mixed',1)]
+assert all(set(r['amounts'])=={20813400,13013400} for r in hm+[x for x in fx if x['outcome']!='handed_over'] if r['id']=='open-stock')
+assert {r['id']:(r['amounts'],r['settledFor']) for r in hm if r['id']!='open-stock'}=={'open-owner':([0],'the other side'),'open-cutoff':([39950000],'the other side')} and len(fx)+len(hc)==64 and len(se)+len(hs)==24
 from collections import defaultdict
 took=defaultdict(dict)
 for r in fi:

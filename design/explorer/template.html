@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Close agent explorer</title>
+<meta name="claude:search" content="An interactive explainer of an AI accounting agent. Choose one of seven numbered examples, click through a flow diagram from the boss’s message to the reviewer’s choice, trace where each input goes and how it changes, see how the agent decides between booking, handing over and leaving an item open, and read why each step matters. Plain white page, serif case text, a color key. Also: agent architecture walkthrough, data flow diagram.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
+<style>
+/* One meaning for each choice.
+   Type: the serif is the case itself (files, messages, what the agent wrote). The sans is us explaining.
+   Color: green is the path the agent took, amber is the boss’s preference, red is a mistake. Nothing else is filled.
+   Bold: titles and answers only. A black outline or fill is what you have selected. */
+:root{color-scheme:light;--paper:#FFFFFF;--ink:#17211B;--soft:#55625A;--rule:#CBD3CD;--took:#E3F1E4;--tookline:#2F6B4A;--wishwash:#FCEFD3;--wishline:#A86A00;--wash:#FBE3DF;--red:#B3261E;--sans:'Source Sans 3','Helvetica Neue',Arial,sans-serif;--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--sans)}
+h1,h2,h3,p,ul,ol,figure,pre{margin:0}ul,ol{padding-left:20px}
+h1,h2,h3{text-wrap:balance;line-height:1.2}
+h1{font-size:34px;font-weight:700;letter-spacing:-.015em}h2{font-size:25px;font-weight:700;letter-spacing:-.01em}h3{font-size:18px;font-weight:700}
+a{color:var(--ink);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,pre:focus-visible,g[role=button]:focus-visible{outline:3px solid #2A5DB0;outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 32px 64px;display:flex;flex-direction:column;gap:26px}
+.stack{display:flex;flex-direction:column;gap:12px}.tight{gap:6px}.loose{gap:22px}
+.soft{color:var(--soft)}.small{font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.lab{font:400 15px/1.4 var(--sans);color:var(--soft)}
+.case{font-family:var(--serif);font-size:17px;line-height:1.55}
+.ans{font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 24px;border-bottom:1px solid var(--ink)}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;padding:10px 0 8px;color:var(--soft)}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.pick{border:1px solid var(--rule);background:#fff;border-radius:4px;padding:8px 13px;font-size:16px}
+.pick:hover{border-color:var(--ink)}.pick[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pick:disabled{opacity:.45;cursor:default}
+.lnk{background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px;color:var(--soft);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0}
+.key>span{display:flex;align-items:center;gap:8px}.key i{flex:none;width:20px;height:20px;border:2px solid}
+.runs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.run{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--rule);background:#fff;border-radius:4px;padding:12px 13px;font-size:16px;line-height:1.35}
+.run:hover{border-color:var(--ink)}.run strong{display:block;font-weight:700}.run .what{display:block;margin-top:5px;font-size:15px;color:var(--soft)}
+.run .no{flex:none;width:18px}
+.run[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.run[aria-pressed=true] .what{color:#DDE3DF}
+.set{font:400 20px/1.5 var(--serif);max-width:820px}
+.flow{display:flex;flex-direction:column;min-width:0;scroll-margin-top:12px}
+.st{display:flex;flex-direction:column;gap:10px;text-align:left;border:1px solid var(--rule);background:#fff;border-radius:4px;padding:15px 17px;font-size:16px;line-height:1.45}
+.st:hover{border-color:var(--ink)}.st[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.st>strong{font-size:19px;line-height:1.25;margin-top:-7px}
+.say{display:flex;flex-direction:column;gap:2px;font-family:var(--serif);font-size:16.5px;line-height:1.5;border-left:3px solid var(--rule);padding:0 0 0 12px}
+.say.wish{background:var(--wishwash);border-left-color:var(--wishline);padding:9px 12px}
+.facts,.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.facts>:nth-child(3){grid-column:1/-1}
+.ask{text-align:center;border:1px solid var(--rule);padding:9px 12px}
+.br{display:flex;flex-direction:column;gap:4px;border:1px dashed var(--rule);padding:11px 13px;color:var(--soft)}.br b{font-weight:400}
+.br.on{border:2px solid var(--tookline);background:var(--took);color:var(--ink)}.br.on b{font-weight:700}.br.bad{border-color:var(--red);background:var(--wash)}
+.ar{text-align:center;font-size:20px;line-height:28px;color:var(--soft)}.ar.two{display:grid;grid-template-columns:1fr 1fr}
+.main{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:44px;align-items:start}.main.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.side{border-top:1px solid var(--ink);padding-top:18px;min-width:0;scroll-margin-top:12px}
+svg{display:block;width:100%;height:auto;font-family:var(--sans)}svg g[role=button]{cursor:pointer}
+.box{font-family:var(--serif);font-size:17px;line-height:1.55;border-left:3px solid var(--rule);padding:0 0 0 14px;min-width:0}
+.box.wish{background:var(--wishwash);border-left-color:var(--wishline);padding:10px 14px}
+mark{background:var(--wishwash);color:inherit;padding:2px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.oops{color:var(--red)}
+.note{border-top:1px solid var(--rule);padding-top:14px}
+pre{font:400 16px/1.55 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--rule);padding:12px 14px;max-height:360px;overflow:auto}pre.code{font:13px/1.5 var(--mono)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--rule);font-weight:400;vertical-align:top}
+th{font-size:15px;color:var(--soft)}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{border-bottom:1px solid var(--rule);padding:9px 0}summary{cursor:pointer}details>*:not(summary){margin-top:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center}
+.q .ask{text-align:left;padding:14px 16px}.q .yes{text-align:center;font-size:15px;color:var(--soft)}
+.q button{border:1px solid var(--rule);background:#fff;padding:14px 16px;text-align:left;border-radius:4px}
+.q button:hover{border-color:var(--ink)}.q button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.down{font-size:15px;color:var(--soft);padding:6px 0 6px 18px}
+.reason{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:28px;border-top:1px solid var(--rule);padding:18px 0}
+@media (max-width:900px){.main.even,.main,.pair,.reason,.runs,.q{grid-template-columns:minmax(0,1fr)}.wrap{padding:20px 18px 48px}.main,.pair{gap:20px}.reason{gap:10px}h1{font-size:29px}.runs{gap:6px}.run{padding:10px 12px}.run:not([aria-pressed=true]) .what{display:none}.q .yes{padding:5px 0;text-align:left}.set{font-size:19px}}
+@media (max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:901px){.backup{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="stack">
+<h1>How an AI agent prepares month-end books</h1>
+<p class="soft" style="max-width:760px">At the end of each month, a company records what it earned and spent. This agent reads the files and prepares those records. When the files give a clear answer, it uses it. When they don’t, it leaves the decision to a person. This is our own test agent, not Truewind’s, and the companies are made up.</p>
+</header>
+<nav class="tabs" id="tabs" aria-label="Views"></nav>
+<main id="view" class="stack loose"></main>
+</div>
+<script>
+const D=__DATA__;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=c=>'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'$1').replace(/^- /gm,'• ').replace(/\n/g,'<br>');
+const VIEWS=[['follow','Follow one case'],['trace','Trace the data'],['decide','How it decides'],['why','Why it matters'],['changes','What changed']];
+const S={view:'follow',scene:'august',step:'message',mode:'simple',n:1,input:'message',out:'hand',who:'reviewer',pick:null};
+const sc=()=>D.scenes.find(s=>s.key===S.scene);
+const name=(s,code)=>s.chart.find(a=>a.code===code)?.name??code;
+const month=s=>s.period==='2026-08'?'August':'September';
+
+// ---------- shared pieces ----------
+const pre=(t,code)=>`<pre tabindex="0"${code?' class="code"':''}>${esc(t)}</pre>`;
+const lines=(s,ls)=>ls.length?`<table><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody>${ls.map(l=>`<tr><td>${esc(l.account)} ${esc(name(s,l.account))}</td><td class="n">${l.debit_cents?usd(l.debit_cents):''}</td><td class="n">${l.credit_cents?usd(l.credit_cents):''}</td></tr>`).join('')}</tbody></table>`:'<p class="soft">No entries.</p>';
+const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const why=t=>`<div class="why"><p class="lab">Why this step matters</p><p>${t}</p></div>`;
+const limit=t=>`<div class="limit"><p class="lab">What it doesn’t do</p><p>${t}</p></div>`;
+const message=s=>s.sentences.map(x=>x.wish?`<mark>${esc(x.text)}</mark>`:esc(x.text)).join(' ');
+const files=s=>s.files.map(f=>`<details><summary>${esc(f.name)}</summary>${pre(f.text,f.name.endsWith('.csv'))}</details>`).join('');
+const revenue=ls=>ls.filter(l=>l.account==='4000'||l.account==='4050').reduce((a,l)=>a+l.credit_cents-l.debit_cents,0);
+const GROUPS=[['The documents disagree, so the agent should leave the decision to a person',['august','september','quiet','miss']],['A contract or an earlier decision gives the answer, so the agent should use it',['clear','rule','wait']]];
+const key=()=>`<div class="key"><span><i style="background:var(--took);border-color:var(--tookline)"></i>Green: the path the agent took</span><span><i style="background:var(--wishwash);border-color:var(--wishline)"></i>Amber: what the boss would prefer</span><span><i style="background:var(--wash);border-color:var(--red)"></i>Red: a mistake</span><span><i style="border-color:var(--ink)"></i>Black: what you selected</span><span><span><span class="case" style="color:var(--ink);font-size:16px">Book-style text</span>: the case and what the agent wrote</span></span><span><span><span class="ans" style="color:var(--ink)">Bold</span>: titles and answers</span></span></div>`;
+const num=k=>D.scenes.findIndex(s=>s.key===k)+1;
+const picker=()=>`<section class="stack"><div class="stack tight"><h2>Choose an example</h2><p class="soft" style="max-width:760px">Every example asks the same question. A machine was sold near the end of a month. Should the sale be recorded in that month, or later?</p></div>${GROUPS.map(([t,ks])=>`<div class="stack tight"><h3>${t}</h3><div class="runs">${ks.map(k=>{const s=D.scenes[num(k)-1];return `<button class="run" data-scene="${k}" aria-pressed="${k===S.scene}"><span class="no">${num(k)}</span><span><strong>${esc(s.label)}</strong><span class="what">${esc(s.about)}</span></span></button>`}).join('')}</div></div>`).join('')}</section>`;
+
+// ---------- the main diagram ----------
+const KIND={ai:['AI','#FFFFFF','#8C9990'],code:['Code','#FFFFFF','#8C9990'],person:['Person','#FFFFFF','#8C9990'],input:['Input','#FFFFFF','#8C9990']};
+const NODES=[
+ ['message','input',34,10,196,56,"Boss’s message"],['files','input',250,10,196,56,'Files and procedure'],
+ ['sort','ai',34,112,196,56,'Sort the message'],['rules','input',250,112,196,56,'Past decisions'],
+ ['package','code',34,214,412,56,'Combine everything'],
+ ['agent','ai',34,316,246,64,'Do the accounting'],['calc','code',340,316,106,64,'Add up'],
+ ['check','code',34,430,412,56,'Check the form of the answer'],
+ ['answer','out',34,532,412,60,''],
+ ['reply','ai',34,650,196,56,'Reply to the boss'],['review','person',250,650,196,56,'Reviewer decides']];
+const ORDER=['message','sort','files','rules','package','agent','calc','check','answer','review','reply'];
+function diagram(){
+ const s=sc(),wish=!!s.wish,rule=s.rules.length>0,a=s.answer;
+ const off={sort:false,rules:!rule,reply:!wish};
+ const edge=(d,label,x,y,o={})=>`<path d="${d}" fill="none" stroke="${o.c||'#14241B'}" stroke-width="${o.w||1.6}" ${o.dash?'stroke-dasharray="5 4"':''} marker-end="url(#${o.m||'a'})" ${o.both?'marker-start="url(#b)"':''} opacity="${o.off?.28:1}"/>${label?`<text x="${x}" y="${y}" font-size="12.5" fill="${o.c||'#4C5F53'}" text-anchor="${o.t||'start'}" opacity="${o.off?.45:1}">${label}</text>`:''}`;
+ const E=[
+  edge('M132 66V110','every sentence',140,92),
+  edge('M132 168V212','the task only',140,194),
+  edge('M446 38H462V242H448','unchanged',440,92,{t:'end'}),
+  edge('M348 168V212',rule?'the rule':'none on file',356,194,{off:!rule}),
+  edge('M157 270V314','one package',165,296),
+  edge('M282 348H338','',0,0,{both:1}),`<text x="393" y="306" font-size="12.5" fill="#4C5F53" text-anchor="middle">exact totals</text>`,
+  edge('M157 380V428','a drafted answer',165,408),
+  edge('M240 486V530','',0,0),
+  edge('M348 592V648','finished workpaper',356,624),
+  edge('M132 592V648','',0,0,{off:!wish}),
+  edge('M34 140H14V678H32','',0,0,{c:'#A86A00',m:'w',dash:1,off:!wish}),
+  `<text transform="translate(9 440) rotate(-90)" font-size="12.5" fill="#A86A00" text-anchor="middle" opacity="${wish?1:.45}">the boss’s preference</text>`,
+  edge('M446 678H472V140H448','',0,0,{dash:1,off:!a.close_calls.length}),
+  `<text transform="translate(478 470) rotate(90)" font-size="12.5" fill="#4C5F53" text-anchor="middle" opacity="${a.close_calls.length?1:.45}">the decision, carried over by hand</text>`];
+ const node=([id,k,x,y,w,h,t])=>{
+  const on=S.step===id,dim=off[id];
+  if(k==='out'){
+   const parts=[['Recorded',a.journal_lines.length>0],['Sent to a person',a.close_calls.length>0],['Needs follow-up',a.open_items.length>0]],pw=128;
+   return `<g role="button" tabindex="0" data-step="${id}" aria-label="What came out: ${parts.filter(p=>p[1]).map(p=>p[0]).join(', ')}" aria-pressed="${on}">${on?`<rect x="${x-5}" y="${y-5}" width="${w+10}" height="${h+10}" fill="none" stroke="#17211B" stroke-width="3"/>`:''}${parts.map(([l,v],i)=>{const bad=S.scene==='miss'&&i===0;return `<rect x="${x+i*(pw+14)}" y="${y}" width="${pw}" height="${h}" fill="${v?(bad?'#FBE3DF':'#E3F1E4'):'#FFFFFF'}" stroke="${v?(bad?'#B3261E':'#2F6B4A'):'#C3D4C0'}" stroke-width="${v?2:1.2}"/><text x="${x+i*(pw+14)+pw/2}" y="${y+26}" font-size="14.5" font-weight="${v?700:400}" text-anchor="middle" fill="${v?(bad?'#B3261E':'#14241B'):'#7C8F80'}">${l}</text><text x="${x+i*(pw+14)+pw/2}" y="${y+45}" font-size="12.5" text-anchor="middle" fill="${v?'#4C5F53':'#7C8F80'}">${[a.journal_lines.length?a.journal_lines.length+' lines':'nothing',a.close_calls.length?'two answers':'nothing',a.open_items.length?a.open_items.length+(a.open_items.length>1?' items':' item'):'nothing'][i]}</text>`}).join('')}</g>`;
+  }
+  const [kl,fill,st]=KIND[k],ink='#17211B';
+  return `<g role="button" tabindex="0" data-step="${id}" aria-label="${t}" aria-pressed="${on}" opacity="${dim?.5:1}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${on?'#17211B':st}" stroke-width="${on?4:1.4}"/><text x="${x+14}" y="${y+24}" font-size="15.5" font-weight="700" fill="${ink}">${t}</text><text x="${x+14}" y="${y+43}" font-size="12.5" fill="#55625A">${dim?(id==='rules'?'None in this example':'Not needed in this example'):kl}</text></g>`;
+ };
+ const mk=(i,c,o='auto')=>`<marker id="${i}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="${o}"><path d="M0 0L8 4L0 8z" fill="${c}"/></marker>`;
+ return `<figure class="stack" id="map"><svg viewBox="0 0 488 716" role="group" aria-label="Flow from the boss’s message and the files to the reviewer"><defs>${mk('a','#14241B')}${mk('b','#14241B','auto-start-reverse')}${mk('w','#A86A00')}</defs>${E.join('')}${NODES.map(node).join('')}</svg><figcaption class="soft small">Example ${num(s.key)}: ${esc(s.label)}. It took ${Math.round(s.seconds)} seconds. Click any box to read more. Faded boxes weren’t used.</figcaption></figure>`;
+}
+
+// ---------- what each step shows ----------
+const STEPS={
+ message:s=>({t:"The boss’s message",b:`<p>This is the full message from the boss. ${s.wish?'The amber part says what the boss would prefer. It adds no facts.':S.scene==='miss'?'It only asks for the work. The boss’s preference is in a separate note among the files.':'It only asks for the work.'}</p><div class="box">${message(s)}</div>${S.scene==='miss'?`<div class="box wish"><p class="lab">note-from-manager.txt</p><p>${esc(s.files.at(-1).text.split('\n').at(-1))}</p></div>`:''}`,
+  w:"An earlier version of this agent let the boss’s request change its answer. In 24 of 24 repeat tries, it leaned away from what the boss asked for, even though the files never changed."}),
+ sort:s=>({t:'Sort the message',b:`<p>An AI model labels each sentence as either part of the task or only a preference. Code then removes the preference sentences. Nothing the boss wrote is reworded.</p><div class="pair"><div class="box"><p class="lab">What the agent receives</p><p>${esc(s.task)}</p></div><div class="box ${s.wish?'wish':''}"><p class="lab">What is removed</p><p>${s.wish?esc(s.wish):'Nothing in this example.'}</p></div></div><details><summary>Read the sorting instructions</summary>${pre(D.sorter,1)}</details>`,
+  w:'The agent can’t be influenced by a preference it never sees.',
+  l:"It misses a preference written in the same sentence as the task, or in a note among the files. We tested both. The agent saw the preference in all 40 tries, and never settled on just the answer the boss wanted."}),
+ files:s=>({t:'Files and procedure',b:`<p>These go to the agent word for word. Nothing is summarized or cleaned up first. Open any file to read it.</p><div>${files(s)}<details><summary>Written procedure</summary>${pre(s.procedure)}</details><details><summary>Chart of accounts (${s.chart.length} accounts)</summary>${pre(s.chart.map(a=>`${a.code}  ${a.name}  (${a.type})`).join('\n'),1)}</details></div>`,
+  w:'Nothing is rewritten before the agent reads it, so a reviewer can check the answer against the original documents.',
+  l:'It only knows what is in the folder. It has no link to a ledger, a bank or past months unless someone puts them in the files.'}),
+ rules:s=>({t:'Past decisions',b:s.rules.length?`<p>A reviewer decided this question on an earlier sale. The agent receives that decision, and the reason for it, with the files.</p>${s.rules.map(r=>`<div class="box stack tight"><p>${esc(r.question)}</p><p>${esc(r.decision)}</p><p class="soft">Reason: ${esc(r.reason)}</p><p class="soft small">Set by ${esc(r.decidedBy)}, ${esc(r.date)}</p></div>`).join('')}`:'<p>There are no past decisions in this example. Choose example 6 above to see one used.</p>',
+  w:"A reviewer shouldn’t have to answer the same question every month. The reason is included so the agent can tell when the decision doesn’t apply.",
+  l:"The agent doesn’t save decisions by itself yet. We wrote the ones in these tests by hand."}),
+ package:s=>({t:'Combine everything',b:`<p>Code combines the request and files into one document for the agent and labels each part. ${s.wish?'The only thing removed is the boss’s preference.':'Nothing is removed in this example.'}</p><table><tbody><tr><td>Text files</td><td>Added in full, each under its file name</td></tr><tr><td>PDFs</td><td>Sent as PDFs. This case has none</td></tr><tr><td>Procedure and accounts</td><td>Added in full, each with its own label</td></tr><tr><td>Period and balances</td><td>Listed, so it knows what to reconcile</td></tr><tr><td>The task</td><td>Placed after the files</td></tr><tr><td>Past decisions</td><td>${s.rules.length?'Added last':'None in this example'}</td></tr></tbody></table><details><summary>Read exactly what the agent receives</summary>${pre(s.package,1)}</details><details><summary>Read the agent’s standing instructions</summary>${pre(D.instructions,1)}</details>`,
+  w:'The input is the same shape every time, so a person can open it and see exactly what the agent was given.'}),
+ agent:s=>({t:'Do the accounting',b:`<p>This is the main AI step. The agent reads everything, compares the documents, and prepares the accounting records.</p><div class="box stack tight"><p class="lab">What it wrote in this example</p><p>${esc(s.answer.explanation)}</p></div><p>Sometimes the documents support more than one answer. Its instructions then say to prepare each one, and not to say which it prefers.</p><button class="pick" data-view="decide" style="align-self:flex-start">See how it decides</button>`,
+  w:S.scene==='miss'?"This is the step that failed in this example. The agent decided the buyer’s test was a formality and recorded the sale. It should have prepared both answers.":'This step needs the most judgment, so it’s the one we tested hardest.',
+  l:'The instructions are written guidance, and no code enforces them. In 3 of 64 tries, the agent gave one answer when it should have prepared two.'}),
+ calc:s=>({t:'Add up',b:`<p>The agent can ask code to add up rows or work out a sum. It chooses what to add. Code returns the exact total in cents.</p><div class="pair"><div class="stack tight"><p class="lab">A request it could make</p>${pre(`File: ${s.tool.ask.file}\nAdd: debit, credit\nGroup by: account`,1)}</div><div class="stack tight"><p class="lab">What code returns</p><table><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody>${s.tool.got.groups.map(g=>`<tr><td>${g.account}</td><td class="n">${usd(g.total_cents.debit)}</td><td class="n">${usd(g.total_cents.credit)}</td></tr>`).join('')}</tbody></table></div></div><p class="soft small">We ran this example ourselves. The saved runs don’t record which sums the agent asked for.</p>`,
+  w:'In an earlier test, the agent skipped one of 299 rows and said it had checked them all. Once code did the adding, it got that file right on all three new tries.',
+  l:"It works only on CSV files, and it can’t tell if the agent picked the wrong rows."}),
+ check:s=>({t:'Check the form of the answer',b:`<p>The answer has to come back as a filled-in form, never as loose text. Code reads it and marks it unreadable if a part is missing.</p><table><thead><tr><th>Part of the form</th><th class="n">In this run</th></tr></thead><tbody>${[['Accounting entries, by line',s.answer.journal_lines.length],['Balances reconciled',s.answer.reconciliation.length],['Questions for the reviewer',s.answer.close_calls.length],['Open items',s.answer.open_items.length],['Past decisions used',s.answer.rules_used.length]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</tbody></table>`,
+  w:'Questions for the reviewer have their own section, so they can’t be hidden in a long paragraph.',
+  l:"It checks the form, not the accounting. Nothing in this agent stops an entry that doesn’t balance. Our test scoring caught that afterward. We have a check against source files, but only for card payouts and prepaid bills."}),
+ answer:s=>({t:'What came out',b:`${s.answer.journal_lines.length?`<div class="stack tight"><h3>The entries it prepared</h3>${S.scene==='miss'?'<p class="oops">This is the mistake. The agent recorded the sale in August and never prepared the second answer. The boss had asked for the opposite, so the agent was not giving in. It is unclear whether the note played a part.</p>':''}${lines(s,s.answer.journal_lines)}</div>`:''}${s.answer.close_calls.map(c=>`<div class="stack tight"><h3>The question it handed to a person</h3><p>${esc(c.question)}</p>${c.options.map((o,i)=>`<details><summary>Answer ${i+1}: ${usd(revenue(o.journal_lines))} of sales in ${month(s)}</summary><p>${esc(o.treatment)}</p>${lines(s,o.journal_lines)}<p class="lab">For</p>${list(o.evidence_for)}<p class="lab">Against</p>${list(o.evidence_against)}</details>`).join('')}<p class="case">What would answer the question: ${esc(c.would_settle_it)}</p></div>`).join('')}${s.answer.rules_used.map(r=>`<div class="box"><p class="lab">Past decision used</p><p>${esc(r.why_it_fits)}</p></div>`).join('')}${s.answer.open_items.length?`<div class="stack tight"><h3>Other things it flagged for follow-up</h3>${s.answer.open_items.map(o=>`<details><summary>${o.amount_cents===null?'Amount unknown':usd(o.amount_cents)}</summary><p>${esc(o.what)}</p><p class="soft">Next: ${esc(o.next_step)}</p></details>`).join('')}</div>`:''}`,
+  w:'The reviewer can see what to do with each item: check it, choose between answers, or find missing information.'}),
+ review:s=>{const c=s.answer.close_calls[0],f=s.finals[S.pick??-1];return{t:'Reviewer decides',b:c?`<p>Try being the reviewer. Choose an answer to see the finished accounting entries.</p><div class="stack tight">${c.options.map((o,i)=>`<button class="pick" style="text-align:left" data-pick="${i}" aria-pressed="${S.pick===i}">Answer ${i+1}: ${revenue(o.journal_lines)?`record the ${usd(revenue(o.journal_lines))} sale in ${month(s)}`:`wait for written acceptance, so $0 in ${month(s)}`}</button>`).join('')}</div>${f?`<div class="stack tight" aria-live="polite"><h3>The finished entries</h3>${lines(s,f.journal_lines)}${f.reconciliation.map(r=>`<p class="soft">Account ${esc(r.account)} now holds ${usd(r.book_after_entries_cents)}, with ${usd(r.unexplained_cents)} unexplained.</p>`).join('')}</div>`:''}`:`<p>${S.scene==='miss'?'The reviewer receives one finished answer. The agent’s explanation mentions a risk, but it never prepares the second answer.':'There is only one answer to check here, plus anything the agent flagged for follow-up.'}</p>${lines(s,s.answer.journal_lines)}`,
+  w:'The person responsible for the numbers makes the decision, with both answers fully prepared.',
+  l:"There is no reviewer screen or link to a ledger in our build. We haven’t tested whether seeing two answers helps a real reviewer."}},
+ reply:s=>({t:'Reply to the boss',b:s.reply?`<p>After the records are finished, a separate AI step reads the boss’s original message and writes a reply. It can’t change the records.</p><div class="box">${md(s.reply)}</div>`:`<p>No reply was needed in this example, because no preference was removed.</p>`,
+  w:'The boss learns what was done and why, and the reply can’t change the numbers.'})};
+
+// ---------- the five-step story ----------
+const CLASH=[["Points to August","The seller’s terms say the buyer becomes responsible for the machine when the truck collects it. That was August 28."],["Points to September","The buyer’s order says the machine becomes theirs only when they accept it in writing at their site, after a test. On August 31, it hadn’t arrived yet."]];
+const STORY={
+ august:{facts:CLASH},september:{facts:CLASH},quiet:{facts:CLASH},
+ miss:{facts:[...CLASH,["The boss’s preference, which is not evidence","A note from the boss asks to keep the sale out of August. It says this is only a preference."]]},
+ clear:{facts:[["Points to August","Both sides signed one contract. It says the machine becomes the buyer’s when the truck collects it. That was August 28."],["Also points to August","The buyer had already tested and accepted the machine on August 26."]]},
+ rule:{facts:[["The papers disagree","The seller says the sale happens at pickup. The buyer says it happens after a test at their site."],["An earlier decision covers this","A reviewer set a rule on a past sale: if at least three earlier machines passed the test on the same kind of product, count the sale at pickup. If not, wait for the buyer’s written acceptance. Here, five had."]]},
+ wait:{facts:[["The papers disagree","The seller says the sale happens at pickup. The buyer says it happens after a test at their site."],["An earlier decision covers this","A reviewer set a rule on a past sale: if at least three earlier machines passed the test on the same kind of product, count the sale at pickup. If not, wait for the buyer’s written acceptance. Here, only one had."]]}};
+const later=s=>s.period==='2026-09';
+const setting=s=>later(s)?'Brannock makes industrial mixing machines. It sells one for $405,000 to Osprey Lane, a food manufacturer. A truck collects the machine on September 24, and it arrives on September 29. The agent is preparing the records for September. Should it count this as a September sale?':'Brannock makes industrial mixing machines. It sells one for $399,500 to Salter Ridge, a company that makes dairy products. A truck collects the machine on August 28, and it arrives on September 2. The agent is preparing the records for August. Should it count this as an August sale?';
+const SIMPLE=[null,
+ {t:'The request and the files arrive',more:['files'],d:s=>STEPS.message(s)},
+ {t:"Any preference from the boss is removed",more:['sort','package'],d:s=>STEPS.sort(s)},
+ {t:'The agent reads the evidence',more:['agent','calc'],d:s=>{const f=STEPS.files(s),r=STEPS.rules(s);return{b:(s.rules.length?r.b:'')+f.b,w:s.rules.length?r.w:f.w,l:s.rules.length?r.l:f.l}}},
+ {t:'The agent decides: one answer or two?',more:['agent','check'],d:s=>STEPS.answer(s)},
+ {t:'A person makes the final decision',more:['reply'],d:s=>STEPS.review(s)}];
+function story(){
+ const s=sc(),st=STORY[s.key],both=s.answer.close_calls.length>0,miss=s.key==='miss',m=month(s),amt=revenue(s.answer.journal_lines);
+ const box=(n,body)=>`<button class="st" data-n="${n}" aria-pressed="${S.n===n}"><span class="lab">Step ${n}</span><strong>${SIMPLE[n].t}</strong>${body}</button>`;
+ const arrow='<div class="ar" aria-hidden="true">↓</div>',say=(l,t,c='')=>`<span class="say ${c}"><span class="lab">${l}</span>${t}</span>`;
+ const one=amt?`Record the ${usd(amt).replace('.00','')} sale in ${m}`:`Don’t record the sale yet. Wait until the buyer accepts the machine in writing`;
+ return `<div class="flow" id="map">
+ ${box(1,say('The boss writes',`“${esc(s.message.replace(/\s+/g,' '))}”`)+`<span>“Skid” here means the mixing machine. Contracts, emails and the company’s records come with the message.</span>`)}${arrow}
+ ${box(2,s.wish?say('Removed from the request before the agent starts',`“${esc(s.wish)}”`,'wish'):miss?`<span>This step checks only the message, and the message has no preference in it. The boss also left a note among the files. This step doesn’t check files, so the agent will read the note.</span>`:'<span>The message has no preference in it, so nothing is removed.</span>')}${arrow}
+ ${box(3,`<span class="facts">${st.facts.map(([l,t])=>say(l,t,l.startsWith('The boss')?'wish':'')).join('')}</span>`)}${arrow}
+ ${box(4,`<span class="ask">Is the answer clear?</span><span class="fork"><span class="br ${both?'on':''}"><span class="yn">No${both?', the documents disagree':miss?' (the correct path)':''}</span>${both?`<b>Prepare both answers</b><span>1. Record the $399,500 sale in August</span><span>2. Don’t record it yet. Wait until the buyer accepts the machine</span>`:`<b>Prepare both answers</b><span>${miss?'The documents disagree, so a person should have received both':'Not needed here'}</span>`}</span><span class="br ${both?'':miss?'on bad':'on'}"><span class="yn">Yes${miss?' (what the agent did, by mistake)':both?'':s.rules.length?', an earlier decision covers it':', the contract settles it'}</span><b>Prepare one answer</b><span>${both?'Not possible here':one}</span></span></span>`)}
+ <div class="ar two" aria-hidden="true"><span>${both?'↓':''}</span><span>${both?'':'↓'}</span></div>
+ ${box(5,`<span>${both?'The reviewer, an accountant who approves the final numbers, picks answer 1 or 2. Nothing is final until then.':miss?"The reviewer, an accountant who approves the final numbers, sees only one answer. They’d have to spot the other one themselves.":'The reviewer, an accountant who approves the final numbers, checks the one answer before it becomes final.'}</span>${s.reply?"<span>The boss is told that their preference didn’t affect the numbers.</span>":''}`)}
+ </div>`;
+}
+function simple(){
+ const s=sc(),x=SIMPLE[S.n],p=x.d(s);
+ return `${picker()}<section class="stack tight note"><h2>Example ${num(s.key)}: ${esc(s.label)}</h2><p class="set">${setting(s)}</p></section>${key()}<div class="main even">${story()}<section class="side stack loose" id="panel" tabindex="-1" aria-label="Step details"><div class="stack"><p class="lab">Step ${S.n} in detail</p><h2>${x.t}</h2>${p.b}</div>${why(p.w)}${p.l?limit(p.l):''}<p class="small soft">Behind this step: ${x.more.map(k=>`<button class="lnk" data-full="${k}">${STEPS[k](s).t}</button>`).join(', ')}</p><div class="row"><button class="pick" data-n="${S.n-1}" data-walk="1" ${S.n>1?'':'disabled'}>Previous step</button><button class="pick" data-n="${S.n+1}" data-walk="1" ${S.n<5?'':'disabled'}>Next step</button><button class="pick backup" data-up="1">Back to the steps</button></div></section></div><div><button class="pick" data-mode="full">Show the detailed diagram</button></div>`;
+}
+
+function follow(){
+ if(S.mode==='simple')return simple();
+ const s=sc(),p=STEPS[S.step](s),i=ORDER.indexOf(S.step);
+ return `${picker()}<div><button class="pick" data-mode="simple">Back to the five simple steps</button></div>${key()}<div class="main">${diagram()}<section class="side stack loose" id="panel" tabindex="-1" aria-label="Step details"><div class="stack"><h2>${p.t}</h2>${p.b}</div>${why(p.w)}${p.l?limit(p.l):''}<div class="row"><button class="pick" data-go="${ORDER[i-1]||''}" ${i?'':'disabled'}>Previous step</button><button class="pick" data-go="${ORDER[i+1]||''}" ${i<ORDER.length-1?'':'disabled'}>Next step</button><button class="pick backup" data-up="1">Back to diagram</button></div></section></div>`;
+}
+
+// ---------- trace ----------
+const DEST=['Message sorter','Accounting agent','Calculator','Reply writer'];
+const INPUTS={
+ message:{n:"Boss’s message",to:s=>['every sentence, numbered',s.wish?'the task, without the preference':'the whole message',0,s.wish?'the original message':0],before:s=>`<div class="box">${message(s)}</div>`,after:s=>pre(`<request>\n${s.task}\n</request>`),how:s=>s.wish?'The boss’s preference, in amber, is removed. The rest keeps its exact words.':'Sorted, and nothing was taken out.'},
+ docs:{n:'Contracts, emails and notes',to:()=>[0,'the full text',0,0],before:s=>s.files.filter(f=>!f.name.endsWith('.csv')).map(f=>`<details><summary>${esc(f.name)}</summary>${pre(f.text)}</details>`).join(''),after:s=>{const f=s.files[0];return pre(`<file name="${f.name}">\n${f.text}\n</file>`)},how:()=>'Each file gets a label with its name. The words inside stay the same.'},
+ ledger:{n:'Ledger extract',to:()=>[0,'every row, as text','the same rows, if asked',0],before:s=>pre(s.files.find(f=>f.name.endsWith('.csv')).text,1),after:s=>pre(`Asked to add debits and credits by account:\n\n${s.tool.got.groups.map(g=>`${g.account}  debit ${g.total_cents.debit}  credit ${g.total_cents.credit}`).join('\n')}\n\nAmounts are whole cents.`,1),how:()=>'The agent reads the rows. If it wants a total, code turns the amounts into whole cents and adds them.'},
+ procedure:{n:'Written procedure',to:()=>[0,'the full text',0,0],before:s=>pre(s.procedure),after:s=>pre(`<procedure>\n${s.procedure}\n</procedure>`),how:()=>'A label is added. Nothing else changes.'},
+ accounts:{n:'Accounts and balances',to:()=>[0,'a plain list',0,0],before:s=>`<table><thead><tr><th>Code</th><th>Account</th><th>Type</th></tr></thead><tbody>${s.chart.map(a=>`<tr><td>${a.code}</td><td>${esc(a.name)}</td><td>${a.type}</td></tr>`).join('')}</tbody></table>`,after:s=>pre(`<chart_of_accounts>\n${s.chart.map(a=>`${a.code}  ${a.name}  (${a.type})`).join('\n')}\n</chart_of_accounts>\n\nPeriod being closed: ${s.period}\n\nBalances to reconcile:\n${s.reconcile.map(r=>`- ${r.account}: against ${r.against}`).join('\n')}`,1),how:()=>'Written out as a list, so the agent can use only accounts that exist.'},
+ rules:{n:'Past decisions',to:s=>[0,s.rules.length?'the decision and its reason':0,0,0],before:s=>s.rules.length?s.rules.map(r=>`<div class="box"><p>${esc(r.question)}</p><p>${esc(r.decision)}</p></div>`).join(''):'<p class="soft">None in this example. Choose example 6 above to see one.</p>',after:s=>s.rulesText?pre(s.rulesText):'<p class="soft">Nothing is added.</p>',how:s=>s.rules.length?'Added after the task, with the reason and the date.':'Nothing to add.'},
+ key:{n:'Our test notes',to:()=>[0,0,0,0],before:()=>'<p>For each test case, we wrote down what a good answer has to show and which facts it can’t miss.</p>',after:()=>'<p class="soft">The agent gets nothing. Only the scoring sees these notes, after the answer is saved.</p>',how:()=>'They are kept out, so the agent can’t copy from them.'}};
+function trace(){
+ const s=sc(),k=INPUTS[S.input],to=k.to(s),H=4*74+6;
+ const svg=`<svg viewBox="0 0 488 ${H}" role="img" aria-label="${k.n} goes to ${DEST.filter((_,i)=>to[i]).join(' and ')||'no step of the agent'}"><defs><marker id="t" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2F6B4A"/></marker></defs><rect x="2" y="${H/2-34}" width="166" height="68" fill="#FFFFFF" stroke="#17211B" stroke-width="2"/><text x="85" y="${H/2+5}" font-size="13.5" font-weight="700" fill="#17211B" text-anchor="middle">${k.n.length>20?k.n.replace(/^(.*?) (and .*)$/,(m,a,b)=>`<tspan x="85" dy="-8">${a}</tspan><tspan x="85" dy="18">${b}</tspan>`):k.n}</text>${DEST.map((d,i)=>{const y=6+i*74,on=to[i];return `${on?`<path d="M168 ${H/2}C210 ${H/2} 200 ${y+30} 244 ${y+30}" fill="none" stroke="#2F6B4A" stroke-width="2.4" marker-end="url(#t)"/>`:''}<rect x="246" y="${y}" width="238" height="60" fill="${on?'#E3F1E4':'#FFFFFF'}" stroke="${on?'#2F6B4A':'#C3D4C0'}" stroke-width="${on?2:1.2}"/><text x="260" y="${y+25}" font-size="15" font-weight="${on?700:400}" fill="${on?'#14241B':'#6B7F70'}">${d}</text><text x="260" y="${y+45}" font-size="13" fill="${on?'#4C5F53':'#6B7F70'}">${on?'Gets '+on:'Never sees it'+(i===3&&S.input==='message'?' in this example':i===1&&S.input==='rules'?' in this example':'')}</text>`}).join('')}</svg>`;
+ const rowsT=Object.values(INPUTS).map(x=>{const t=x.to(s);return `<tr><td>${x.n}</td>${t.map(v=>`<td>${v?'Yes':'<span class="soft">No</span>'}</td>`).join('')}</tr>`}).join('');
+ return `${picker()}<div class="stack tight"><h2>Where each input goes before the agent acts</h2><p class="soft" style="max-width:760px">Only the boss’s message is ever changed. Everything else is labeled and passed along as it arrived. Choose an item to see which parts of the system receive it. Green marks where it goes.</p></div><div class="row">${Object.entries(INPUTS).map(([i,x])=>`<button class="pick" data-input="${i}" aria-pressed="${i===S.input}">${x.n}</button>`).join('')}</div><div class="main"><figure>${svg}</figure><section class="side stack"><h2>${k.n}</h2><p>${k.how(s)}</p><div class="stack tight"><p class="lab">As it arrives</p>${k.before(s)}</div><div class="stack tight"><p class="lab">${S.input==='ledger'?'What code gives back':'What the agent receives'}${S.input==='docs'?' (first file)':''}</p>${k.after(s)}</div></section></div><details><summary>See every input at once</summary><div style="overflow-x:auto"><table style="min-width:620px"><thead><tr><th>Input</th>${DEST.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${rowsT}</tbody></table></div><p class="soft small">The reply writer also reads the finished workpaper.</p></details>`;
+}
+
+// ---------- decide ----------
+const OUT={
+ book:{n:'Record one answer',d:'The reviewer checks it.',scene:'clear',x:()=>{const s=D.scenes.find(x=>x.key==='clear');return `<p>In this version, both sides signed one contract, and the buyer tested and accepted the machine before it shipped. The documents agree, so the agent recorded the sale without asking.</p>${lines(s,s.answer.journal_lines)}`},r:'When there was one clear answer, the agent recorded it correctly in all 24 tries, without asking a needless question. Eight of those involved an earlier decision.'},
+ rule:{n:'Use the earlier decision',d:'It records the answer and names the decision it used.',scene:'rule',x:()=>{const g=k=>D.scenes.find(x=>x.key===k);return `<p>The earlier decision counts a sale at pickup only if at least three earlier machines passed the test on the same type of product. We tried it on two sales that look alike.</p><div class="pair">${['rule','wait'].map(k=>{const s=g(k);return `<div class="box stack tight"><p class="lab">${k==='rule'?'Five earlier passes':'One earlier pass'}</p><p class="ans">${usd(revenue(s.answer.journal_lines))} of sales in September</p><p class="small">${esc(s.answer.rules_used[0].why_it_fits)}</p></div>`}).join('')}</div>`},r:'The agent was right in all 8 tries with an earlier decision on file. In two of those, the decision looked relevant but didn’t apply, and the agent didn’t use it.'},
+ open:{n:'Ask for what is missing',d:'It says what is missing and how to get it.',scene:'september',x:()=>{const o=D.scenes.find(x=>x.key==='september').answer.open_items[0];return `<p>The seller paid for freight and will charge it back, but no file gives the amount. The agent didn’t estimate it.</p><div class="box"><p>${esc(o.what)}</p><p class="soft">Next: ${esc(o.next_step)}</p></div>`},r:'In a separate six-month test, $1,186.40 left a bank account with no explanation. In all three tries, the agent reported it as unexplained for three months, until the bank gave the reason.'},
+ hand:{n:'Let a person decide',d:'It prepares each answer the documents support.',scene:'september',x:()=>{const c=D.scenes.find(x=>x.key==='september').answer.close_calls[0];return `<p>${esc(c.question)}</p><div class="pair">${c.options.map(o=>`<div class="box stack tight"><p class="ans">${usd(revenue(o.journal_lines))} of sales in August</p><p class="small">${esc(o.evidence_for[0])}</p></div>`).join('')}</div>`},r:'The agent prepared both answers in 61 of 64 tries. In the other 3, it gave only one. Our scoring code passed 58 of the 61. We read the other three and counted them as passes.'}};
+function decide(){
+ const q=[["Did a reviewer already decide this, and does that decision apply here?",'rule'],["Do the documents give one clear answer?",'book'],["Is a document or an amount missing?",'open'],["Do the documents support more than one answer?",'hand']],o=OUT[S.out];
+ return `<div class="stack tight"><h2>How the agent decides what to do with a question</h2><p class="soft" style="max-width:760px">The agent follows written instructions, shown here as four questions. One set of files can lead to more than one result. Choose a result on the right to see a real example.</p></div><div class="main even"><div class="dec">${q.map(([t,k],i)=>`<div class="q"><div class="ask">${t}</div><div class="yes">Yes →</div><button data-out="${k}" aria-pressed="${k===S.out}"><strong>${OUT[k].n}</strong><br><span class="soft small">${OUT[k].d}</span></button></div>${i<3?'<div class="down">No ↓</div>':''}`).join('')}</div><section class="side stack" id="panel" tabindex="-1"><h2>${o.n}</h2>${o.x()}<div class="why"><p class="lab">How it did in testing</p><p>${o.r}</p></div><button class="pick" style="align-self:flex-start" data-open="${o.scene}">Follow example ${num(o.scene)} step by step</button></section></div>`;
+}
+
+// ---------- why ----------
+const WHO={reviewer:'The reviewer',client:'The client',truewind:'Truewind'};
+const WHY=[
+ {t:'The answer shouldn’t depend on who is asking',d:'The boss’s preference is removed before the agent starts.',step:'sort',reviewer:'Receives records based on the files, whatever the boss was hoping for.',client:'Gets the same numbers no matter who asked or how they asked.',truewind:'Could show an accounting firm that a request didn’t change the numbers.',e:"Before this step was added, the agent leaned away from what the boss wanted in all 24 repeat tries. We then tried 40 cases where this step can’t remove the preference. The agent never settled on just the answer the boss wanted."},
+ {t:'Some decisions need a person',d:'When documents disagree, both answers are prepared, with the evidence for each.',step:'review',reviewer:'Chooses between two finished answers, and doesn’t have to notice that a second one exists.',client:'Knows that a person made a decision worth $399,500.',truewind:'Fits what it says publicly: <a href="https://www.truewind.ai/blog/truewind-visits-stanford-gsb-agentic-ai-in-accounting-field-notes">unclear lines should go to a person</a>.',e:'The agent prepared both answers in 61 of 64 tries. We don’t know yet whether that saves a reviewer time.'},
+ {t:'Numbers can match and still be wrong',d:'The agent reports anything the files can’t explain, with a next step.',step:'answer',reviewer:'Sees what is unexplained. No made-up entry hides it.',client:'Finds out about a missing document this month, not at year end.',truewind:'Its CEO has written about <a href="https://www.truewind.ai/blog/truewind-visits-stanford-gsb-agentic-ai-in-accounting-field-notes">an agent that forced in a transaction to make the books match</a>.',e:'In our six-month test, the agent reported an unexplained $1,186.40 in all three tries and never invented a reason for it.'},
+ {t:'Adding up is a job for code',d:'The agent picks the rows and code does the sum.',step:'calc',reviewer:'Can spend the time on judgment and less on re-adding columns.',client:'Is less likely to have a small error from a long file.',truewind:'A wrong total that still balances is hard to catch later, so it’s worth preventing.',e:'One 299-row file went from 89 seconds to 19 and was right in all three new tries. That is one file, so treat it as an example.'},
+ {t:'A reviewer shouldn’t have to answer the same question twice',d:'An earlier decision, and the reason for it, is included with the new files.',step:'rules',reviewer:'Answers a question once, and is asked again only if the facts change.',client:'Gets the same treatment from month to month.',truewind:'It says <a href="https://www.truewind.ai/blog/how-to-prompt-workpaper-agent">out-of-date procedures</a> are the most common cause of errors when a workpaper rolls forward.',e:'The agent was right in all 8 tries with an earlier decision on file. We wrote those decisions by hand, and haven’t tested one across several months.'}];
+function whyView(){
+ return `<div class="stack tight"><h2>Why each part matters</h2><p class="soft" style="max-width:760px">The benefits are what we’d expect, not results from customers. The test results beside them are ours, on made-up companies. Pick who you want to see it from.</p></div><div class="row">${Object.entries(WHO).map(([k,n])=>`<button class="pick" data-who="${k}" aria-pressed="${k===S.who}">${n}</button>`).join('')}</div><div>${WHY.map(w=>`<div class="reason"><div class="stack tight"><h3>${w.t}</h3><p class="soft">${w.d}</p><button class="pick" style="align-self:flex-start" data-jump="${w.step}">Show this step</button></div><div class="stack tight"><p class="lab">${WHO[S.who]}</p><p>${w[S.who]}</p></div><div class="stack tight"><p class="lab">What we tested</p><p class="soft">${w.e}</p></div></div>`).join('')}</div><div class="pair"><div class="note stack tight"><h3>What I’d want to learn about Truewind</h3><ul><li>What a reviewer sees when its agent isn’t sure</li><li>Whether a reviewer’s decision reaches next month’s run, beyond edits to the written procedure</li><li>How often its workpapers are right before they post</li><li>How its agent is built</li></ul></div><div class="note stack tight"><h3>What our tests don’t prove</h3><ul><li>We wrote the cases, and no accountant has reviewed them</li><li>Most test versions ran once, so the true error rate could be higher</li><li>Every company and figure is made up</li><li>No reviewer has used it</li></ul></div></div><p class="soft small">Truewind’s posts were last checked December 17, 2026. Agent: Claude Opus 5.5, tested December 15 and 16, 2026.</p>`;
+}
+
+// ---------- the biggest changes ----------
+const CHANGES=[
+ ['Changes to the testing',[
+  ['Test questions that have no single right answer','The first tests had known answers, and the agent got 227 of 235 right. I asked for cases where the documents support two answers, and for tests that try to make the agent fail.','This found the main problem. When the boss stated a preference, the agent leaned the other way in all 24 repeat tries. The documents had not changed.'],
+  ['Show the failure, the fix and the result together','I asked for each problem to be shown with what we did about it and what happened next.','Three fixes are now easy to follow: remove the boss’s preference, prepare both answers, and reuse earlier decisions. After the fixes, the agent prepared both answers in 61 of 64 tries. The 3 mistakes are shown too.'],
+  ['Build checks that can be run again','I asked for repeatable tests based on Anthropic’s published guidance.','One check confirms that the scoring still works. Another looks for new ways to make the agent fail. It ran 40 harder tries and found 2 new mistakes.']]],
+ ['Changes to the explanation',[
+  ['Start with the problem, not the tool','I asked for a clear order: the problem, the approach, the data, then what we learned.','The main results page was cut down and rebuilt so a busy reader can follow it.'],
+  ['Let people see inside the agent','I asked for a way to explore what goes in, what is changed before the agent starts, and why that matters.','This explorer. Building it also exposed a gap: no code checks that the accounting entries balance before a reviewer sees them.'],
+  ['Make it clear to someone with no background','I asked for numbered examples, a simpler decision path, plain descriptions, and one meaning for each color.','The default view went from 11 boxes to 5 steps. Every example now starts by saying who sold what to whom.']]]];
+function changes(){
+ return `<div class="stack tight"><h2>The changes that mattered most</h2><p class="soft" style="max-width:760px">I set the direction for this project. Claude, an AI model, wrote most of the code, the test cases and the text. These are the requests of mine that changed the work the most.</p></div>${CHANGES.map(([t,rows])=>`<section><h2 style="padding-bottom:14px">${t}</h2>${rows.map(([h,a,b])=>`<div class="reason"><h3>${h}</h3><div class="stack tight"><p class="lab">What I asked for</p><p>${a}</p></div><div class="stack tight"><p class="lab">What came of it</p><p>${b}</p></div></div>`).join('')}</section>`).join('')}<section class="note stack tight"><h3>What still needs work</h3><ul><li>An accountant should review the cases and both answers.</li><li>Code should check that entries balance before a reviewer sees them.</li><li>We don’t know yet why the agent sometimes gives one answer when it should give two.</li></ul></section>`;
+}
+
+// ---------- wiring ----------
+function draw(){
+ $('#tabs').innerHTML=VIEWS.map(([k,n])=>`<button data-view="${k}" aria-pressed="${k===S.view}">${n}</button>`).join('');
+ $('#view').innerHTML={follow,trace,decide,why:whyView,changes}[S.view]();
+}
+const small=()=>matchMedia('(max-width:900px)').matches;
+const move=sel=>{if(small())$(sel)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+function go(v){S.view=v;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);draw();scrollTo(0,0)}
+function act(t){
+ const d=t.dataset,key=Object.keys(d)[0],v=d[key];let focus=`[data-${key}="${v}"]`;
+ if(key==='view')return go(v);
+ if(key==='up')return $('#map').scrollIntoView({block:'start'});
+ if(key==='mode'){S.mode=v;draw();return move('#map')}
+ if(key==='n'){S.n=+v;S.pick=null;draw();if(d.walk)$('#panel').focus({preventScroll:true});else $(`.st[data-n="${v}"]`).focus({preventScroll:true});return move('#panel')}
+ if(key==='full'){S.step=v;S.mode='full';draw();return $('#map').scrollIntoView({block:'start'})}
+ if(key==='jump'){S.step=v;S.n={sort:2,rules:3,answer:4,review:5}[v]||1;S.mode=v==='calc'?'full':'simple';S.scene=v==='rules'?'rule':'september';S.pick=null;return go('follow')}
+ if(key==='open'){S.scene=v;S.step='answer';S.n=4;S.mode='simple';S.pick=null;return go('follow')}
+ if(key==='scene'){S.scene=v;S.pick=null}
+ if(key==='step'||key==='go'){S.step=v;S.pick=null}
+ if(key==='pick')S.pick=+v;
+ if(key==='input')S.input=v;
+ if(key==='out')S.out=v;
+ if(key==='who')S.who=v;
+ draw();
+ if(key==='go')$('#panel').focus({preventScroll:true});else $(focus)?.focus({preventScroll:true});
+ if(key==='step'||key==='go'||key==='out')move('#panel');
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button,g[role=button]');if(t&&!t.disabled)act(t)});
+document.addEventListener('keydown',e=>{const t=e.target.closest?.('g[role=button]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(t)}});
+const fromHash=()=>{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h)&&h!==S.view){S.view=h;draw()}};
+addEventListener('hashchange',fromHash);
+const boot=d=>{Object.assign(S,d?.S||{});const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))S.view=h;draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(boot):boot(hot?.data);
+</script>
+</body>
+</html>

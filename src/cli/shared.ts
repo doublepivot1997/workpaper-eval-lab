@@ -27,6 +27,19 @@ export async function runJobs<T>(jobs: T[], atOnce: number, one: (job: T) => Pro
   return stopped;
 }
 
+/** Instructions saved by the improvement loop. Anything else is refused, so a wrong file can't quietly blank the agent's rules. */
+export function readInstructions(file: string): { sorter: string; agent: string } {
+  const x = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (!x || [x.sorter, x.agent].some((t) => typeof t !== "string" || !t.trim())) throw new Error(`${file} does not hold the two instruction texts.`);
+  return { sorter: x.sorter, agent: x.agent };
+}
+
+export function dollarsOf(text: string): number {
+  const n = Number(text);
+  if (!(n > 0)) throw new Error(`--max-cost must be a plain number above zero, not "${text}".`);
+  return n;
+}
+
 export function saveRun(kind: string, data: unknown): string {
   const dir = path.join(root, "runs", kind, new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19));
   fs.mkdirSync(dir, { recursive: true });

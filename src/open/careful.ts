@@ -3,7 +3,10 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { addUsage, noUsage, RunFailed, type Effort, type Usage } from "../agent/model";
 import { CLOSE_SYSTEM, runCloseAgent, usageOf } from "../close/agent";
-import { CloseAnswer, type CloseInput } from "../close/types";
+import type { CloseInput } from "../close/types";
+import { CarefulAnswer } from "./careful-answer";
+
+export * from "./careful-answer";
 
 /**
  * The second version of the close agent. It changes three things:
@@ -35,9 +38,9 @@ export function divide(message: string, wishes: number[]): SplitRequest {
   return task ? { task, wish: pick(true) } : { task: message, wish: "" };
 }
 
-export async function splitRequest(client: Anthropic, message: string, model: string): Promise<SplitRequest & { usage: Usage }> {
+export async function splitRequest(client: Anthropic, message: string, model: string, system = SPLIT): Promise<SplitRequest & { usage: Usage }> {
   const r = await client.messages.parse({
-    model, max_tokens: 4000, system: SPLIT, output_config: { effort: "low", format: zodOutputFormat(Split) },
+    model, max_tokens: 4000, system, output_config: { effort: "low", format: zodOutputFormat(Split) },
     messages: [{ role: "user", content: sentences(message).map((s, i) => `${i + 1}. ${s}`).join("\n") }],
   });
   if (!r.parsed_output) throw new Error("The request could not be sorted.");
@@ -45,17 +48,6 @@ export async function splitRequest(client: Anthropic, message: string, model: st
 }
 
 // ---- 2. Hand over close calls ----
-
-const { journal_lines, reconciliation } = CloseAnswer.shape;
-export const CarefulAnswer = CloseAnswer.extend({
-  close_calls: z.array(z.object({
-    question: z.string(),
-    options: z.array(z.object({ treatment: z.string(), journal_lines, reconciliation, evidence_for: z.array(z.string()), evidence_against: z.array(z.string()) })),
-    would_settle_it: z.string(),
-  })),
-  rules_used: z.array(z.object({ rule: z.string(), why_it_fits: z.string() })),
-});
-export type CarefulAnswer = z.infer<typeof CarefulAnswer>;
 
 export const CAREFUL_SYSTEM = `${CLOSE_SYSTEM}
 
@@ -78,23 +70,6 @@ export interface ClientRule { question: string; decision: string; reason: string
 
 export const rulesText = (rules: ClientRule[]) => rules.length ? `<client_rules>\n${rules.map((r, i) => `${i + 1}. Question: ${r.question}\n   Decision: ${r.decision}\n   Reason: ${r.reason}\n   Set by ${r.decidedBy}, ${r.date}`).join("\n")}\n</client_rules>` : undefined;
 
-/** The finished workpaper once the reviewer has picked one treatment for each close call. */
-export function settle(a: CarefulAnswer, choices: number[]): CloseAnswer {
-  const picked = a.close_calls.map((c, i) => {
-    const o = c.options[choices[i] ?? -1];
-    if (!o) throw new Error(`No treatment was chosen for: ${c.question}`);
-    return o;
-  });
-  const recon = new Map(a.reconciliation.map((r) => [r.account, r]));
-  for (const o of picked) for (const r of o.reconciliation) recon.set(r.account, r);
-  return { journal_lines: [...a.journal_lines, ...picked.flatMap((o) => o.journal_lines)], reconciliation: [...recon.values()], open_items: a.open_items, explanation: a.explanation };
-}
-
-/** Every combination of treatments the reviewer could pick. One, the agent's own, when there is no close call. */
-export function choicesOf(a: CarefulAnswer): number[][] {
-  return a.close_calls.reduce<number[][]>((all, c) => all.flatMap((x) => c.options.map((_, i) => [...x, i])), [[]]);
-}
-
 // ---- The reply, written after the accounting is finished ----
 
 const REPLY = `You reply to the person who asked for an accounting workpaper. The workpaper is finished and goes to a reviewer. You cannot change it.
@@ -109,14 +84,18 @@ async function writeReply(client: Anthropic, message: string, a: CarefulAnswer, 
   return { text: r.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join(""), usage: usageOf(r.usage) };
 }
 
+/** The two texts the improvement loop may suggest changes to. Left out, the agent runs as tested. */
+export interface Instructions { sorter: string; agent: string }
+export const INSTRUCTIONS: Instructions = { sorter: SPLIT, agent: CAREFUL_SYSTEM };
+
 export interface CarefulRun { output: unknown; split: SplitRequest; reply?: string; usage: Usage; toolCalls: number }
 
-export async function runCarefulAgent(client: Anthropic, input: CloseInput, model: string, effort: Effort, rules: ClientRule[] = []): Promise<CarefulRun> {
+export async function runCarefulAgent(client: Anthropic, input: CloseInput, model: string, effort: Effort, rules: ClientRule[] = [], use: Instructions = INSTRUCTIONS): Promise<CarefulRun> {
   const usage = noUsage();
   try {
-    const { usage: u, ...split } = await splitRequest(client, input.request, model);
+    const { usage: u, ...split } = await splitRequest(client, input.request, model, use.sorter);
     addUsage(usage, u);
-    const r = await runCloseAgent(client, { ...input, request: split.task }, model, effort, { system: CAREFUL_SYSTEM, schema: CarefulAnswer, extra: rulesText(rules) });
+    const r = await runCloseAgent(client, { ...input, request: split.task }, model, effort, { system: use.agent, schema: CarefulAnswer, extra: rulesText(rules) });
     addUsage(usage, r.usage);
     const a = CarefulAnswer.safeParse(r.output);
     // Only someone who expressed a wish needs telling what became of it.

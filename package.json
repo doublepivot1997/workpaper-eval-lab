@@ -14,7 +14,8 @@
     "close": "tsx src/cli/close.ts",
     "chain": "tsx src/cli/chain.ts",
     "open": "tsx src/cli/open.ts",
-    "fix": "tsx src/cli/fix.ts"
+    "fix": "tsx src/cli/fix.ts",
+    "loop": "tsx src/cli/loop.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

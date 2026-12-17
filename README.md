@@ -180,4 +180,6 @@ both sides on 31 of 32 tries and booked all 16 clear-answer tries without asking
 
 [`docs/findings.md`](docs/findings.md) has every result with its limits. [`docs/domain-context.md`](docs/domain-context.md) covers the accounting workflows behind the cases.
 
+**Eval loops** (`npm run loop`): one loop guards against backsliding, one checks the AI scorer, one looks for new failures, and one tests fixes. In the first run of harder messages, the agent saw the boss's wish on all 40 tries and never took the boss's side. It showed both sides on 30 of 32 close calls (28 by code, 30 after reading). See [`docs/eval-loops.md`](docs/eval-loops.md).
+
 Not yet done: review by an accountant, the fast setting on every hard case, and messier files.

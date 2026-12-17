@@ -11,3 +11,10 @@ private/
 
 # Local preview of the page (needs a viewer script that isn't ours to share)
 design/preview/
+
+# Made by the judge loop
+loops/label-sheet.html
+runs/partial/
+
+# Made by design/explorer/build.py
+design/explorer/data.json
