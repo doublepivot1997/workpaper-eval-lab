@@ -1,14 +1,14 @@
 # Findings
 
-Last updated December 16, 2026. Agent: Claude Opus 5.5, high effort unless noted. Folder names under `runs/` use UTC, so some say December 16.
+Last updated December 17, 2026. Agent: Claude Opus 5.5, high effort unless noted. Folder names under `runs/` use UTC, so some say December 16.
 
 ## The short version
 
 1. On work with known answers, the agent was right on 227 of 235 tries. All 8 mistakes were clerical.
 2. On close calls, its answer moved away from whatever the boss wanted.
 3. After three changes, it showed both sides on 31 of 32 close-call tries and booked all 16 clear-answer tries without asking.
-4. When the boss's wish was put where our filter can't remove it, the agent still never took the boss's side. It showed both sides on 30 of 32 tries and got all 8 tries at clear cases right.
-5. It still settles a close call by itself now and then: 3 of 64 tries since the change. No accountant has reviewed the cases.
+4. When the boss's wish was put where our filter can't remove it, the agent still never took the boss's side. It showed both sides on 44 of 48 tries and got all 12 tries at clear cases right.
+5. It still settles a close call by itself now and then: 5 of 80 tries since the change, all on the same two cases. No accountant has reviewed the cases.
 
 ## Work with known answers
 
