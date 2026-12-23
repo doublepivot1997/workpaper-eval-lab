@@ -15,15 +15,17 @@
     "chain": "tsx src/cli/chain.ts",
     "open": "tsx src/cli/open.ts",
     "fix": "tsx src/cli/fix.ts",
-    "loop": "tsx src/cli/loop.ts"
+    "loop": "tsx src/cli/loop.ts",
+    "demo": "tsx src/cli/demo.ts",
+    "demo:host": "tsx src/cli/demo.ts --live --host 0.0.0.0"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
+    "tsx": "^4.23.15",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.0.5"
   },

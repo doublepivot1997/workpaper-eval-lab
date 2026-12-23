@@ -130,6 +130,20 @@ npm run replay                            # free: run the pre-posting control ov
 
 Paid runs need `ANTHROPIC_API_KEY` in the environment or in `.env.local`. Results are saved under `runs/`.
 
+**Live demo.** `npm run demo` opens a page at http://127.0.0.1:4780 where a visitor picks one of five cases, chooses what the boss says, and sees what the agent does.
+
+- **Practice mode** is the default. It replays answers saved from paid test runs, and calls and spends nothing.
+- **`npm run demo -- --live`** makes every run on the page a real, paid run of the same agent the tests score. It needs `DEMO_CODE` (an access code of 12 characters or more that visitors must have) in the environment or `.env.local`.
+- **Spending.** `DEMO_DAILY_USD` caps the day (default $5). Each run sets aside $0.50 in fast mode, or $0.25 with `--standard`, and only one run goes at a time. The day's total is kept in `runs/partial/demo-spend.json`, so a restart doesn't reset it.
+- **What a visitor can change.** Only the boss's added words, up to 280 characters. The files, procedure and instructions are fixed.
+- Close calls and settled cases are scored by the same code as the tests. A run with the visitor's own words is not scored, because those words may add facts.
+- Live runs are logged to `runs/partial/demo-runs.jsonl`, including what the visitor typed. The page says so.
+
+- **Wrong codes.** Five wrong access codes from one visitor, or forty from everyone, and the page stops listening for ten minutes.
+- **On a hosting service.** `npm run demo:host` is the start command: paid mode, open to the internet, on the port the host gives in `PORT`. Set `ANTHROPIC_API_KEY`, `DEMO_CODE` and `DEMO_DAILY_USD` in the host's settings. Most hosts wipe files on restart, which resets the day's count, so use an API key that has its own spending limit.
+
+The logic and its limits are in `src/demo/demo.ts`, tested in `tests/demo.test.ts` without calling a model. Six live runs were made on one computer on December 23, 2026. It has not been run on a public host.
+
 **Speed and spending.** Paid commands share one runner (`src/cli/shared.ts`):
 
 - **All tries start at once** by default. Use `--concurrency 6` to run fewer. The speed test stays at 4, because crowding would distort its times.

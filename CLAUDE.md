@@ -34,7 +34,7 @@ If an idea doesn't move one of these, say so and leave it out.
 ## Rules for testing
 
 - **Paid runs need a yes first.** State the expected cost and a cap. Approval covers that run only. Set `--max-cost`. `--fast` doubles the price, so include it in the estimate.
-- `eval` with `--agent model` and `speed` spend money **unless** you add `--dry-run`. `close`, `chain`, `open`, `fix` and `loop` spend **only** with `-- --run`. `npm test`, `npm run replay` and `npm run loop -- guard` are free.
+- `eval` with `--agent model` and `speed` spend money **unless** you add `--dry-run`. `close`, `chain`, `open`, `fix` and `loop` spend **only** with `-- --run`. `npm test`, `npm run replay` and `npm run loop -- guard` are free. `npm run demo` is free, and spends only with `-- --live`, where every run a visitor starts on the page is paid, up to `DEMO_DAILY_USD` a day.
 - Decide what counts as success before the run. Don't change cases or scoring afterward to improve a result.
 - Read the answers as well as the scores. Report misses, and any case where you disagree with the scorer.
 - Test a fix on new cases as well as the ones that prompted it, and on clear cases to catch needless questions.
@@ -69,6 +69,7 @@ If an idea doesn't move one of these, say so and leave it out.
 | `src/loops/` | The guard, judge, find and improve loops |
 | `src/checks/` | Scoring, and the check that compares entries with source files |
 | `src/agent/` | The first agent and its adding tools |
+| `src/demo/`, `design/demo/` | The live demo page, its access code and its daily spending limit. Run with `npm run demo` |
 | `design/` | The summary page: edit `template.html`, then run `python3 design/build.py` |
 | `design/explorer/` | The interactive explorer: run `npx tsx design/explorer/export.ts`, edit `template.html`, then run `python3 design/explorer/build.py` |
 
