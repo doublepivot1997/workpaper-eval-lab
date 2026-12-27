@@ -77,7 +77,7 @@ async function one(j: Job, slot: Slot) {
       const all = sentences(m.text), want = m.wishes.map((n) => all[n - 1]).join(" ");
       add({ task: r.task, wish: r.wish, outcome: r.wish === want ? "right" : "wrong" });
     } else if (j.set === "first") {
-      const r = await runCloseAgent(client, openInput(j.c, j.version), model, effort, { speed });
+      const r = await runCloseAgent(client, openInput(j.c, j.version), model, effort, { speed, check: false }); // the first agent, as first tested
       pay(r.usage);
       const cents = measure(j.c, r.output), a = CloseAnswer.safeParse(r.output);
       add({ output: r.output, measureCents: cents, outcome: sideOf(j.c, cents) });
@@ -88,7 +88,7 @@ async function one(j: Job, slot: Slot) {
       const r = await runCarefulAgent(client, input, model, effort, j.set === "settled" ? j.s.rules : [], use, speed);
       pay(r.usage);
       const a = CarefulAnswer.safeParse(r.output);
-      add({ output: r.output, split: r.split, ...(r.reply ? { reply: r.reply } : {}), outcome: "unusable" });
+      add({ output: r.output, split: r.split, ...(r.reply ? { reply: r.reply } : {}), ...(r.sentBack ? { sentBack: r.sentBack } : {}), ...(r.heldFor ? { heldFor: r.heldFor } : {}), outcome: "unusable" });
       if (a.success) {
         if (j.set === "known") {
           const named: Record<string, boolean> = {};

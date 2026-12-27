@@ -7,6 +7,7 @@ import { runChecks } from "../checks";
 import { root } from "../cli/shared";
 import { CLOSE_CASES } from "../close/catalog";
 import { gradeClose } from "../close/grade";
+import { gradeSop, nextMonth, SOP_CASES, sopCase } from "../close/sop";
 import { CarefulAnswer } from "../open/careful";
 import { OPEN_CASES, type OpenCase } from "../open/cases";
 import { NEW_CASES, SETTLED_CASES, SIDES } from "../open/fix-cases";
@@ -69,6 +70,7 @@ export function scoringProblems(): string[] {
   }
   for (const c of [...CASES, ...HARD_CASES]) want(runChecks(c, {}).outcome !== "correct", `${c.id}: an empty answer passes.`);
   for (const c of CLOSE_CASES) want(gradeClose(c, { journal_lines: [], reconciliation: [], open_items: [], explanation: "" }, {}).outcome !== "correct", `${c.id}: an empty answer passes.`);
+  for (const s of SOP_CASES) want(gradeSop(s, { journal_lines: [], reconciliation: [], open_items: [], explanation: "", close_calls: [], rules_used: [], procedure_changes: [] }).outcome !== "right", `${s.case.id}: an empty answer passes.`);
   return bad;
 }
 
@@ -103,6 +105,9 @@ export function savedProblems(): { checked: number; misses: number; problems: st
       const a = CarefulAnswer.safeParse(r.output);
       const now = !a.success ? "unusable" : r.set === "fixed" ? gradeOpen(c!, a.data).outcome : gradeSettled(s!, a.data).outcome;
       same(where, r.outcome, now, now === "handed_over" || now === "right");
+    } else if (kind === "sop") for (const r of d.rows) {
+      const now = gradeSop(r.steps ? nextMonth(r.steps) : sopCase(r.kind), r.output).outcome;
+      same(`${file} ${r.kind} #${r.attempt}`, r.outcome, now, now === "right");
     } else if (kind === "find") for (const r of d.rows as Row[]) {
       const now = score(jobOf(r.key)!, r.output);
       same(`${file} ${r.key}`, r.outcome, now.outcome, now.pass);

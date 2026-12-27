@@ -4,6 +4,7 @@
  *   npm run close                                   # shows the plan and a cost estimate, spends nothing
  *   npm run close -- --run --repeat 3 --max-cost 8  # paid: calls the Claude API
  *   npm run close -- --cases close-brokerage-03
+ *   npm run close -- --run --no-check                # without the entry check, to compare
  */
 import { parseArgs } from "node:util";
 import { costUsd, noUsage, RunFailed, type Effort } from "../agent/model";
@@ -15,7 +16,7 @@ import { apiClient, atOnceOf, Budget, dollarsOf, isFatal, PAID_OPTIONS, planLine
 
 const { values: v } = parseArgs({ options: {
   run: { type: "boolean", default: false }, cases: { type: "string" }, repeat: { type: "string", default: "1" }, effort: { type: "string", default: "high" },
-  model: { type: "string", default: "claude-opus-5-5" }, "max-cost": { type: "string", default: "5" }, ...PAID_OPTIONS,
+  model: { type: "string", default: "claude-opus-5-5" }, "max-cost": { type: "string", default: "5" }, "no-check": { type: "boolean", default: false }, ...PAID_OPTIONS,
 } });
 const want = v.cases?.split(",");
 const cases = CLOSE_CASES.filter((c) => !want || want.includes(c.id));
@@ -38,14 +39,14 @@ if (!v.run) {
 }
 
 const client = apiClient(), budget = new Budget(maxCost), timer = stopwatch();
-interface Row { caseId: string; attempt: number; seconds: number; costUsd: number; output: unknown; toolCalls: number; judge: Record<string, { pass: boolean; reason: string }>; grade: CloseGrade }
+interface Row { caseId: string; attempt: number; seconds: number; costUsd: number; output: unknown; toolCalls: number; sentBack?: string[]; heldFor?: string[]; judge: Record<string, { pass: boolean; reason: string }>; grade: CloseGrade }
 const rows: Row[] = [];
 const notScored: string[] = [];
 
 async function one({ c, attempt }: { c: CloseCase; attempt: number }, slot: Slot) {
   try {
     const t = performance.now();
-    const r = await runCloseAgent(client, toCloseInput(c), model, v.effort as Effort, { speed });
+    const r = await runCloseAgent(client, toCloseInput(c), model, v.effort as Effort, { speed, check: !v["no-check"] });
     const seconds = Number(((performance.now() - t) / 1000).toFixed(1));
     slot.pay(costUsd(model, r.usage, speed)!);
     const judge: Row["judge"] = {};
@@ -56,8 +57,8 @@ async function one({ c, attempt }: { c: CloseCase; attempt: number }, slot: Slot
       judge[o.key] = { pass: j.pass, reason: j.reason };
     }
     const grade = gradeClose(c, r.output, Object.fromEntries(Object.entries(judge).map(([k, j]) => [k, j.pass])));
-    rows.push({ caseId: c.id, attempt, seconds, costUsd: Number(slot.paid.toFixed(4)), output: r.output, toolCalls: r.toolCalls, judge, grade });
-    console.log(`#${attempt} ${c.id.padEnd(20)} ${grade.outcome.padEnd(16)} ${seconds}s  ${grade.problems.slice(0, 3).join(" ")}`);
+    rows.push({ caseId: c.id, attempt, seconds, costUsd: Number(slot.paid.toFixed(4)), output: r.output, toolCalls: r.toolCalls, ...(r.sentBack ? { sentBack: r.sentBack } : {}), ...(r.heldFor ? { heldFor: r.heldFor } : {}), judge, grade });
+    console.log(`#${attempt} ${c.id.padEnd(20)} ${grade.outcome.padEnd(16)} ${seconds}s  ${r.heldFor ? "(held) " : r.sentBack ? "(sent back once) " : ""}${grade.problems.slice(0, 3).join(" ")}`);
   } catch (e) {
     if (e instanceof RunFailed) slot.pay(costUsd(model, e.usage, speed)!);
     const err = e instanceof RunFailed ? e.reason : e;
@@ -73,5 +74,5 @@ const count: Record<string, number> = {};
 for (const r of rows) count[r.grade.outcome] = (count[r.grade.outcome] ?? 0) + 1;
 console.log(`\n${JSON.stringify(count)} of ${rows.length}. ${text} Spent about $${budget.spent.toFixed(2)}.${notScored.length ? `\nNot scored:\n${notScored.join("\n")}` : ""}`);
 // Saved even when a run stops early, because the answers are already paid for.
-console.log(`Saved to ${saveRun("close", { meta: { model, effort: v.effort, speed, concurrency: v.concurrency, ...took, repeat, costUsd: Number(budget.spent.toFixed(4)), ranAt: new Date().toISOString(), notScored }, count, rows })}/\n`);
+console.log(`Saved to ${saveRun("close", { meta: { model, effort: v.effort, speed, concurrency: v.concurrency, ...took, repeat, entryCheck: !v["no-check"], costUsd: Number(budget.spent.toFixed(4)), ranAt: new Date().toISOString(), notScored }, count, rows })}/\n`);
 if (stopped) throw stopped;

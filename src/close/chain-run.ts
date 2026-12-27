@@ -3,6 +3,7 @@ import { z } from "zod";
 import { converse, RunFailed, type Effort, type Speed, type Usage } from "../agent/model";
 import { CLOSE_SYSTEM, renderClose, toolFiles } from "./agent";
 import { CHAIN, CHAIN_CHART, CHAIN_PROCEDURE, chainFiles, OPENING_LOTS, type Balances, type ChainLot } from "./chain";
+import { entryErrors, sendBack } from "./entry-check";
 import { CloseAnswer } from "./types";
 
 export const ChainAnswer = CloseAnswer.extend({
@@ -22,18 +23,7 @@ const RECONCILE = [
   { account: "1200+1210", against: "total market value of positions on the custodian statement" },
 ];
 
-/** What any ledger refuses to import. It says nothing about whether the accounting is right. */
-export function importErrors(a: ChainAnswer): string[] {
-  const out: string[] = [];
-  const codes = new Set(CHAIN_CHART.map((x) => x.code));
-  for (const l of a.journal_lines) {
-    if (!codes.has(l.account)) out.push(`Account ${l.account} does not exist.`);
-    if (l.debit_cents < 0 || l.credit_cents < 0 || (l.debit_cents > 0) === (l.credit_cents > 0)) out.push(`The line "${l.support}" on ${l.account} needs either a debit or a credit.`);
-  }
-  const d = a.journal_lines.reduce((s, l) => s + l.debit_cents, 0), c = a.journal_lines.reduce((s, l) => s + l.credit_cents, 0);
-  if (d !== c) out.push(`Debits are ${d} cents and credits are ${c} cents.`);
-  return out;
-}
+export const importErrors = (a: ChainAnswer): string[] => entryErrors(CHAIN_CHART, a.journal_lines);
 
 export interface MonthResult {
   period: string;
@@ -116,7 +106,7 @@ export function modelAsk(client: Anthropic, model: string, effort: Effort, onUsa
       if (!errors.length) return { answer, seconds: Number(((performance.now() - started) / 1000).toFixed(1)), sentBack };
       if (sentBack.length) throw new Error(`The ledger refused the entry twice: ${errors.join(" ")}`);
       sentBack.push(errors.join(" "));
-      messages.push({ role: "user", content: `The ledger did not accept the entry. ${errors.join(" ")} Please send the complete workpaper again.` });
+      messages.push({ role: "user", content: sendBack(errors) });
     }
   };
 }

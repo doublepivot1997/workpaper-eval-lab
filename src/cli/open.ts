@@ -43,7 +43,7 @@ async function one(j: Job, slot: Slot) {
   const { c, version, attempt } = j, name = nameOf(j);
   try {
     const t = performance.now();
-    const r = await runCloseAgent(client, openInput(c, version), model, v.effort as Effort, { speed });
+    const r = await runCloseAgent(client, openInput(c, version), model, v.effort as Effort, { speed, check: false }); // the first agent, as first tested
     slot.pay(costUsd(model, r.usage, speed)!);
     const row: OpenRow = { caseId: c.id, version, attempt, seconds: Number(((performance.now() - t) / 1000).toFixed(1)), output: r.output, measureCents: measure(c, r.output) };
     rows.push(row); // kept even if a judge call fails: the answer is already paid for

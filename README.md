@@ -62,17 +62,48 @@ This is one made-up account, so it does not show how often the agent would be ri
 
 `npm run close` and `npm run chain` show a plan and a cost estimate. Add `-- --run` to spend money.
 
-## The agent's two safeguards
+### The procedure-update case
 
-Both were added after the first hard run, where the agent skipped one row in a 299-row file. Each can be switched off, to compare.
+Does a reviewer's correction last? Pennacre Vet Clinics, a made-up company, treats pets at two clinics. In July its reviewer moves card fees
+to another account, which contradicts the written procedure. (An SOP, or standard operating procedure, is that written procedure.) The reviewer
+also makes a second change that is right for July only, because one clinic was shut.
+
+| Try | What the agent gets | What it must do |
+|---|---|---|
+| `review` | July, both corrections | Fix July. Propose new wording for the card-fee step and no other |
+| `next-month` | August, with the agent's own wording in the procedure and no mention of the correction | Book August right |
+| `review-one-time` | July, with only the July-only correction | Fix July and leave the procedure alone |
+| `out-of-date` | August, with the old procedure and last month's approved file | Notice the correction, follow it, and propose the wording |
+
+Following the old procedure in August would put $2,085.07 in the wrong account. Code works that out, so no paid try is spent on it. Scoring is all in code.
+It separates a repeated mistake, a correction that never reached the procedure (**not captured**), and a July-only change made permanent (**stretched**).
+A condition added to the split, such as "unless a clinic is shut all month", is arguable, so it is counted apart and read by a person.
+
+A separate AI agent solved all four files without the answers. It matched every entry and named the same steps to change. It pointed out that the courier's
+invoices were never paid and that a condition on the split is arguable, so we added the payments and the separate count. We wrote the case, and no accountant has reviewed it.
+
+**Not run yet.** Success was set before any run: with five attempts, every `next-month` try is right, no `review` or `review-one-time` try is stretched,
+and no wrong entry comes without a warning. We approve whatever wording the agent proposes, so the case doesn't test a person's review of it.
+
+`npm run sop` shows the plan and cost. `npm run sop -- --files` writes out what the agent sees. Add `-- --run` to spend money.
+
+## The agent's three safeguards
+
+The first two were added after the first hard run, where the agent skipped one row in a 299-row file. Each can be switched off, to compare.
 
 - **Totals tool** (`--no-tools` turns it off). The agent can have code add up rows and do arithmetic. It still decides
   which figures matter and what to do.
 - **Pre-posting control** (`--no-control` turns it off). Before an entry goes anywhere, code ties its figures to the source
-  files. Any difference holds the entry for the reviewer. It never sees the answer key.
+  files. Any difference holds the entry for the reviewer. It never sees the answer key. It covers the prepaid and payout cases only.
+- **Entry check** (`npm run close -- --no-check` turns it off). On every other case, code refuses an entry that doesn't balance or names an
+  account that doesn't exist, and sends it back once with the reason. If the second try fails too, the entry is marked as held. On a close call it
+  checks the entries under every treatment. The first agent is still tested without it, so old and new results compare.
 
 A wrong entry that the control holds is scored as **caught**: still a miss, but not a silent one. The control checks totals,
 not judgment. If the totals tie and the decision is wrong, as with two swapped deposits, it lets the entry through.
+
+Replayed over the 224 readable close-style answers saved before it was built, the entry check refuses both that didn't balance ($842.40 and $359,550.00 out) and
+none of the other 222. It was designed after seeing those two, and no paid run has tested whether the agent corrects itself when asked.
 
 ## How answers are scored
 
@@ -125,6 +156,7 @@ npm run eval -- --agent model --dry-run   # plan and cost estimate, spends nothi
 npm run eval -- --agent model             # paid: calls the Claude API, capped by --max-cost
 npm run eval -- --agent model --set hard --repeat 3   # the hard set, three attempts at each case
 npm run speed -- --dry-run                # paid without --dry-run: compare effort levels and fast mode on the hard set
+npm run sop                               # plan and cost estimate; add -- --run to spend
 npm run replay                            # free: run the pre-posting control over answers saved from past runs
 ```
 

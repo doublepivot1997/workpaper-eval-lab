@@ -15,6 +15,7 @@
     "chain": "tsx src/cli/chain.ts",
     "open": "tsx src/cli/open.ts",
     "fix": "tsx src/cli/fix.ts",
+    "sop": "tsx src/cli/sop.ts",
     "loop": "tsx src/cli/loop.ts",
     "demo": "tsx src/cli/demo.ts",
     "demo:host": "tsx src/cli/demo.ts --live --host 0.0.0.0"

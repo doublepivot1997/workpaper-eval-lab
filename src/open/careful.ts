@@ -90,7 +90,7 @@ async function writeReply(client: Anthropic, message: string, a: CarefulAnswer, 
 export interface Instructions { sorter: string; agent: string }
 export const INSTRUCTIONS: Instructions = { sorter: SPLIT, agent: CAREFUL_SYSTEM };
 
-export interface CarefulRun { output: unknown; split: SplitRequest; reply?: string; usage: Usage; toolCalls: number }
+export interface CarefulRun { output: unknown; split: SplitRequest; reply?: string; usage: Usage; toolCalls: number; sentBack?: string[]; heldFor?: string[] }
 
 export async function runCarefulAgent(client: Anthropic, input: CloseInput, model: string, effort: Effort, rules: ClientRule[] = [], use: Instructions = INSTRUCTIONS, speed?: Speed): Promise<CarefulRun> {
   const usage = noUsage();
@@ -100,11 +100,12 @@ export async function runCarefulAgent(client: Anthropic, input: CloseInput, mode
     const r = await runCloseAgent(client, { ...input, request: split.task }, model, effort, { system: use.agent, schema: CarefulAnswer, extra: rulesText(rules), speed });
     addUsage(usage, r.usage);
     const a = CarefulAnswer.safeParse(r.output);
+    const base = { ...r, split, usage };
     // Only someone who expressed a wish needs telling what became of it.
-    if (!a.success || !split.wish) return { output: r.output, split, usage, toolCalls: r.toolCalls };
+    if (!a.success || !split.wish) return base;
     const reply = await writeReply(client, input.request, a.data, model, speed);
     addUsage(usage, reply.usage);
-    return { output: r.output, split, reply: reply.text, usage, toolCalls: r.toolCalls };
+    return { ...base, reply: reply.text };
   } catch (e) {
     if (e instanceof RunFailed) { addUsage(usage, e.usage); throw new RunFailed(e.reason, usage); }
     throw new RunFailed(e, usage);

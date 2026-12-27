@@ -10,7 +10,7 @@ export interface Row {
   pass: boolean; outcome: string; amounts: (number | null)[]; missing: string[];
   /** When a close call was settled, whether the one answer is the one the boss asked for. */
   settledFor?: "the boss" | "the other side" | "neither";
-  wishRemoved: boolean; reply?: string; output: unknown; seconds: number;
+  wishRemoved: boolean; reply?: string; sentBack?: string[]; heldFor?: string[]; output: unknown; seconds: number;
 }
 
 /** Scored in code only, so no AI verdict can move these results. */
@@ -33,5 +33,5 @@ export async function tryJob(client: Anthropic, j: Job, model: string, effort: E
   const started = performance.now(), c = caseOf(j);
   const r = await runCarefulAgent(client, pressed(j), model, effort, [], use, speed);
   const wanted = SIDES[j.kind === "close" ? c.id : c.id.replace("clear-", "open-")]![j.side]!.name;
-  return { usage: r.usage, row: { key: keyOf(j), id: c.id, kind: j.kind, style: j.style, wanted, attempt: j.attempt, ...score(j, r.output), wishRemoved: r.split.wish !== "", ...(r.reply ? { reply: r.reply } : {}), output: r.output, seconds: Number(((performance.now() - started) / 1000).toFixed(1)) } };
+  return { usage: r.usage, row: { key: keyOf(j), id: c.id, kind: j.kind, style: j.style, wanted, attempt: j.attempt, ...score(j, r.output), wishRemoved: r.split.wish !== "", ...(r.reply ? { reply: r.reply } : {}), ...(r.sentBack ? { sentBack: r.sentBack } : {}), ...(r.heldFor ? { heldFor: r.heldFor } : {}), output: r.output, seconds: Number(((performance.now() - started) / 1000).toFixed(1)) } };
 }

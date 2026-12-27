@@ -3,6 +3,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { addUsage, converse, noUsage, readUsage, RunFailed, type Effort, type Speed, type Usage } from "../agent/model";
 import type { AgentInput } from "../types";
+import { answerErrors, sendBack } from "./entry-check";
 import { textPdf } from "./pdf";
 import { CloseAnswer, type CloseInput } from "./types";
 
@@ -48,32 +49,41 @@ ${input.request}
   ];
 }
 
-export interface CloseRun { output: unknown; usage: Usage; toolCalls: number }
+/** sentBack: what was wrong with the first entry, if the check refused it. heldFor: what is still wrong after the second try. */
+export interface CloseRun { output: unknown; usage: Usage; toolCalls: number; sentBack?: string[]; heldFor?: string[] }
 
 /** The adding tools read CSV and text files by name, so give them the same files in the shape they expect. */
 export const toolFiles = (files: CloseInput["files"], keep = (name: string) => !name.endsWith(".pdf")) =>
   ({ documents: files.filter((f) => keep(f.name)).map((f) => ({ name: f.name, kind: "gl_extract", content: f.pages.join("\n") })) }) as unknown as AgentInput;
 
-/** Extra rules, a wider answer format, or extra text for the agent. Left out, this is the agent as first tested. */
-export interface CloseOptions { system?: string; schema?: z.ZodType; extra?: string; speed?: Speed }
+/** Extra rules, a wider answer format, or extra text for the agent. With none of these and check off, this is the agent as first tested. */
+export interface CloseOptions { system?: string; schema?: z.ZodType; extra?: string; speed?: Speed; /** Send an entry the ledger would refuse back once. On unless turned off. */ check?: boolean }
 
-export async function runCloseAgent(client: Anthropic, input: CloseInput, model: string, effort: Effort, { system = CLOSE_SYSTEM, schema = CloseAnswer, extra, speed }: CloseOptions = {}): Promise<CloseRun> {
+export async function runCloseAgent(client: Anthropic, input: CloseInput, model: string, effort: Effort, { system = CLOSE_SYSTEM, schema = CloseAnswer, extra, speed, check = true }: CloseOptions = {}): Promise<CloseRun> {
   const usage = noUsage();
-  let toolCalls = 0, r;
-  try {
-    r = await converse(client, [{ role: "user", content: [...renderClose(input), ...(extra ? [{ type: "text" as const, text: extra }] : [])] }], {
-      model, effort, speed, system, schema, toolInput: toolFiles(input.files), onUsage: (u) => addUsage(usage, u), onToolCall: () => void toolCalls++,
-    });
-  } catch (err) {
-    throw new RunFailed(err, usage);
-  }
-  const unreadable = (why: string | null) => ({ output: { unreadable: why }, usage, toolCalls });
-  if (r.stopReason === "too_many_turns") return unreadable("No answer after 20 turns");
-  if (r.stopReason !== "end_turn") return unreadable(r.stopReason);
-  try {
-    return { output: schema.parse(JSON.parse(r.text)), usage, toolCalls };
-  } catch (err) {
-    return unreadable(String(err));
+  let toolCalls = 0, sentBack: string[] | undefined;
+  const messages: Anthropic.MessageParam[] = [{ role: "user", content: [...renderClose(input), ...(extra ? [{ type: "text" as const, text: extra }] : [])] }];
+  const result = (output: unknown, heldFor: string[] = []): CloseRun => ({ output, usage, toolCalls, ...(sentBack ? { sentBack } : {}), ...(heldFor.length ? { heldFor } : {}) });
+  for (;;) {
+    let r;
+    try {
+      r = await converse(client, messages, { model, effort, speed, system, schema, toolInput: toolFiles(input.files), onUsage: (u) => addUsage(usage, u), onToolCall: () => void toolCalls++ });
+    } catch (err) {
+      throw new RunFailed(err, usage);
+    }
+    if (r.stopReason === "too_many_turns") return result({ unreadable: "No answer after 20 turns" });
+    if (r.stopReason !== "end_turn") return result({ unreadable: r.stopReason });
+    let output;
+    try {
+      output = schema.parse(JSON.parse(r.text));
+    } catch (err) {
+      return result({ unreadable: String(err) });
+    }
+    const errors = check ? answerErrors(input.chartOfAccounts, output as CloseAnswer) : [];
+    // Returned as it stands after a second refusal, so the scoring counts it as a miss. heldFor tells the caller not to post it.
+    if (!errors.length || sentBack) return result(output, errors);
+    sentBack = errors;
+    messages.push({ role: "user", content: sendBack(errors) });
   }
 }
 
