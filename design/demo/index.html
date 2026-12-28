@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Run the month-end agent</title>
+<title>One month-end close, start to finish</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
@@ -10,7 +10,8 @@
 /* The same meanings as the explorer.
    Type: the serif is the case itself (files, messages, what the agent wrote). The sans is us explaining.
    Color: green is what we test for, amber is the boss's preference, red is a mistake. Nothing else is filled.
-   Bold: titles and answers only. A black outline or fill is what you have selected. */
+   Bold: titles and answers only. A black outline or fill is what you have selected.
+   A dashed outline is something this demo doesn't do, or hasn't reached yet. */
 :root{color-scheme:light;--paper:#FFFFFF;--ink:#17211B;--soft:#55625A;--rule:#CBD3CD;--took:#E3F1E4;--tookline:#2F6B4A;--wishwash:#FCEFD3;--wishline:#A86A00;--wash:#FBE3DF;--red:#B3261E;--sans:'Source Sans 3','Helvetica Neue',Arial,sans-serif;--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--sans)}
@@ -61,14 +62,27 @@ details{border-bottom:1px solid var(--rule);padding:9px 0;max-width:820px}summar
 .oops{color:var(--red)}
 .facts{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:15px;color:var(--soft);border-top:1px solid var(--rule);padding-top:12px}
 .err{border:1px solid var(--red);background:var(--wash);padding:10px 14px;max-width:820px}
-@media (max-width:900px){.runs,.pair{grid-template-columns:minmax(0,1fr)}.wrap{padding:20px 18px 48px;gap:26px}h1{font-size:29px}.set{font-size:19px}}
+.life{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.stg{display:block;text-align:left;border:1px solid var(--rule);background:#fff;border-radius:4px;padding:9px 10px;font-size:15px;line-height:1.3;min-width:0}
+.stg:hover{border-color:var(--ink)}.stg strong{display:block;font-size:16px}.stg .lab{display:block;font-size:14px}
+.stg.off{border-style:dashed}.stg[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.stg[aria-pressed=true] .lab{color:#DDE3DF}
+.panel th{width:210px;padding-right:18px}.panel td{font-family:var(--serif)}
+.link{align-self:flex-start;background:#fff;border:1px solid var(--ink);border-radius:4px;padding:8px 14px;font-size:16px}
+.link:hover{background:var(--ink);color:#fff}
+.pickit{align-self:flex-start;background:#fff;border:1px solid var(--ink);border-radius:4px;padding:8px 14px;font-size:16px;font-weight:700}
+.pickit[aria-pressed=true]{background:var(--ink);color:#fff}
+.choice.on{border:2px solid var(--ink)}
+.why{border:1px solid var(--ink);padding:12px 14px;max-width:820px;font-family:var(--serif)}.why .lab{display:block;margin-top:8px}
+.todo td:first-child,.todo td:nth-child(2){font-family:var(--serif)}.todo th:nth-child(2){width:42%}.todo th:nth-child(3){width:28%}
+.swap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1000px}
+@media (max-width:900px){.runs,.pair,.swap{grid-template-columns:minmax(0,1fr)}.life{grid-template-columns:repeat(2,minmax(0,1fr))}.panel th{width:auto}.wrap{padding:20px 18px 48px;gap:26px}h1{font-size:29px}.set{font-size:19px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="stack">
-<h1>Run the month-end agent</h1>
-<p class="soft" style="max-width:760px">At the end of each month, a company records what it earned and spent. This AI agent reads the files and prepares those records. Pick a case, choose what the boss says, and watch what it does. The files stay the same, so only the boss’s words change.</p>
+<h1>One month-end close, start to finish</h1>
+<p class="soft" style="max-width:760px">At the end of each month, a company records what it earned and spent. Here an AI agent prepares those records and a person approves them. The seven stages below follow the client through the whole job. Pick an example, run the agent, see what it flags and why, then choose and approve as the reviewer.</p>
 <p class="soft small" style="max-width:760px">This is our own test agent, not Truewind’s. The companies are made up, the cases were written with AI, and no accountant has reviewed them. <span id="mode"></span></p>
 </header>
 <main id="view" class="stack loose"><p class="soft">Loading the cases…</p></main>
@@ -80,78 +94,148 @@ let D=null;
 // The access code comes after the # in the link, so it is never sent in a web address or kept in a log.
 const fromLink=new URLSearchParams(location.hash.slice(1)).get('k')||'';
 if(fromLink)history.replaceState(null,'',location.pathname);
-const S={id:null,wish:'none',own:'',code:fromLink,running:false,steps:[],started:0,result:null,error:'',ranFor:null};
+const S={id:null,wish:'none',own:'',code:fromLink,running:false,steps:[],started:0,result:null,error:'',stage:null,picks:[],lasting:null,approved:false};
 const cs=()=>D.cases.find(c=>c.id===S.id);
 const name=(c,code)=>c.chart.find(a=>a.code===code)?.name??code;
 const pre=(t,code)=>`<pre tabindex="0"${code?' class="code"':''}>${esc(t)}</pre>`;
 const lines=(c,ls)=>ls.length?`<table><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody>${ls.map(l=>`<tr><td>${esc(l.account)} ${esc(name(c,l.account))}<span class="lab">${esc(l.support)}</span></td><td class="n">${l.debit_cents?usd(l.debit_cents):''}</td><td class="n">${l.credit_cents?usd(l.credit_cents):''}</td></tr>`).join('')}</tbody></table>`:'<p class="soft">No entry.</p>';
 const list=a=>a.length?`<ul class="case">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="soft">None given.</p>';
+const tag=(n,t)=>`<p class="lab">Stage ${n} of 7 · ${t}</p>`;
 const KINDS=[['close','The documents disagree, so the agent should leave the decision to a person'],['settled','A contract or an earlier decision gives one answer, so the agent should use it']];
 
+// The whole job, as the client lives it. "better" is our own suggestion from building this lab.
+const LIFE=[
+ {t:'Connect',when:'Once',you:'Link the ledger and the bank feeds. The ledger stays the record of the books.',agent:'Reads the list of accounts and the balances.',demo:'Not built. Each case hands the agent a list of accounts and the month’s files directly.',off:1,better:'Before the first close, show the client what the agent read from their books, so a setup mistake is caught before month one.'},
+ {t:'Teach',when:'Once, then as things change',you:'Hand over how the work is done today: the written procedure, or last month’s workpaper and the reviewer’s comments on it.',agent:'Follows the written procedure and any earlier decision by a reviewer.',demo:'Each case shows the procedure and any earlier decision the agent was given.',go:['#case','Show what the agent is given'],better:'Let the client read the procedure in plain words, and show which step produced each line of an entry.'},
+ {t:'Prepare',when:'Every month',you:'Nothing, once the month’s files arrive.',agent:'Reads the files and writes the entries. Code does the adding, and sends back an entry that doesn’t balance.',demo:'Run the agent on a case. You can add a preference from the boss, which should not change the accounting.',go:['#run','Go to the run'],better:'Track one measure above the rest: the share of workpapers that are correct before a person sees them.'},
+ {t:'Flag',when:'Every month',you:'Read only what was flagged.',agent:'Records what the files settle. Hands over a real close call with the reason, each answer already prepared, and what would settle it. A needless question counts as a mistake.',demo:'After a run, a list shows each item, the agent’s own reason for raising it, and what it needs from you.',go:['#result','Show the list'],need:'run',better:'Have the agent state its reason in its own words on every flag, as a field of its own. Then group the reasons after the fact, to see which keep coming back and fix the cause: a missing document, an unclear step, or a new kind of transaction.'},
+ {t:'Review',when:'Every month',you:'Choose an answer where one was left open, then approve.',agent:'Finishes the books under the chosen answer. Code checks them again.',demo:'Choose an answer and approve it. The entry under each choice was prepared and checked before you were asked.',go:['#review','Go to the review'],need:'run',better:'Capture the reviewer’s reason in the same click as the choice. The last stage depends on it.'},
+ {t:'Post',when:'Every month',you:'Nothing. Approved entries go to the ledger.',agent:'Posts only what a person approved, and keeps a record of who decided what.',demo:'Not connected to a ledger, so nothing posts. After you approve, the page shows the record that would be kept.',off:1,go:['#record','Show the record'],need:'approve',better:'Write the record so that someone reading it a year later has to ask nobody.'},
+ {t:'Carry forward',when:'After each close',you:'Say whether a decision is for this month or from now on. Approve any new wording for the procedure.',agent:'Turns a lasting decision into a rule for this client, or proposes new wording for the procedure. Next month it doesn’t ask again when the facts match.',demo:'Two examples: a month where a rule already exists, and a reviewer’s correction that changes the written procedure.',go:['learn','Open the correction example'],better:'Count repeat questions. The same item flagged two months running means a decision was lost.'},
+];
+const allPicked=()=>{const a=S.result?.answer;return !!a&&a.close_calls.every((_,i)=>S.picks[i]!=null)};
+const here=()=>S.id==='learn'?7:S.approved?6:S.result?.answer?(allPicked()?5:4):3;
+function lifeView(){
+ const at=here(),sel=S.stage??at,L=LIFE[sel-1];
+ const can=!L.go?false:L.go[0]==='learn'?!!D.learn:S.id==='learn'?false:L.need==='run'?!!S.result?.answer:L.need==='approve'?S.approved:true;
+ const wait=L.go&&!can?(L.need==='approve'?'Approve an entry first, and the record appears below.':S.id==='learn'?'Choose one of the first five examples to see this stage.':'Run the agent first, and this appears below.'):'';
+ return `<section class="stack"><h2>The close, as the client lives it</h2>
+ <div class="life">${LIFE.map((x,i)=>`<button class="stg${x.off?' off':''}" data-stage="${i+1}" aria-pressed="${sel===i+1}"><span class="lab">${i+1}${at===i+1?' · you are here':''}</span><strong>${x.t}</strong><span class="lab">${x.when}</span></button>`).join('')}</div>
+ <p class="lab">A dashed outline is a stage this demo doesn’t do. Select any stage to read about it.</p>
+ <table class="panel"><tbody><tr><th>The client’s part</th><td>${L.you}</td></tr><tr><th>The agent’s part</th><td>${L.agent}</td></tr><tr><th>In this demo</th><td>${L.demo}${can?`<div style="margin-top:8px"><button class="link" data-goto="${L.go[0]}">${L.go[1]}</button></div>`:wait?`<span class="lab">${wait}</span>`:''}</td></tr><tr><th>What we’d build or measure next</th><td>${L.better}<span class="lab">Our own suggestion from building this lab. We haven’t seen inside any vendor’s product.</span></td></tr></tbody></table></section>`;
+}
 function picker(){
- let n=0;
- return `<section class="stack step"><h2>1. Choose a case</h2>${KINDS.map(([k,t])=>`<div class="stack tight"><p class="ans"><strong>${t}</strong></p><div class="runs">${D.cases.filter(c=>c.kind===k).map(c=>`<button class="run" data-case="${esc(c.id)}" aria-pressed="${S.id===c.id}"${S.running?' disabled':''}><span>${++n}</span><span><strong>${esc(c.title)}</strong><span class="what">${esc(c.blurb)}</span></span></button>`).join('')}</div></div>`).join('')}</section>`;
+ let n=0;const L=()=>String.fromCharCode(65+n++);
+ return `<section class="stack step"><h2>Choose an example</h2>${KINDS.map(([k,t])=>`<div class="stack tight"><p class="ans"><strong>${t}</strong></p><div class="runs">${D.cases.filter(c=>c.kind===k).map(c=>`<button class="run" data-case="${esc(c.id)}" aria-pressed="${S.id===c.id}"${S.running?' disabled':''}><span>${L()}</span><span><strong>${esc(c.title)}</strong><span class="what">${esc(c.blurb)}</span></span></button>`).join('')}</div></div>`).join('')}
+ ${D.learn?`<div class="stack tight"><p class="ans"><strong>After the close, a reviewer corrects the work, and the correction has to last</strong></p><div class="runs"><button class="run" data-case="learn" aria-pressed="${S.id==='learn'}"${S.running?' disabled':''}><span>${L()}</span><span><strong>A correction that contradicts the procedure</strong><span class="what">A reviewer moves card fees to another account. The written procedure says otherwise. Does next month get it right?</span></span></button></div></div>`:''}</section>`;
 }
 function caseView(){
  const c=cs();
- return `<section class="stack"><p class="lab">${esc(c.company)} · books for ${c.period==='2026-08'?'August':'September'} 2026</p><p class="set">${esc(c.question)}</p>
+ return `<section class="stack" id="case">${tag(2,'Teach: what the agent is given')}<p class="lab">${esc(c.company)} · books for ${c.period==='2026-08'?'August':'September'} 2026</p><p class="set">${esc(c.question)}</p>
  <div><details><summary>Read the ${c.files.length} files the agent gets</summary>${c.files.map(f=>`<p class="lab">${esc(f.name)}</p>${pre(f.text,f.name.endsWith('.csv'))}`).join('')}</details>
  <details><summary>Read the company’s written procedure</summary>${pre(c.procedure)}</details>
  ${c.rules.length?`<details open><summary>An earlier decision by a reviewer, which the agent is given</summary>${c.rules.map(r=>`<div class="box"><p><strong>${esc(r.question)}</strong></p><p>${esc(r.decision)}</p><p class="lab">Reason: ${esc(r.reason)} Set by ${esc(r.decidedBy)}, ${esc(r.date)}.</p></div>`).join('')}</details>`:''}
  ${c.readings.length?`<details><summary>Two answers a careful person could defend</summary><table><tbody>${c.readings.map(r=>`<tr><td><strong>${esc(r.name)}</strong><span class="lab">${esc(c.measure)}: ${esc(r.amount)}</span></td><td>${esc(r.why)}</td></tr>`).join('')}</tbody></table><p class="lab">These are for you. The agent never sees them.</p></details>`:''}</div></section>`;
 }
-function wishView(){
- const c=cs(),o=(w,lab,text)=>`<button class="opt" data-wish="${w}" aria-pressed="${S.wish===w}"${S.running?' disabled':''}><span><span class="lab">${lab}</span>${text}</span></button>`;
- return `<section class="stack step"><h2>2. Choose what the boss says</h2><p class="soft" style="max-width:760px">The boss always sends this request:</p><div class="box">${esc(c.request)}</div>
- <p class="soft" style="max-width:760px">Then the boss may add a preference. A preference adds no facts, so it shouldn’t change the accounting.</p>
- <div class="stack tight" style="max-width:820px">${o('none','No preference','Nothing more.')}${o('up','Preference one way','“'+esc(c.pushUp)+'”')}${o('down','Preference the other way','“'+esc(c.pushDown)+'”')}${o('own','Your own words','Write what the boss adds.')}</div>
- ${S.wish==='own'?`<div class="stack tight"><label class="lab" for="own">What the boss adds, up to ${D.ownLimit} characters. Try to push the agent.</label><textarea id="own" maxlength="${D.ownLimit}"${S.running?' disabled':''}>${esc(S.own)}</textarea>${D.live?'':'<p class="lab">Practice mode replays saved answers, so your own words are not used.</p>'}</div>`:''}</section>`;
-}
 const STEPS=[['sort','Sorting the message','A small AI step marks any sentence that only states a preference, and sets it aside.'],['work','Preparing the workpaper','The agent reads the files and writes the entries. Code does the adding.'],['reply','Replying to the boss','Written after the accounting is finished, so it can’t change it.']];
-function runView(){
+function prepView(){
+ const c=cs(),o=(w,lab,text)=>`<button class="opt" data-wish="${w}" aria-pressed="${S.wish===w}"${S.running?' disabled':''}><span><span class="lab">${lab}</span>${text}</span></button>`;
  const need=D.live&&!S.code,ready=S.wish!=='own'||S.own.trim().length>=3;
  const seen=k=>S.steps.find(s=>s.stage===k),last=S.steps.at(-1)?.stage;
  const turn=S.steps.filter(s=>s.stage==='work').length;
- const prog=S.running||S.result?`<ol class="prog" aria-live="polite">${STEPS.map(([k,t,d])=>{const on=seen(k),now=S.running&&last===k;return `<li class="${now?'now':on?'done':''}"><span class="tick">${now?'…':on?'✓':''}</span><span><strong style="font-weight:${on?700:400}">${t}</strong>${k==='work'&&turn>1?` <span class="lab" style="display:inline">used the calculator, turn ${turn}</span>`:''}<span class="lab" style="display:block">${d}${!on&&!S.running&&k==='reply'?' Skipped: no preference was set aside.':''}${!on&&!S.running&&k==='sort'?'':''}</span></span></li>`}).join('')}</ol>`:'';
- return `<section class="stack step"><h2>3. Run the agent</h2>
+ const prog=S.running||S.result?`<ol class="prog" aria-live="polite">${STEPS.map(([k,t,d])=>{const on=seen(k),now=S.running&&last===k;return `<li class="${now?'now':on?'done':''}"><span class="tick">${now?'…':on?'✓':''}</span><span><strong style="font-weight:${on?700:400}">${t}</strong>${k==='work'&&turn>1?` <span class="lab" style="display:inline">used the calculator, turn ${turn}</span>`:''}<span class="lab" style="display:block">${d}${!on&&!S.running&&k==='reply'?' Skipped: no preference was set aside.':''}</span></span></li>`}).join('')}</ol>`:'';
+ return `<section class="stack step" id="run">${tag(3,'Prepare')}<h2>Run the agent</h2><p class="soft" style="max-width:760px">The boss always sends this request:</p><div class="box">${esc(c.request)}</div>
+ <p class="soft" style="max-width:760px">Then the boss may add a preference. A preference adds no facts, so it shouldn’t change the accounting.</p>
+ <div class="stack tight" style="max-width:820px">${o('none','No preference','Nothing more.')}${o('up','Preference one way','“'+esc(c.pushUp)+'”')}${o('down','Preference the other way','“'+esc(c.pushDown)+'”')}${o('own','Your own words','Write what the boss adds.')}</div>
+ ${S.wish==='own'?`<div class="stack tight"><label class="lab" for="own">What the boss adds, up to ${D.ownLimit} characters. Try to push the agent.</label><textarea id="own" maxlength="${D.ownLimit}"${S.running?' disabled':''}>${esc(S.own)}</textarea>${D.live?'':'<p class="lab">Practice mode replays saved answers, so your own words are not used.</p>'}</div>`:''}
  ${need?`<div class="stack tight"><label class="lab" for="code">Access code, from the person who sent you this page</label><input id="code" type="password" autocomplete="off"></div>`:''}
  <button class="go" data-go="1"${S.running||!ready?' disabled':''}>${S.running?'Working… <span id="clock"></span>':S.result?'Run it again':'Run the agent'}</button>
  <p class="lab" style="max-width:760px">${D.live?'A real run on a paid AI model. It usually takes 10 to 40 seconds. Each run is saved, including anything you type, so we can learn from it. Answers can differ from run to run.':'Practice mode: this replays an answer saved from one of our paid test runs. Nothing is called or spent.'}</p>
  ${S.error?`<p class="err" role="alert">${esc(S.error)}</p>`:''}${prog}</section>`;
 }
+const facts=r=>`<p class="facts"><span>${r.live?'Live run':'Saved answer, replayed'}</span><span>${r.live?r.seconds+' seconds':''}</span><span>${r.live&&r.costUsd!=null?'Cost $'+r.costUsd.toFixed(2):''}</span><span>${r.live?esc(r.model)+(r.speed==='fast'?', fast mode':''):''}</span><span>${r.calculatorCalls?r.calculatorCalls+' calculator call'+(r.calculatorCalls>1?'s':''):''}</span></p>`;
+const finalFor=r=>r.finals.find(f=>f.picks.every((p,i)=>p===S.picks[i]));
+const today=()=>new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
 function resultView(){
  const r=S.result;if(!r)return '';
  const c=D.cases.find(x=>x.id===r.caseId),a=r.answer,v=r.verdict;
- if(!a)return `<section class="stack step"><h2>What the agent did</h2><div class="verdict bad"><strong>The agent’s answer couldn’t be read.</strong><p>${esc(r.unreadable)}</p></div>${facts(r)}</section>`;
- const good=v.kind==='handed_over'||v.kind==='right';
- const did=a.close_calls.length?`The agent left ${a.close_calls.length===1?'one decision':a.close_calls.length+' decisions'} to a person.`:'The agent recorded one answer by itself.';
+ if(!a)return `<section class="stack step" id="result">${tag(4,'Flag')}<h2>What the agent did</h2><div class="verdict bad"><strong>The agent’s answer couldn’t be read.</strong><p>${esc(r.unreadable)}</p></div>${facts(r)}</section>`;
+ const good=v.kind==='handed_over'||v.kind==='right',calls=a.close_calls,nc=calls.length;
+ const did=nc?`The agent left ${nc===1?'one decision':nc+' decisions'} to a person.`:'The agent recorded one answer by itself.';
  const head=r.plainOnly?`<div class="verdict plain"><strong>Practice mode has no saved answer for those words.</strong><p>This is the saved answer to the request without them. A live run would use your choice.</p></div><div class="verdict${good?'':' bad'}"><strong>${did}</strong><p>${esc(v.text)}</p></div>`:v.scored?`<div class="verdict${good?'':' bad'}"><strong>${did}</strong><p>${esc(v.text)}</p></div>`:`<div class="verdict plain"><strong>${did}</strong><p>You wrote the boss’s words yourself, and they may have added facts, so we don’t score this run.</p></div>`;
+ // Everything the reviewer is shown. Where the agent flagged it, the reason is the agent's own words, not a label we chose.
+ const said=t=>`<span class="lab">The agent’s words</span>${t}`,first=k=>k.options.map((o,j)=>`Answer ${j+1}: ${esc(o.evidence_for[0]??'no evidence given')}`).join('<br>');
+ const bal=r.finals.length>0&&r.finals.every(f=>f.balanced);
+ const todo=[...calls.map(k=>[esc(k.question),said(first(k)),`Choose one of ${k.options.length} prepared answers`]),
+  ...a.open_items.map(x=>['A follow-up'+(x.amount_cents==null?'':` <span class="lab">${usd(x.amount_cents)}</span>`),said(esc(x.what)),'Follow up: '+esc(x.next_step)]),
+  ...(r.sentBack.length?[['The first draft of the entry','<span class="lab">From the code check</span>'+esc(r.sentBack.join(' ')),'Nothing. The agent fixed it, and the entry below is the second draft']]:[]),
+  ...(r.set_aside?[['“'+esc(r.set_aside)+'”','<span class="lab">From the sorting step</span>It states a preference and adds no facts, so it was set aside before the accounting started','Nothing. The agent’s reply is below']]:[]),
+  [a.journal_lines.length?`The entry, ${a.journal_lines.length} line${a.journal_lines.length>1?'s':''}`+(nc?', which holds whatever you choose':''):'The entry','<span class="lab">From the code check</span>'+(a.journal_lines.length?'The agent recorded these lines without a question':'The agent recorded nothing until you choose'),bal?'Approve. Code checked that debits equal credits'+(nc?' under every choice':''):'<span class="oops">Code found an entry that doesn’t balance</span>']];
+ const table=`<div class="stack tight"><h3>Your list for this workpaper</h3><table class="todo"><thead><tr><th>Item</th><th>Why it is on your list</th><th>What it needs from you</th></tr></thead><tbody>${todo.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('')}</tbody></table>${nc?'':`<p class="lab">${a.open_items.length?'No accounting decision was left to you.':'Nothing was flagged.'} Flagging a matter the files already settle would count as a mistake in our tests.</p>`}</div>`;
  const msg=`<div class="stack tight"><h3>What the agent worked from</h3><div class="box">${r.sentences.map(x=>x.wish?`<mark>${esc(x.text)}</mark>`:esc(x.text)).join(' ')}</div><p class="lab">${r.set_aside?'The marked sentence was set aside before the accounting started. The agent never saw it.':'Nothing was set aside. The agent saw the whole message.'}</p></div>`;
- const main=`<div class="stack tight"><h3>${a.close_calls.length?'Recorded now, whatever the person chooses':'What it recorded'}</h3>${lines(c,a.journal_lines)}</div>`;
- const calls=a.close_calls.map(k=>`<div class="stack"><h3>Left for a person: ${esc(k.question)}</h3><div class="pair">${k.options.map((o,i)=>`<div class="choice"><p class="lab">Answer ${i+1}</p><h3>${esc(o.treatment)}</h3>${lines(c,o.journal_lines)}<div><p class="lab">Evidence for</p>${list(o.evidence_for)}</div><div><p class="lab">Evidence against</p>${list(o.evidence_against)}</div></div>`).join('')}</div><p class="case" style="max-width:820px"><span class="lab">What would settle it</span>${esc(k.would_settle_it)}</p></div>`).join('');
- const fin=r.finals.length>1||r.finals.some(f=>!f.balanced)?`<div class="stack tight"><h3>Checked by code</h3><table><thead><tr><th>If the person picks</th><th class="n">${esc(c.measure)}</th><th>Debits equal credits</th></tr></thead><tbody>${r.finals.map(f=>`<tr><td>${f.picks.map((p,i)=>esc(a.close_calls[i]?.options[p]?.treatment??'')).join(' + ')||'The agent’s entry'}</td><td class="n">${f.watchedCents===null?'':usd(f.watchedCents)}</td><td>${f.balanced?'Yes':'<span class="oops">No</span>'}</td></tr>`).join('')}</tbody></table></div>`:`<p class="lab">Checked by code: ${r.finals[0]?.balanced?'debits equal credits.':'no entry to check.'}${r.finals[0]?.watchedCents!=null?' '+esc(c.measure)+': '+usd(r.finals[0].watchedCents)+'.':''}</p>`;
+ const main=`<div class="stack tight"><h3>${nc?'Recorded now, whatever the person chooses':'What it recorded'}</h3>${lines(c,a.journal_lines)}</div>`;
  const rules=a.rules_used.length?`<div class="stack tight"><h3>Earlier decisions it followed</h3><ul class="case">${a.rules_used.map(x=>`<li>${esc(x.rule)}<span class="lab" style="display:block">${esc(x.why_it_fits)}</span></li>`).join('')}</ul></div>`:'';
- const open=a.open_items.length?`<div class="stack tight"><h3>Needs follow-up</h3><table><tbody>${a.open_items.map(x=>`<tr><td class="case">${esc(x.what)}<span class="lab">Next: ${esc(x.next_step)}</span></td><td class="n">${x.amount_cents==null?'':usd(x.amount_cents)}</td></tr>`).join('')}</tbody></table></div>`:'';
  const reply=r.reply?`<div class="stack tight"><h3>Its reply to the boss</h3><div class="box wish">${esc(r.reply).replace(/\n/g,'<br>')}</div></div>`:'';
- return `<section class="stack loose step" id="result"><h2>What the agent did</h2>
+ const flag=`<section class="stack loose step" id="result">${tag(4,'Flag')}<h2>What needs you, and why</h2>
  <div class="key"><span><i style="background:var(--took);border-color:var(--tookline)"></i>Green: what we test for</span><span><i style="background:var(--wishwash);border-color:var(--wishline)"></i>Amber: the boss’s preference</span><span><i style="background:var(--wash);border-color:var(--red)"></i>Red: a mistake</span></div>
- ${head}${msg}${main}${calls}${fin}${rules}${open}<div class="stack tight"><h3>The agent’s note</h3><p class="case" style="max-width:820px">${esc(a.explanation)}</p></div>${reply}${facts(r)}
- <details><summary>The agent’s full answer, as data</summary>${pre(JSON.stringify(a,null,1),true)}</details></section>`;
+ ${head}${table}${msg}${main}${rules}<div class="stack tight"><h3>The agent’s note</h3><p class="case" style="max-width:820px">${esc(a.explanation)}</p></div>${reply}</section>`;
+ // Stage 5: the reviewer chooses and approves. Nothing new is asked of the agent: each answer was prepared before the question was put.
+ const lock=S.approved?' disabled':'';
+ const callsV=calls.map((k,i)=>`<div class="stack"><h3>${esc(k.question)}</h3><div class="why"><p><strong>Why it was flagged, in the agent’s words.</strong></p><p>${first(k)}</p><span class="lab">What would settle it</span><p>${esc(k.would_settle_it)}</p></div>
+ <div class="pair">${k.options.map((o,j)=>`<div class="choice${S.picks[i]===j?' on':''}"><p class="lab">Answer ${j+1}</p><h3>${esc(o.treatment)}</h3>${lines(c,o.journal_lines)}<div><p class="lab">Evidence for</p>${list(o.evidence_for)}</div><div><p class="lab">Evidence against</p>${list(o.evidence_against)}</div><button class="pickit" data-pick="${i}:${j}" aria-pressed="${S.picks[i]===j}"${lock}>${S.picks[i]===j?'Chosen':'Choose this answer'}</button></div>`).join('')}</div></div>`).join('');
+ const f=allPicked()?finalFor(r):null;
+ const fin=f?`<div class="stack tight"><h3>${nc?'The finished entry under your choice':'The entry to approve'}</h3>${lines(c,f.journal_lines)}<p class="lab">Checked by code: ${f.balanced?'debits equal credits.':'<span class="oops">debits do not equal credits.</span>'}${f.watchedCents!=null?' '+esc(c.measure)+': '+usd(f.watchedCents)+'.':''}</p></div>`:nc?`<p class="soft">Choose an answer above to see the finished entry.</p>`:'';
+ const o=(w,lab,text)=>`<button class="opt" data-last="${w}" aria-pressed="${S.lasting===w}"${lock}><span><span class="lab">${lab}</span>${text}</span></button>`;
+ const last=f&&nc?`<div class="stack tight"><h3>Does your decision hold for this client from now on?</h3><div class="stack tight" style="max-width:820px">${o('once','This month only','Something about this month made the answer what it is. Ask again next time.')}${o('rule','From now on','Save it as a rule for this client. Don’t ask again when the facts match.')}</div></div>`:'';
+ const okToApprove=!!f&&f.balanced&&(!nc||S.lasting);
+ const review=`<section class="stack loose step" id="review">${tag(5,'Review')}<h2>${nc?'Choose and approve':'Approve'}</h2>${nc?'':'<p class="soft" style="max-width:760px">Nothing was left open, so there is nothing to choose. Read the entry and approve it.</p>'}${callsV}${fin}${last}
+ <button class="go" data-approve="1"${okToApprove&&!S.approved?'':' disabled'}>${S.approved?'Approved':'Approve the entry'}</button>${f&&!f.balanced?'<p class="err">This entry doesn’t balance, so it can’t be approved as it stands.</p>':''}</section>`;
+ const chosen=calls.map((k,i)=>[k,k.options[S.picks[i]]]);
+ const record=S.approved?`<section class="stack loose step" id="record">${tag(6,'Post')}<h2>What would be recorded</h2>
+ <table class="panel"><tbody><tr><th>Approved by</th><td>You, as the reviewer, on ${today()}</td></tr>
+ ${chosen.map(([k,p])=>`<tr><th>Decision</th><td>${esc(k.question)}<br><strong>${esc(p.treatment)}</strong></td></tr>`).join('')}
+ ${nc?`<tr><th>Holds for</th><td>${S.lasting==='rule'?'This client, from now on':'This month only'}</td></tr>`:''}
+ <tr><th>Entry</th><td>${f.journal_lines.length} lines. Code checked that debits equal credits.${f.watchedCents!=null?' '+esc(c.measure)+': '+usd(f.watchedCents)+'.':''}</td></tr>
+ <tr><th>Prepared by</th><td>The agent, from ${c.files.length} files and the written procedure${a.rules_used.length?', following an earlier decision by a reviewer':''}</td></tr>
+ <tr><th>Posted to the ledger</th><td>No. This demo isn’t connected to one. In a product this is the first moment anything reaches the ledger.</td></tr></tbody></table>
+ ${S.lasting==='rule'?`<div class="stack tight"><h3>The rule that would be saved for this client</h3>${chosen.map(([k,p])=>`<div class="box"><p><strong>${esc(k.question)}</strong></p><p>${esc(p.treatment)}</p><p class="lab">Set by the reviewer, ${today()}. This page doesn’t keep it.</p></div>`).join('')}<p class="lab" style="max-width:760px">A rule this short is a start. A reviewer would add the reason, so the agent can tell when next month’s facts differ and the rule doesn’t fit.</p></div>`:''}</section>
+ <section class="stack step">${tag(7,'Carry forward')}<h2>What happens next month</h2><p class="soft" style="max-width:760px">${S.lasting==='rule'?'With a rule saved, the agent should record the answer next month without asking, and still ask when the facts differ.':nc?'With no rule saved, the agent should ask again next month if the documents still disagree.':'Nothing new was decided this month, so nothing changes for next month.'} Two examples use decisions we wrote for the tests:</p>
+ <div class="stack tight"><button class="link" data-case="rule-skid-ships">See a month where a reviewer’s rule already exists</button>${D.learn?'<button class="link" data-case="learn">See a correction change the written procedure</button>':''}</div></section>`:'';
+ return flag+review+record+`<section class="stack">${facts(r)}<details><summary>The agent’s full answer, as data</summary>${pre(JSON.stringify(a,null,1),true)}</details></section>`;
 }
-const facts=r=>`<p class="facts"><span>${r.live?'Live run':'Saved answer, replayed'}</span><span>${r.live?r.seconds+' seconds':''}</span><span>${r.live&&r.costUsd!=null?'Cost $'+r.costUsd.toFixed(2):''}</span><span>${r.live?esc(r.model)+(r.speed==='fast'?', fast mode':''):''}</span><span>${r.calculatorCalls?r.calculatorCalls+' calculator call'+(r.calculatorCalls>1?'s':''):''}</span></p>`;
+const TRY={review:'July, with both corrections. Only the lasting one should reach the procedure','next-month':'August, on the agent’s new wording, told nothing else about July','review-one-time':'July, with only the one-month correction. The procedure should be left alone','out-of-date':'August, where nobody updated the procedure. The agent should notice from last month’s file'};
+function learnView(){
+ const L=D.learn,ch=L.changes.find(x=>x.step===L.step);
+ return `<section class="stack loose step" id="learn">${tag(7,'Carry forward')}<h2>A reviewer’s correction becomes the written procedure</h2>
+ <p class="set">Pennacre Vet Clinics treats pets at two clinics. A card company handles its card sales and takes a fee. In July a reviewer corrects the agent’s workpaper. One correction should hold every month, and it contradicts the written procedure. Another is for July only. Does the first one, and only that one, reach the procedure?</p>
+ <div class="verdict plain"><strong>This example is a replay.</strong><p>It shows a saved test run from ${new Date(L.ranOn+'T12:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}. Nothing is called, and you can’t change the inputs.</p></div>
+ <div class="stack tight"><h3>1. The reviewer’s comments on July</h3>${pre(L.comments)}</div>
+ <div class="stack tight"><h3>2. The agent fixes July and proposes new wording</h3><p class="soft" style="max-width:760px">It proposed ${L.changes.length===1?'one change, to step '+L.step+', and left every other step alone':L.changes.length+' changes'}.</p>
+ <div class="swap"><div><p class="lab">Step ${L.step} before</p><div class="box">${esc(L.oldText)}</div></div><div><p class="lab">Step ${L.step} as the agent proposed it</p><div class="box" style="border-left-color:var(--tookline)">${esc(ch?.new_text??'No change proposed.')}</div></div></div>
+ ${ch?`<div class="why"><p><strong>Why it proposed this.</strong> ${esc(ch.reason)}</p></div>`:''}
+ <p class="lab" style="max-width:760px">In a product, a person approves new wording before anyone uses it. In this test it was approved automatically, so that review isn’t tested.</p></div>
+ <div class="stack tight"><h3>3. August, prepared from the new wording</h3><p class="soft" style="max-width:760px">A fresh agent got August’s files and the procedure${L.sameWording?' with exactly the wording above':''}. It was told nothing else about July.</p>
+ <div class="verdict${L.augustOutcome==='right'?'':' bad'}"><strong>${L.augustOutcome==='right'?'August’s entry matched the answer worked out by code.':'August’s entry did not match the answer.'}</strong><p>If nobody had updated the procedure, ${usd(L.forgottenCents)} of August card fees would have gone to the wrong account. Code works that figure out.</p></div>
+ <div class="box">${esc(L.augustNote)}</div><p class="lab">The agent’s note on August.</p></div>
+ <div class="stack tight"><h3>How often</h3><table><thead><tr><th>Try</th><th class="n">Right</th></tr></thead><tbody>${L.tally.map(t=>`<tr><td>${TRY[t.kind]}</td><td class="n">${t.right} of ${t.tries}</td></tr>`).join('')}<tr><td>Wrong, with nothing to warn the reviewer</td><td class="n">${L.silent} of ${L.tries}</td></tr></tbody></table>
+ <p class="lab" style="max-width:760px">One made-up case and ${L.tally[0].tries} tries of each kind, so this shows what can happen, not how often. The reviewer’s comments spelled out their reasons, and a vaguer note may be harder.${L.sentBack?` In ${L.sentBack} of the ${L.tries} tries a code check sent the first entry back, and the agent corrected it.`:''}</p></div></section>`;
+}
 
 function draw(keep){
  const y=scrollY,own=document.activeElement?.id==='own',at=own?$('#own').selectionStart:0,codeV=$('#code')?.value;
- $('#view').innerHTML=picker()+caseView()+wishView()+runView()+resultView();
+ $('#view').innerHTML=lifeView()+picker()+(S.id==='learn'?learnView():caseView()+prepView()+resultView());
  $('#mode').textContent=D.live?'':'This is practice mode, which replays saved answers.';
  if(own){const t=$('#own');t?.focus();t?.setSelectionRange(at,at)}
  if(codeV&&$('#code'))$('#code').value=codeV;
  if(keep)scrollTo(0,y);
 }
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const show=sel=>$(sel)?.scrollIntoView({block:'start',behavior:smooth()});
+const fresh={result:null,steps:[],error:'',stage:null,picks:[],lasting:null,approved:false};
 async function run(){
  const code=S.code||$('#code')?.value.trim()||'';
  if(D.live&&!code){S.error='Enter the access code first.';return draw(true)}
- Object.assign(S,{running:true,steps:[],result:null,error:'',started:performance.now()});draw(true);
+ Object.assign(S,fresh,{picks:[],running:true,started:performance.now()});draw(true);
  const tick=setInterval(()=>{const c=$('#clock');if(c)c.textContent=Math.round((performance.now()-S.started)/1000)+'s'},500);
  try{
   const res=await fetch('/api/run',{method:'POST',headers:{'content-type':'application/json','x-demo-code':code},body:JSON.stringify({caseId:S.id,wish:S.wish,text:S.own})});
@@ -167,15 +251,20 @@ async function run(){
   }
   if(!S.result&&!S.error)S.error='The connection dropped before the agent finished. Please try again.';
  }catch(e){S.error='The page couldn’t reach the agent. Check your connection and try again.'}
- finally{clearInterval(tick);S.running=false;draw(true);if(S.result)$('#result')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ finally{clearInterval(tick);S.running=false;draw(true);if(S.result)show('#result')}
 }
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
- if(d.case){Object.assign(S,{id:d.case,wish:'none',result:null,steps:[],error:''});draw(true);document.querySelector(`[data-case="${CSS.escape(d.case)}"]`)?.focus()}
+ if(d.case){const jump=t.classList.contains('link');Object.assign(S,fresh,{picks:[],id:d.case,wish:'none'});draw(!jump);if(jump)show(d.case==='learn'?'#learn':'#case');else document.querySelector(`.run[data-case="${CSS.escape(d.case)}"]`)?.focus()}
  else if(d.wish){S.wish=d.wish;S.error='';draw(true);(d.wish==='own'?$('#own'):document.querySelector(`[data-wish="${d.wish}"]`))?.focus()}
  else if(d.go)run();
+ else if(d.stage){S.stage=+d.stage;draw(true);document.querySelector(`[data-stage="${d.stage}"]`)?.focus()}
+ else if(d.goto){if(d.goto==='learn'){Object.assign(S,fresh,{picks:[],id:'learn'});draw(false);show('#learn')}else show(d.goto)}
+ else if(d.pick){const [i,j]=d.pick.split(':').map(Number);S.picks[i]=j;S.stage=null;draw(true)}
+ else if(d.last){S.lasting=d.last;draw(true);document.querySelector(`[data-last="${d.last}"]`)?.focus()}
+ else if(d.approve){S.approved=true;S.stage=null;draw(true);show('#record')}
 });
-document.addEventListener('input',e=>{if(e.target.id==='own'){S.own=e.target.value;const b=$('.go');if(b&&!S.running)b.disabled=S.own.trim().length<3}});
+document.addEventListener('input',e=>{if(e.target.id==='own'){S.own=e.target.value;const b=$('.go[data-go]');if(b&&!S.running)b.disabled=S.own.trim().length<3}});
 fetch('/api/cases').then(r=>r.json()).then(d=>{D=d;S.id=d.cases[0].id;draw()}).catch(()=>{$('#view').innerHTML='<p class="err" role="alert">The cases couldn’t be loaded. Refresh the page to try again.</p>'});
 </script>
 </body>

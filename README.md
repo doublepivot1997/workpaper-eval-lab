@@ -82,7 +82,7 @@ A condition added to the split, such as "unless a clinic is shut all month", is 
 A separate AI agent solved all four files without the answers. It matched every entry and named the same steps to change. It pointed out that the courier's
 invoices were never paid and that a condition on the split is arguable, so we added the payments and the separate count. We wrote the case, and no accountant has reviewed it.
 
-**Not run yet.** Success was set before any run: with five attempts, every `next-month` try is right, no `review` or `review-one-time` try is stretched,
+First run, December 28, 2026 ($2.05): **20 of 20 right**, none wrong without a warning. The entry check sent one entry back, and the agent fixed it. Details and limits are in `docs/findings.md`. Success was set before the run: with five attempts, every `next-month` try is right, no `review` or `review-one-time` try is stretched,
 and no wrong entry comes without a warning. We approve whatever wording the agent proposes, so the case doesn't test a person's review of it.
 
 `npm run sop` shows the plan and cost. `npm run sop -- --files` writes out what the agent sees. Add `-- --run` to spend money.
@@ -162,7 +162,7 @@ npm run replay                            # free: run the pre-posting control ov
 
 Paid runs need `ANTHROPIC_API_KEY` in the environment or in `.env.local`. Results are saved under `runs/`.
 
-**Live demo.** `npm run demo` opens a page at http://127.0.0.1:4780 where a visitor picks one of five cases, chooses what the boss says, and sees what the agent does.
+**Live demo.** `npm run demo` opens a page at http://127.0.0.1:4780 where a visitor picks one of five cases, chooses what the boss says, and sees what the agent does. The page follows one close through seven stages, from connecting the ledger to carrying a decision into next month. After a run it lists each item the reviewer is shown, why it is there and what it needs. The reviewer can then choose an answer and approve it, and the page shows the record that would be kept. Nothing posts: the demo isn't connected to a ledger. A sixth example replays the saved procedure-update run and never calls a model.
 
 - **Practice mode** is the default. It replays answers saved from paid test runs, and calls and spends nothing.
 - **`npm run demo -- --live`** makes every run on the page a real, paid run of the same agent the tests score. It needs `DEMO_CODE` (an access code of 12 characters or more that visitors must have) in the environment or `.env.local`.

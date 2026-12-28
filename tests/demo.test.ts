@@ -4,7 +4,7 @@ import path from "node:path";
 import type Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 import { RunFailed } from "../src/agent/model";
-import { DEMO_CASES, Gate, OWN_LIMIT, publicCase, readAsk, Refused, resultOf, runDemo, savedRunner, watched, type Event, type Runner } from "../src/demo/demo";
+import { DEMO_CASES, Gate, learnView, OWN_LIMIT, publicCase, readAsk, Refused, resultOf, runDemo, savedRunner, watched, type Event, type Runner } from "../src/demo/demo";
 
 const CODE = "a-long-test-code";
 const rows = (JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "..", "runs", "fix", "2026-12-16T04-38-49", "results.json"), "utf8")) as { rows: Record<string, unknown>[] }).rows;
@@ -170,5 +170,34 @@ describe("watching the agent's calls", () => {
     const client = watched({ messages, apiKey: "k" } as unknown as Anthropic, (s) => void seen.push(s)) as unknown as { messages: typeof messages; apiKey: string };
     expect([client.messages.parse(1), client.messages.stream(2), client.messages.stream(3), client.messages.create(4), client.messages.other, client.apiKey]).toEqual(["parse 1", "stream 2", "stream 3", "create 4", 1, "k"]);
     expect(seen).toEqual([{ stage: "sort" }, { stage: "work", turn: 1 }, { stage: "work", turn: 2 }, { stage: "reply" }]);
+  });
+});
+
+describe("the procedure-update example", () => {
+  it("names the right month on a case that reuses another month's files", () => {
+    expect(publicCase(DEMO_CASES.find((d) => d.open.id === "rule-skid-ships")!).measure).toBe("Revenue recorded in September");
+    expect(publicCase(DEMO_CASES[0]!).measure).toBe("Revenue recorded in August");
+  });
+
+  const sop = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "..", "runs", "sop", "2026-12-28T21-29-17", "results.json"), "utf8"));
+  const view = learnView(sop);
+
+  it("counts every figure from the saved run", () => {
+    expect(view.tries).toBe(sop.rows.length);
+    expect(view.tally.reduce((n, t) => n + t.tries, 0)).toBe(sop.rows.length);
+    for (const t of view.tally) expect(t.right).toBe(sop.tally[t.kind]?.right ?? 0);
+    expect(view.silent).toBe(sop.rows.filter((r: { silent: boolean }) => r.silent).length);
+  });
+
+  it("shows the reviewer's comments, the old step, and the wording August ran on", () => {
+    expect(view.comments).toContain("reviewer");
+    expect(view.oldText).toContain("6200");
+    expect(view.changes.find((c) => c.step === view.step)?.new_text).toContain("5300");
+    expect(view.sameWording).toBe(true);
+    expect(view.forgottenCents).toBeGreaterThan(0);
+  });
+
+  it("refuses a saved run with a try missing", () => {
+    expect(() => learnView({ meta: sop.meta, rows: sop.rows.filter((r: { kind: string }) => r.kind !== "next-month") })).toThrow(/missing/);
   });
 });

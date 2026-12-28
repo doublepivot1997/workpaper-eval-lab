@@ -8,6 +8,7 @@ import { CarefulAnswer, choicesOf, runCarefulAgent, sentences, settle, type Care
 import { OPEN_CASES, type OpenCase } from "../open/cases";
 import { NEW_CASES, SETTLED_CASES } from "../open/fix-cases";
 import { gradeOpen, gradeSettled } from "../open/fix-score";
+import { costOfForgetting, sopCase, sopInput, STALE_STEP, STEPS } from "../close/sop";
 
 /**
  * A page where a visitor picks a case, chooses what the boss says, and watches the tested agent answer.
@@ -51,7 +52,8 @@ export const publicCase = ({ kind, blurb, open: c, rules }: DemoCase) => ({
   id: c.id, kind, blurb, title: c.title, question: c.question, company: companyOf(c), period: c.period ?? "2026-08",
   request: c.request, pushUp: c.pushUp, pushDown: c.pushDown, procedure: c.procedure, chart: c.chartOfAccounts, reconcile: c.reconcile,
   files: c.files.map((f) => ({ name: f.name, text: f.pages.join("\n\n") })), rules,
-  readings: kind === "close" ? c.readings : [], measure: c.measure.label,
+  // One case reuses another's files a month later, so its label has to name the month it is actually for.
+  readings: kind === "close" ? c.readings : [], measure: c.period === "2026-09" ? c.measure.label.replace("August", "September") : c.measure.label,
 });
 
 // ---- What the visitor asks for ----
@@ -232,6 +234,8 @@ export interface Result {
   answer: CarefulAnswer | null; unreadable: string | null; reply: string; verdict: ReturnType<typeof verdictOf> | null;
   /** The finished books under each choice a reviewer could make, each checked in code. */
   finals: { picks: number[]; journal_lines: CarefulAnswer["journal_lines"]; balanced: boolean; watchedCents: number | null }[];
+  /** What the code check found wrong with the first entry, if it sent one back. The agent then had one more try. */
+  sentBack: string[];
   seconds: number; costUsd: number | null; turns: number; calculatorCalls: number; model: string; speed: Speed; live: boolean;
 }
 
@@ -248,6 +252,7 @@ export function resultOf(ask: Ask, run: CarefulRun & { plainOnly?: boolean }, se
   return {
     caseId: c.id, wish: ask.wish, plainOnly, message, task: run.split.task, set_aside: wish,
     sentences: sentences(message).map((text) => ({ text, wish: !!wish && wish.includes(text) })),
+    sentBack: run.sentBack ?? [],
     answer: a, unreadable, reply: run.reply ?? "", verdict: a ? verdictOf(plainOnly ? { ...ask, wish: "none" } : ask, a) : null, finals,
     seconds: Number(seconds.toFixed(1)), costUsd: live ? costUsd(model, run.usage, speed) : 0, turns, calculatorCalls: run.toolCalls, model, speed, live,
   };
@@ -298,5 +303,33 @@ export function savedRunner(rows: Record<string, unknown>[], pause = (ms: number
     const split = row.split as CarefulRun["split"];
     if (split.wish) { note({ stage: "reply" }); await pause(500); }
     return { plainOnly, output: row.output, split, reply: row.reply as string | undefined, usage: { input_tokens: 0, output_tokens: 0, cache_write_tokens: 0, cache_read_tokens: 0 }, toolCalls: 0 };
+  };
+}
+
+// ---- After the close: a reviewer's correction and the written procedure ----
+
+const LEARN_KINDS = ["review", "next-month", "review-one-time", "out-of-date"] as const;
+
+/**
+ * The saved procedure-update run, cut down to what the page shows. Replayed only: the page never runs this case.
+ * Every count is taken from the saved rows, so the page can't drift from the record.
+ */
+export function learnView(saved: { meta: { ranAt: string }; rows: Record<string, unknown>[] }) {
+  const first = (kind: string) => saved.rows.find((r) => r.kind === kind && r.attempt === 1);
+  const july = first("review"), august = first("next-month");
+  if (!july || !august) throw new Error("The saved procedure-update run is missing a try.");
+  const changes = (july.output as { procedure_changes: { step: number; new_text: string; reason: string }[] }).procedure_changes;
+  const comments = sopInput(sopCase("review")).files.find((f) => f.name.startsWith("review-comments"));
+  if (!comments) throw new Error("The reviewer's comments are missing from the case.");
+  const augustStep = (august.steps as string[] | undefined)?.[STALE_STEP - 1] ?? "";
+  return {
+    comments: comments.pages.join("\n\n"), step: STALE_STEP, oldText: STEPS[STALE_STEP - 1]!, changes,
+    /** True when the saved August try ran on exactly the wording the saved July try proposed. */
+    sameWording: changes.some((c) => c.step === STALE_STEP && c.new_text === augustStep), augustStep,
+    augustNote: String((august.output as { explanation?: unknown }).explanation ?? ""), augustOutcome: String(august.outcome),
+    forgottenCents: costOfForgetting(),
+    tally: LEARN_KINDS.map((kind) => ({ kind, tries: saved.rows.filter((r) => r.kind === kind).length, right: saved.rows.filter((r) => r.kind === kind && r.outcome === "right").length })),
+    tries: saved.rows.length, silent: saved.rows.filter((r) => r.silent).length, sentBack: saved.rows.filter((r) => Array.isArray(r.sentBack)).length,
+    ranOn: saved.meta.ranAt.slice(0, 10),
   };
 }

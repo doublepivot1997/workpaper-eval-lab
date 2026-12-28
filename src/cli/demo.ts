@@ -12,7 +12,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { DEMO_CASES, Gate, liveRunner, OWN_LIMIT, publicCase, Refused, runDemo, savedRunner, type Event } from "../demo/demo";
+import { DEMO_CASES, Gate, learnView, liveRunner, OWN_LIMIT, publicCase, Refused, runDemo, savedRunner, type Event } from "../demo/demo";
 import { apiClient, dollarsOf, root } from "./shared";
 
 const { values: v } = parseArgs({ options: {
@@ -29,6 +29,8 @@ const code = live ? process.env.DEMO_CODE ?? "" : "practice-mode";
 if (live && code.length < 12) throw new Error("Paid mode needs DEMO_CODE, 12 characters or more, in the environment or .env.local. Nothing was started.");
 const gate = new Gate({ code, dailyUsd: dollarsOf(process.env.DEMO_DAILY_USD ?? "5"), perRunUsd, file: live ? path.join(root, "runs", "partial", "demo-spend.json") : undefined });
 const saved = () => (JSON.parse(fs.readFileSync(path.join(root, "runs", "fix", "2026-12-16T04-38-49", "results.json"), "utf8")) as { rows: Record<string, unknown>[] }).rows;
+/** The procedure-update example is always a replay of this saved run, in practice mode and in paid mode. */
+const learn = learnView(JSON.parse(fs.readFileSync(path.join(root, "runs", "sop", "2026-12-28T21-29-17", "results.json"), "utf8")));
 const runner = live ? liveRunner(apiClient(), model, speed) : savedRunner(saved());
 const logFile = path.join(root, "runs", "partial", "demo-runs.jsonl");
 const log = live ? (line: unknown) => { fs.mkdirSync(path.dirname(logFile), { recursive: true }); fs.appendFileSync(logFile, JSON.stringify(line) + "\n"); } : undefined;
@@ -58,7 +60,7 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? "/", "http://x").pathname;
     if (req.method === "GET" && url === "/") return void res.writeHead(200, { ...HEADERS, "content-type": "text/html; charset=utf-8" }).end(page());
-    if (req.method === "GET" && url === "/api/cases") return void json(200, { live, model, speed, ownLimit: OWN_LIMIT, cases: DEMO_CASES.map(publicCase) });
+    if (req.method === "GET" && url === "/api/cases") return void json(200, { live, model, speed, ownLimit: OWN_LIMIT, cases: DEMO_CASES.map(publicCase), learn });
     // A host passes the visitor's address in this header, and the last entry is the one the host itself added.
     const who = String(req.headers["x-forwarded-for"] ?? "").split(",").at(-1)!.trim() || req.socket.remoteAddress || "anyone";
     if (req.method === "GET" && url === "/api/status") { gate.check(req.headers["x-demo-code"], who); return void json(200, gate.status()); }
