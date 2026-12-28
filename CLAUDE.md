@@ -34,7 +34,7 @@ If an idea doesn't move one of these, say so and leave it out.
 ## Rules for testing
 
 - **Paid runs need a yes first.** State the expected cost and a cap. Approval covers that run only. Set `--max-cost`. `--fast` doubles the price, so include it in the estimate.
-- `eval` with `--agent model` and `speed` spend money **unless** you add `--dry-run`. `close`, `chain`, `sop`, `open`, `fix` and `loop` spend **only** with `-- --run`. `npm test`, `npm run replay` and `npm run loop -- guard` are free. `npm run demo` is free, and spends only with `-- --live`, where every run a visitor starts on the page is paid, up to `DEMO_DAILY_USD` a day.
+- `eval` with `--agent model` and `speed` spend money **unless** you add `--dry-run`. `close`, `chain`, `sop`, `unseen`, `open`, `fix` and `loop` spend **only** with `-- --run`. `npm test`, `npm run replay` and `npm run loop -- guard` are free. `npm run demo` is free, and spends only with `-- --live`, where every run a visitor starts on the page is paid, up to `DEMO_DAILY_USD` a day.
 - Decide what counts as success before the run. Don't change cases or scoring afterward to improve a result.
 - Read the answers as well as the scores. Report misses, and any case where you disagree with the scorer.
 - Test a fix on new cases as well as the ones that prompted it, and on clear cases to catch needless questions.
@@ -65,7 +65,7 @@ If an idea doesn't move one of these, say so and leave it out.
 |---|---|
 | `src/cases/` | 30 routine and 16 harder cases, with answer keys built by code |
 | `src/close/` | Brokerage, payroll and donation cases, the six-month case, the procedure-update case (`sop.ts`), the entry check, and the main agent loop |
-| `src/open/` | Close calls, the changed agent (`careful.ts`), its test cases and scoring |
+| `src/open/` | Close calls, the changed agent and its second reader (`careful.ts`), its test cases and scoring, and two later cases (`unseen-cases.ts`) |
 | `src/loops/` | The guard, judge, find and improve loops |
 | `src/checks/` | Scoring, and the check that compares entries with source files |
 | `src/agent/` | The first agent and its adding tools |

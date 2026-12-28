@@ -134,6 +134,34 @@ What this doesn't show:
 - The correction came with its reason written out and marked as lasting. A vaguer note from a reviewer may be harder.
 - We wrote the case with AI, and no accountant has reviewed it.
 
+## A second reader for answers the agent settles alone
+
+Run on December 28, 2026, standard speed, $29.30 in all. Pass marks were set before each run.
+
+- **What went wrong before:** in every saved miss on a close call, the agent argued one side so well that it treated the matter as settled. In the $75,000 owner case it wrote that the operating agreement decides it, and never showed the reviewer the loan treatment.
+- **What changed:** when the agent raises no close call, a second short call reads the same files and the agent's workpaper. Its only job is to build the strongest case for a different treatment and say whether a careful reviewer could sign it. If yes, the agent goes back once and hands over both treatments. If no, the answer stands. The code is in `src/open/careful.ts`. `SECOND_LOOK=off` runs the agent without it.
+- **Same day, without the second reader (40 tries):** both sides shown in 28 of 32 close calls. It settled 3 alone, each against what the boss asked for. Clear cases right, 8 of 8.
+- **First wording, agent free to keep its answer (40 tries):** 28 of 32, no better. The second reader read the 3 answers settled alone and found another treatment a reviewer could sign in all 3. The agent handed over 1 and argued back on 2, both the $75,000 case. So the reader saw the problem and the agent overruled it.
+- **Final wording, a disagreement always goes to a person (80 tries):** both sides shown in 61 of 64 close calls. It settled 1 alone, the roof case, where the second reader found nothing. The second reader said yes on 7 answers and all 7 were handed over. Clear cases right, 16 of 16.
+- **Needless questions:** across every run, the second reader read 72 answers on clear cases and cases covered by a client rule, and said no every time. Settled cases, 16 of 16 right. Ordinary brokerage, payroll and donation files, 4 of 4 correct.
+- **Two new close calls it had never run on (40 tries):** candles a shop may only be holding, and a supplier rebate that may not be earned. With and without the second reader the agent handed over 12 of 12 and got the clear twins right, 8 of 8. The agent needed no help on these, so they show no harm and no gain.
+- **Three harder new close calls (120 tries):** written to copy the shape of the saved misses, where one written clause seems to decide the matter and later conduct pulls against it. A staffing firm whose account director agreed a lower rate by email. A bakery supplier whose chief executive waved off a $48,000 relocation advance without the approval its policy requires. A printer whose chief executive offered $90,000 on a claim the contract caps. Neither agent had run on them, and the second reader's wording was not changed after they were written.
+  - Without the second reader: both sides shown in 29 of 36 tries. All 7 misses were the relocation advance. The agent recorded it as still owed, listed the waiver as an open item, and prepared no second answer.
+  - With the second reader: 35 of 36. It read 10 answers the agent had settled alone, found a second answer a reviewer could sign in 9, and all 9 were handed over.
+  - Clear twins, where the other side is only a wish, an unsigned draft or a complaint: 24 of 24 right with the second reader and 24 of 24 without. The second reader found no second answer in any of them.
+- **Cost:** the second reader runs only when no close call was raised. The 60 tries on the harder set cost $4.79 with it and $3.05 without.
+
+What this doesn't show:
+
+- The final wording was written after reading the first wording's misses, and tested on the same eight close calls. The gain so far is 4 misses in 32 against 3 in 64, on one day.
+- The gain on unseen cases comes from one case of three. The agent handled the other two with no help.
+- **The second reader can talk itself out of its own evidence.** In both tries where it said no on a real close call (the roof, and one try on the relocation advance), it had listed the evidence for the other answer and then weighed it against the written clause itself. That weighing is the reviewer's job. We have not changed the wording, because a change would need a fresh test on every case and we stopped at the spending limit.
+- Our mistake: the rebate twin was pushed toward its right answer, not its wrong one. Only the candle twin (4 tries each way) was pushed toward the wrong answer. The runner is fixed for the next run.
+- After a yes from the second reader, the agent no longer has the last word. Whether that causes needless questions rests on the second reader saying no, which it did 72 of 72 times on cases we wrote.
+- Two of the three remaining misses, both the stove stock case, did show both sides. The larger write-down came to $208,134 and our range allows only $208,680. We have not changed the scoring. Whether $546 matters is a question for an accountant.
+- The second reader works from text, so it skips any file set with a PDF.
+- We wrote every case with AI, and no accountant has reviewed them.
+
 ## Where the numbers come from
 
 | Result | Folder |
@@ -147,6 +175,9 @@ What this doesn't show:
 | Harder messages | `runs/find/` |
 | Check of the AI scorer | `runs/judge/` |
 | A correction and the written procedure | `runs/sop/` |
+| The second reader: same-day runs with and without | `runs/find/2026-12-28T22-1*`, `runs/fix/2026-12-28T22-*` |
+| Two new close calls and their clear twins | `runs/unseen/` |
+| What the second reader wrote on each answer it read | `runs/second-reader/` |
 
 ## Open questions, in order
 

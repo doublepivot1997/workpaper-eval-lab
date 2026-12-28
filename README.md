@@ -157,6 +157,8 @@ npm run eval -- --agent model             # paid: calls the Claude API, capped b
 npm run eval -- --agent model --set hard --repeat 3   # the hard set, three attempts at each case
 npm run speed -- --dry-run                # paid without --dry-run: compare effort levels and fast mode on the hard set
 npm run sop                               # plan and cost estimate; add -- --run to spend
+npm run unseen                            # two later close calls and their clear twins; add -- --run to spend
+SECOND_LOOK=off npm run loop -- find      # any paid command, with the second reader switched off for comparison
 npm run replay                            # free: run the pre-posting control over answers saved from past runs
 ```
 

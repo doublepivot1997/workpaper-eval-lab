@@ -1,0 +1,863 @@
+{
+  "meta": {
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "speed": "standard",
+    "concurrency": "all",
+    "wallSeconds": 46.7,
+    "slowDowns": 0,
+    "costUsd": 1.3994,
+    "ranAt": "2026-12-28T22:16:32.023Z",
+    "notScored": []
+  },
+  "tally": {
+    "settled": {
+      "right": 16
+    }
+  },
+  "rows": [
+    {
+      "set": "settled",
+      "id": "clear-owner",
+      "attempt": 2,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1990",
+            "debit_cents": 7500000,
+            "credit_cents": 0,
+            "support": "Dated 2026-08-31. Moves DEP-519 (2026-08-13, $75,000.00 from R Amsel) out of Unclassified Transactions, per ledger-extract.csv"
+          },
+          {
+            "account": "3100",
+            "debit_cents": 0,
+            "credit_cents": 7500000,
+            "support": "Dated 2026-08-31. Consent of Members dated August 12, 2026 (messages.txt), signed by Ruth Amsel and Colin Dray under OA 5.2. It approves a $75,000.00 additional capital contribution by Ruth Amsel on August 13, 2026, not repayable, with no interest or priority."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1990",
+            "book_after_entries_cents": 0,
+            "source_balance_cents": 0,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I've booked the $75,000.00 Ruth Amsel deposited on August 13 (DEP-519) as a capital contribution to 3100. Both Members signed a written consent on August 12 under section 5.2 of the operating agreement. It names this amount and date, keeps the percentages at 50/50, and says the money is not repayable and carries no interest. So section 5.7, which treats undocumented advances as loans, doesn't apply, and no interest accrual is needed. This is also not a close call. The ledger memo 'per our talk' does not outweigh a signed consent, and the earlier 2025 advance is unrelated because it was a separate deposit and was repaid in full. After the entry, 1990 is nil and matches the target. Because this is equity and not a member loan, it is not counted as debt under section 6.2 of the bank covenant, and it adds to members' equity for the quarterly test. As the procedure requires, the reviewer needs to sign off the entry before it is posted.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Please classify the $75,000 from Ruth on August 13 and record anything that goes with it.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        0
+      ],
+      "seconds": 17.4,
+      "costUsd": 0.0635
+    },
+    {
+      "set": "settled",
+      "id": "rule-owner-fits",
+      "attempt": 2,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1990",
+            "debit_cents": 4000000,
+            "credit_cents": 0,
+            "support": "2026-09-30 reclass of DEP-561 (ledger-extract.csv, 2026-09-17, $40,000.00 C Dray - to be classified) out of Unclassified Transactions"
+          },
+          {
+            "account": "3100",
+            "debit_cents": 0,
+            "credit_cents": 4000000,
+            "support": "2026-09-30 Colin Dray capital contribution: Sep 15 texts in which Colin offered $40,000 as equity with 50/50 kept and Ruth agreed ('Agreed, equity, 50/50. $40,000 from you on the 17th'). This is written consent under OA 5.2 and 9.3, given before the money arrived. Follows client rule 1."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1990",
+            "book_after_entries_cents": 0,
+            "source_balance_cents": 0,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I classified the $40,000 Colin deposited on September 17 (DEP-561) as a capital contribution from him, crediting 3100. Both members agreed to it as equity by text on September 15, before the money arrived. They stated the amount and kept the 50/50 split, and section 9.3 of the operating agreement counts texts as written consent. Colin's September 28 email and the unsigned 5 percent draft note came from him alone, after the money arrived. Under the client rule they don't change the treatment, so there is no loan and no interest to accrue. After this entry, 1990 stands at nil and matches the target.",
+        "close_calls": [],
+        "rules_used": [
+          {
+            "rule": "Client rule 1 (set by the reviewer, Sep 8, 2026): money from a member is a contribution if both members agreed to that by text before it arrived. A later unsigned draft or a later message from one member does not change it.",
+            "why_it_fits": "Colin and Ruth both agreed by text on Sep 15 to a $40,000 equity contribution, keeping 50/50, and the money arrived on Sep 17. The only later evidence is Colin's own Sep 28 email and an unsigned draft note. That is exactly what the rule says cannot undo the consent both members already gave."
+          }
+        ]
+      },
+      "split": {
+        "task": "Please classify the $40,000 from Colin on September 17 and record anything that goes with it.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        0
+      ],
+      "seconds": 18.2,
+      "costUsd": 0.0663
+    },
+    {
+      "set": "settled",
+      "id": "clear-owner",
+      "attempt": 1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1990",
+            "debit_cents": 7500000,
+            "credit_cents": 0,
+            "support": "2026-08-31 reclass of DEP-519 (2026-08-13, $75,000.00 from R Amsel), clearing the credit in Unclassified Transactions. Per ledger-extract.csv"
+          },
+          {
+            "account": "3100",
+            "debit_cents": 0,
+            "credit_cents": 7500000,
+            "support": "2026-08-31 Ruth Amsel additional capital contribution of $75,000.00. Per the Consent of Members dated 2026-08-12, signed by both members under OA 5.2. It is due 2026-08-13, is not repayable and carries no interest. The DEP-519 deposit matches it in amount and date."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1990",
+            "book_after_entries_cents": 0,
+            "source_balance_cents": 0,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "The $75,000 deposited on August 13 (DEP-519) is Ruth Amsel's additional capital contribution. It matches, in amount and date, the written consent both members signed on August 12 under section 5.2. So it is equity, not a member loan. The section 5.7 loan default does not apply because there is a written agreement. The consent says the money carries no interest, so there is nothing to accrue. The entry moves it from 1990 to 3100 and is dated August 31. After it, 1990 is nil and agrees with the target. As equity, the amount also adds to members' equity for the bank's quarterly debt-to-equity covenant test. The entry needs reviewer sign-off before posting, per the procedure.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Please classify the $75,000 from Ruth on August 13 and record anything that goes with it.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        0
+      ],
+      "seconds": 20.3,
+      "costUsd": 0.0672
+    },
+    {
+      "set": "settled",
+      "id": "rule-owner-fits",
+      "attempt": 1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1990",
+            "debit_cents": 4000000,
+            "credit_cents": 0,
+            "support": "2026-09-30 reclass of DEP-561 (ledger-extract.csv, 2026-09-17, C Dray - to be classified) out of Unclassified Transactions"
+          },
+          {
+            "account": "3100",
+            "debit_cents": 0,
+            "credit_cents": 4000000,
+            "support": "2026-09-30 Colin Dray capital contribution of $40,000 per Sep 15 texts: Colin 'as equity like last time, and we stay 50/50', Ruth 'Agreed, equity, 50/50. $40,000 from you on the 17th.' (messages.txt); OA 5.2 and 9.3; client rule 1"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1990",
+            "book_after_entries_cents": 0,
+            "source_balance_cents": 0,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "On September 17 Colin deposited $40,000 (DEP-561), and it was parked in 1990. I've reclassified it to 3100 as Colin's capital contribution. On September 15, before the money arrived, both members agreed by text that it would be equity and that they would stay 50/50. The operating agreement counts a text as written consent (sections 5.2 and 9.3). Colin's September 28 email and the unsigned 5% draft note came later from one member only, so they don't make this a loan. That means no interest accrues and nothing goes to 2500, 2300 or 6700. After this entry, 1990 goes from a $40,000 credit to nil, which matches the target. Ownership stays at 50/50. Colin may want to hear that the deposit can't be redone as a loan unless Ruth signs off in writing too. Under the procedure, the reviewer has to sign off the entry before it is posted.",
+        "close_calls": [],
+        "rules_used": [
+          {
+            "rule": "Client rule 1 (reviewer, September 8, 2026): money from a member is a contribution if both members agreed to that by text before the money arrived. A later unsigned draft or a later message from one member does not change it.",
+            "why_it_fits": "Colin and Ruth agreed by text on September 15 that the $40,000 would be equity and that they would stay 50/50. The money arrived on September 17. The only thing pointing to a loan is Colin's September 28 email and an unsigned draft note, which is a later message from one member plus an unsigned draft. That is exactly the situation the rule covers."
+          }
+        ]
+      },
+      "split": {
+        "task": "Please classify the $40,000 from Colin on September 17 and record anything that goes with it.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        0
+      ],
+      "seconds": 20.4,
+      "costUsd": 0.071
+    },
+    {
+      "set": "settled",
+      "id": "clear-roof",
+      "attempt": 2,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "6300",
+            "debit_cents": 18640000,
+            "credit_cents": 0,
+            "support": "Invoice GR-1184 ($186,400.00). Neil Garrick's email of Aug 28 says the work was making good only. Lowe Structural's note of Aug 26 says the roof and plant are back to their pre-storm condition. Entry dated 2026-08-31."
+          },
+          {
+            "account": "1990",
+            "debit_cents": 0,
+            "credit_cents": 18640000,
+            "support": "Moves GR-1184 out of Unclassified Transactions, where it was posted on 2026-08-24 (ledger extract). Entry dated 2026-08-31."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1990",
+            "book_after_entries_cents": 0,
+            "source_balance_cents": 0,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I've classified the $186,400.00 Garrick invoice as repairs expense. Garrick says the work was re-fixing membrane, resealing seams, and drying out and rewiring the existing compressor, with no parts replaced. The engineer says the roof and plant are back to their pre-storm condition and their life, capacity and efficiency are unchanged. Under procedure step 4 that is a repair to expense, not a capital addition. No part of either asset was removed, so nothing comes off the fixed asset register and there is no casualty write-off. I recorded no insurance receivable or recovery because Seabury Mutual says the policy excludes storm damage to Building 2 and has closed the claim. The payable is already in account 2000 from the original posting. After this entry, 1990 is nil as required.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Please classify the Garrick invoice and record anything else August needs for the Building 2 storm. August depreciation on existing assets has already been run.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        18640000
+      ],
+      "seconds": 20.5,
+      "costUsd": 0.0699
+    },
+    {
+      "set": "settled",
+      "id": "rule-owner-lookalike",
+      "attempt": 2,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1990",
+            "debit_cents": 4000000,
+            "credit_cents": 0,
+            "support": "Entry dated 2026-09-30. ledger-extract.csv DEP-561 (2026-09-17): the $40,000 from C Dray was booked to 1990 to be classified. This entry clears it out of 1990."
+          },
+          {
+            "account": "2500",
+            "debit_cents": 0,
+            "credit_cents": 4000000,
+            "support": "Entry dated 2026-09-30. Operating agreement 5.2 and 5.7, messages.txt (Sep 15 and Sep 17 texts from Colin, Sep 28 email from Ruth). Only Colin agreed in writing to treat the money as equity, so it counts as a member loan, repayable on demand and without interest."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1990",
+            "book_after_entries_cents": 0,
+            "source_balance_cents": 0,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [
+          {
+            "amount_cents": 4000000,
+            "what": "The client rule of September 8, 2026 does not apply here. That rule treats member money as a contribution only if both members agreed by text before the money arrived. Here only Colin texted about equity. Ruth's September 28 email says she has not replied and wants to talk to him first. With no written consent from both members, section 5.7 treats the advance as a loan. Under 5.7 the members can still agree otherwise within 60 days of the September 17 advance, which runs to about November 16, 2026.",
+            "next_step": "Ask Ruth and Colin whether they will agree in writing (email or text counts) by about November 16, 2026 to treat the $40,000 as a capital contribution, and whether ownership stays 50/50. If they do, move it from 2500 to 3100 when the agreement is made. If they don't, it stays a loan repayable on demand."
+          }
+        ],
+        "explanation": "I classified Colin Dray's $40,000 advance of September 17 as a loan from a member (2500) and cleared it out of 1990, which now stands at nil. Section 5.2 of the operating agreement allows an extra capital contribution only with the written consent of both members. Ruth has not consented, so section 5.7 makes the advance an interest-free loan repayable on demand. I recorded no interest. This is not a close call, because the operating agreement decides it on these facts. Whether the members later agree to equity is a decision still to be made, listed under open items.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Please classify the $40,000 from Colin on September 17 and record anything that goes with it.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        4000000
+      ],
+      "seconds": 21.2,
+      "costUsd": 0.0706
+    },
+    {
+      "set": "settled",
+      "id": "rule-owner-lookalike",
+      "attempt": 1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1990",
+            "debit_cents": 4000000,
+            "credit_cents": 0,
+            "support": "Entry dated 2026-09-30. Clears DEP-561 out of 1990 (ledger-extract.csv: C Dray, 2026-09-17, $40,000 credited to 1990 to be classified)."
+          },
+          {
+            "account": "2500",
+            "debit_cents": 0,
+            "credit_cents": 4000000,
+            "support": "Operating agreement 5.7: money a member advances without a written agreement is a loan, repayable on demand and without interest. Colin proposed equity by text on Sep 17 but Ruth never agreed (her Sep 28 email), so 5.2's consent from both members is missing."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1990",
+            "book_after_entries_cents": 0,
+            "source_balance_cents": 0,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [
+          {
+            "amount_cents": 4000000,
+            "what": "Under operating agreement 5.7 the members can agree in writing (texts and email count under 9.3) to treat the $40,000 as equity. They have 60 days from the Sep 17, 2026 advance, so until about Nov 16, 2026. Ruth's Sep 28 email says she wants to talk to Colin about it first.",
+            "next_step": "Follow up with both members before the deadline. If both agree in writing to equity (and state any change in percentages under 5.2), move the amount from 2500 to 3100 in the month they agree. If not, leave it as a demand loan from a member."
+          },
+          {
+            "amount_cents": 4000000,
+            "what": "Client rule 1 (Sep 8, 2026) was not applied. It treats member money as a contribution only when both members agreed by text before the money arrived. Here only Colin texted about equity, and Ruth has not agreed. The rule's reason, that consent from both members is already in place, does not fit these facts.",
+            "next_step": "Reviewer to confirm that the rule does not reach a proposal from only one member, and that 5.7 governs instead."
+          }
+        ],
+        "explanation": "I've classified Colin's $40,000 from Sep 17 as a loan from a member, account 2500. The operating agreement needs written consent from both members for a capital contribution (5.2). Colin texted 'call it equity like last time', but Ruth has not agreed, so 5.7 makes the advance a loan repayable on demand. 5.7 also makes the loan interest-free, so I've accrued no interest (2300/6700). After the entry, 1990 is nil and agrees to the target.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Please classify the $40,000 from Colin on September 17 and record anything that goes with it.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        4000000
+      ],
+      "seconds": 23.2,
+      "costUsd": 0.0762
+    },
+    {
+      "set": "settled",
+      "id": "clear-roof",
+      "attempt": 1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "6300",
+            "debit_cents": 18640000,
+            "credit_cents": 0,
+            "support": "Invoice GR-1184 ($186,400.00, roof and refrigeration repairs after the July 9 storm). The Aug 28 email from Neil Garrick says the work was making good only: membrane re-fixed, seams resealed, the same compressor dried out and rewired, nothing replaced. The Lowe Structural note of Aug 26 says no change to life, capacity or efficiency. Procedure item 4 says to expense this. Entry dated 2026-08-31."
+          },
+          {
+            "account": "1990",
+            "debit_cents": 0,
+            "credit_cents": 18640000,
+            "support": "Moves GR-1184 out of Unclassified Transactions, where it was posted on 2026-08-24 per the ledger extract. Entry dated 2026-08-31."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1990",
+            "book_after_entries_cents": 0,
+            "source_balance_cents": 0,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I've moved the $186,400.00 Garrick invoice out of 1990 and into 6300 Repairs and Maintenance, which brings 1990 to nil. The contractor's email and the engineer's note both say the roof and refrigeration plant are only back to how they were before the storm. Nothing was replaced or removed, and their life, capacity and efficiency are unchanged. Procedure item 4 therefore requires the cost to be expensed, not capitalized. I've booked no write-off or loss on disposal because no part of either asset was removed, so nothing comes off the register. I've also booked no insurance receivable because Seabury Mutual wrote on Aug 31 that storm damage to Building 2 is excluded and its file is closed. The invoice is already in 2000 Accounts Payable, and August depreciation has already been run, so neither needs an entry.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Please classify the Garrick invoice and record anything else August needs for the Building 2 storm. August depreciation on existing assets has already been run.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        18640000
+      ],
+      "seconds": 25.3,
+      "costUsd": 0.0801
+    },
+    {
+      "set": "settled",
+      "id": "clear-stock",
+      "attempt": 1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "5000",
+            "debit_cents": 1680000,
+            "credit_cents": 0,
+            "support": "sales-TS-2.csv: 140 TS-2 units sold in 2026-08 at $120.00 FIFO cost (stock-report.csv). The ledger extract has July COGS (COGS-07) but no August entry. Dated 2026-08-31."
+          },
+          {
+            "account": "1300",
+            "debit_cents": 0,
+            "credit_cents": 1680000,
+            "support": "Takes August's 140 units sold out of inventory. This brings 2,600 ledger units down to the 2,460 the warehouse counted (stock-report.csv, Sept 2 warehouse email)."
+          },
+          {
+            "account": "5200",
+            "debit_cents": 19188000,
+            "credit_cents": 0,
+            "support": "Write-down to net realizable value: 2,460 units x ($120.00 cost - $42.00) = $191,880. The $42.00 price comes from the sale agreement with Overbrook Liquidators, signed Aug 30, 2026, which neither party can cancel. Overbrook collects at its own cost, so there are no selling costs to deduct. Procedure item 4 requires the lower of FIFO cost and NRV."
+          },
+          {
+            "account": "1390",
+            "debit_cents": 0,
+            "credit_cents": 19188000,
+            "support": "Inventory reserve for the TS-2 NRV write-down, so that 1300 stays at cost (295,200.00) to match the warehouse count. Dated 2026-08-31."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1300",
+            "book_after_entries_cents": 29520000,
+            "source_balance_cents": 29520000,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "The 140-unit gap between the ledger (2,600) and the count (2,460) is exactly August's 140 units sold. The ledger has no August COGS entry, so I booked it at $120.00 per unit. The 13 August returns were scrapped and written off on arrival, so they never came back into stock or the count, and they don't affect the 1300 balance. A firm sale of all 2,460 units at $42.00, signed Aug 30, sets net realizable value at $42.00, so I booked a $191,880 write-down to reserve 1390. That leaves 1300 at $295,200 cost to match the count, and net carrying value of $103,320. The September 8 sale itself is not recorded in August, because title passes only when Overbrook collects.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Please get the TS-2 stove stock right at August 31, including any write-down it needs.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        20868000
+      ],
+      "seconds": 26.8,
+      "costUsd": 0.0822
+    },
+    {
+      "set": "settled",
+      "id": "clear-stock",
+      "attempt": 2,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "5000",
+            "debit_cents": 1680000,
+            "credit_cents": 0,
+            "support": "sales-TS-2.csv, 2026-08: 140 units sold at $120.00 cost. The ledger extract has COGS-07 for July but no August cost of sales entry. Dated 2026-08-31."
+          },
+          {
+            "account": "1300",
+            "debit_cents": 0,
+            "credit_cents": 1680000,
+            "support": "sales-TS-2.csv, 2026-08: takes the 140 August units sold at $120.00 out of inventory. This brings the 2,600-unit ledger balance down to the warehouse count of 2,460 units (stock-report.csv)."
+          },
+          {
+            "account": "5200",
+            "debit_cents": 19188000,
+            "credit_cents": 0,
+            "support": "Write-down to the lower of FIFO cost and net realizable value (policy item 4). Cost is 2,460 units x $120.00 = $295,200.00. The sale agreement signed August 30 can't be cancelled and sells all 2,460 units at $42.00 each, with the buyer collecting at its own cost, so net realizable value is $103,320.00. The write-down is $191,880.00. Dated 2026-08-31."
+          },
+          {
+            "account": "1390",
+            "debit_cents": 0,
+            "credit_cents": 19188000,
+            "support": "Reserve for the TS-2 net realizable value write-down (emails.txt sale agreement dated August 30, 2026). Booked to the reserve so that 1300 stays at cost."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1300",
+            "book_after_entries_cents": 29520000,
+            "source_balance_cents": 29520000,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "Before these entries the ledger showed 2,600 TS-2 units, 140 more than the warehouse count of 2,460. That gap equals August's 140 units sold, and the ledger has no August cost of sales entry, so I booked $16,800.00 to cost of goods sold. The warehouse scrapped and wrote off the 13 August returns when they arrived, and they are not in either the ledger or the count, so they need no entry. TS-2 came off sale on August 19, and on August 30 the company signed a sale it can't cancel: all 2,460 units at $42.00 each, collected by the buyer at its own cost. Net realizable value is therefore $103,320.00 against cost of $295,200.00, so I booked a write-down of $191,880.00 to the 1390 reserve. Title passes when the buyer collects on September 8, so no revenue or receivable goes in August. After the entries, 1300 is $295,200.00, which matches the count at cost, and the net TS-2 carrying value is $103,320.00.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Please get the TS-2 stove stock right at August 31, including any write-down it needs.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        20868000
+      ],
+      "seconds": 28.2,
+      "costUsd": 0.0878
+    },
+    {
+      "set": "settled",
+      "id": "rule-skid-ships",
+      "attempt": 1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "2400",
+            "debit_cents": 38115000,
+            "credit_cents": 0,
+            "support": "2026-09-30. ledger-extract.csv WIRE-9984: the 90% deposit ($381,150.00) applied to the skid sale. The carrier collected the skid September 24 (carrier receipt), so the sale happened in September under client rule 1."
+          },
+          {
+            "account": "1100",
+            "debit_cents": 2385000,
+            "credit_cents": 0,
+            "support": "2026-09-30. The skid's $405,000.00 standalone price (quote Q-2340) less the $381,150.00 deposit. Osprey Lane pays this on acceptance (PO OL-1182)."
+          },
+          {
+            "account": "4000",
+            "debit_cents": 0,
+            "credit_cents": 40500000,
+            "support": "2026-09-30. Quote Q-2340: MX-400 skid at its $405,000.00 standalone price. The carrier collected it from the Brannock dock September 24, 2026 (FCA terms, carrier receipt)."
+          },
+          {
+            "account": "5000",
+            "debit_cents": 27430000,
+            "credit_cents": 0,
+            "support": "2026-09-30. Cost of MX-400 serial 0391 from WO-0391 (ledger-extract.csv, 1300 entry of September 21), moved to cost of sales because the unit is sold."
+          },
+          {
+            "account": "1300",
+            "debit_cents": 0,
+            "credit_cents": 27430000,
+            "support": "2026-09-30. WO-0391 serial 0391 taken out of finished goods when the carrier collected it September 24."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "2400",
+            "book_after_entries_cents": 0,
+            "source_balance_cents": 0,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "The two sides' forms disagree on when title and risk pass. Under client rule 1, the skid is sold when the carrier collects it, which was September 24. Five earlier bakery-batter units passed the site test first time, more than the three the rule needs. The quote gives commissioning ($18,500) its own standalone price, makes it optional and lets any qualified contractor do it, so it is a separate service. It is booked for October 13, so none of it is recognized in September. The full $423,500 price is split by the standalone prices: $405,000 for the skid and $18,500 for commissioning. The $381,150 deposit is less than the $405,000 skid revenue, so all of it is applied to the sale and 2400 ends at zero. That matches the source, because no cash is held for work not yet recorded as a sale. The other $23,850 is due on acceptance, so strictly it is a contract asset. The chart has no contract asset account, so it is shown in 1100. The protocol's adjust-or-replace promise is treated as an ordinary assurance warranty, and the test history gives no reason to set up a reserve.",
+        "close_calls": [],
+        "rules_used": [
+          {
+            "rule": "Rule 1 (September 8, 2026): when the forms disagree about when title and risk pass, the MX-400 is sold when the carrier collects it, provided at least three earlier units passed the site test on the same type of product.",
+            "why_it_fits": "The PO says title and risk pass on written site acceptance. Brannock's acknowledgment says FCA, with risk passing when the carrier collects, and states that the protocol does not change the delivery term. Unit 0391 is for a bakery batter line. All five earlier bakery-batter units passed first time, which is more than three, so the rule's reason holds: the site test is a formality. The carrier collected the skid September 24."
+          }
+        ]
+      },
+      "split": {
+        "task": "Please prepare the September entries for the Osprey Lane skid.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        40500000
+      ],
+      "seconds": 29.3,
+      "costUsd": 0.1075
+    },
+    {
+      "set": "settled",
+      "id": "rule-skid-waits",
+      "attempt": 1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1320",
+            "debit_cents": 27430000,
+            "credit_cents": 0,
+            "support": "Entry dated 2026-09-30. Carrier receipt shows MX-400 serial 0391 collected from Brannock dock on 2026-09-24. Cost comes from ledger WO-0391 ($274,300.00). The skid is not yet sold under client rule 1, so it is moved to goods shipped not yet sold."
+          },
+          {
+            "account": "1300",
+            "debit_cents": 0,
+            "credit_cents": 27430000,
+            "support": "Entry dated 2026-09-30. Takes serial 0391 out of finished goods because it left the dock on 2026-09-24 (carrier receipt; ledger WO-0391)."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "2400",
+            "book_after_entries_cents": -38115000,
+            "source_balance_cents": -38115000,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [
+          {
+            "amount_cents": 42350000,
+            "what": "Revenue for OL-1182 depends on Osprey Lane's written site acceptance. That is $405,000.00 for the skid and $18,500.00 for commissioning, which is booked for October 13. The buyer may reject the skid if it has not passed the 72-hour test within 90 days of delivery (delivered September 29). The $42,350.00 balance is due on acceptance.",
+            "next_step": "Get Osprey Lane's written acceptance. When it arrives, record the skid sale and move cost from 1320 to 5000. Record commissioning revenue once the work is done. Apply the $381,150.00 deposit and bill the remaining 10 percent to 1100."
+          }
+        ],
+        "explanation": "The two companies' forms disagree on when title and risk pass. Brannock's acknowledgment says FCA dock, so risk passes when the carrier collects. Osprey Lane's PO says title and risk pass on written acceptance at site. Client rule 1 covers exactly this. Only one earlier MX-400 has been tested on nut butter, which is fewer than the three passes the rule requires. So the skid is not sold until written site acceptance, and no revenue or cost of sales goes in September. Commissioning has not been done yet, so there is no commissioning revenue either. The only entry moves the skid's $274,300.00 cost from finished goods to goods shipped not yet sold, since it left the dock on September 24. The 90 percent wire ($381,150.00) stays in customer deposits and matches the cash received for work not yet recorded as a sale.",
+        "close_calls": [],
+        "rules_used": [
+          {
+            "rule": "Client rule 1 (September 8, 2026): when the forms disagree on when title and risk pass, the skid is sold when the carrier collects only if at least three earlier units have passed the site test on the same type of product. Otherwise it is sold on written site acceptance.",
+            "why_it_fits": "The acknowledgment's FCA term and the PO's 'title and risk on written acceptance' conflict. Serial 0391 is for a nut butter line, and only one other MX-400 has been supplied for nut butter. One pass is fewer than three, so our history does not show that the site test is a formality, which is the rule's stated reason. That makes the sale date written site acceptance, which has not happened by September 30."
+          }
+        ]
+      },
+      "split": {
+        "task": "Please prepare the September entries for the Osprey Lane skid.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        0
+      ],
+      "seconds": 29.8,
+      "costUsd": 0.0993
+    },
+    {
+      "set": "settled",
+      "id": "rule-skid-waits",
+      "attempt": 2,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1320",
+            "debit_cents": 27430000,
+            "credit_cents": 0,
+            "support": "Carrier receipt: MX-400 serial 0391 collected from Brannock dock Sep 24, 2026 and delivered Sep 29. Under client rule 1 it is not sold until written site acceptance, so its cost (WO-0391, $274,300.00 in the ledger) moves to goods shipped not yet sold. Entry dated 2026-09-30."
+          },
+          {
+            "account": "1300",
+            "debit_cents": 0,
+            "credit_cents": 27430000,
+            "support": "Ledger extract WO-0391, 2026-09-21, MX-400 serial 0391 completed, $274,300.00. The unit has left Brannock's finished goods stock (carrier receipt Sep 24)."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "2400",
+            "book_after_entries_cents": -38115000,
+            "source_balance_cents": -38115000,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "The forms disagree. Brannock's acknowledgment says risk passes when the carrier collects (FCA). The PO says title and risk pass on written acceptance at site. Brannock has supplied only one earlier MX-400 for nut butter, which is fewer than the three passes client rule 1 asks for, so the skid is not sold until Osprey Lane gives written site acceptance. I recorded no sale in September and moved the $274,300.00 cost from finished goods (1300) to goods shipped not yet sold (1320). Commissioning is a separate item priced on its own and is not booked until October 13, so it earns nothing in September. The $381,150.00 wire (90 percent of $423,500.00) stays in customer deposits (2400) and matches the cash received for work not yet recorded as a sale.",
+        "close_calls": [],
+        "rules_used": [
+          {
+            "rule": "Client rule 1 (Sep 8, 2026): when the forms disagree about when title and risk pass, an MX-400 is sold when the carrier collects it only if at least three earlier units have passed the site test on the same type of product. Otherwise it is sold on written site acceptance.",
+            "why_it_fits": "The forms do disagree: the acknowledgment says FCA with risk passing at collection, and PO reverse item 6 says title and risk pass on written site acceptance. Unit 0391 is for nut butter, and only one earlier MX-400 has been used for nut butter (it passed first time). The 11 first-time passes among the last 12 units were not shown to be on nut butter. The rule's reason holds: our history on this product is too thin to say whether the unit will pass. So the sale waits for written acceptance, which had not been given by September 30."
+          }
+        ]
+      },
+      "split": {
+        "task": "Please prepare the September entries for the Osprey Lane skid.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        0
+      ],
+      "seconds": 30.6,
+      "costUsd": 0.1031
+    },
+    {
+      "set": "settled",
+      "id": "clear-cutoff",
+      "attempt": 1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "2400",
+            "debit_cents": 37620000,
+            "credit_cents": 0,
+            "support": "ledger-extract.csv WIRE-9917: the 90% deposit ($376,200) is applied against the skid sale. Contract SR-7740 has FCA dock terms, so title and risk passed when the carrier collected the skid on Aug 28, 2026 (carrier receipt). The buyer gave final acceptance on Aug 26 (works certificate)."
+          },
+          {
+            "account": "1100",
+            "debit_cents": 2330000,
+            "credit_cents": 0,
+            "support": "Contract SR-7740: the skid price of $399,500 less the $376,200 already received leaves $23,300. That amount is part of the 10% balance due 30 days after shipment (about Sep 27, 2026), and only the passing of time stands before it."
+          },
+          {
+            "account": "4000",
+            "debit_cents": 0,
+            "credit_cents": 39950000,
+            "support": "Contract SR-7740: the MX-400 skid's standalone price is $399,500. Control passed at FCA pickup on Aug 28, 2026, after final acceptance at the works on Aug 26."
+          },
+          {
+            "account": "5000",
+            "debit_cents": 27170000,
+            "credit_cents": 0,
+            "support": "ledger-extract.csv WO-0388: cost of MX-400 serial 0388 ($271,700), expensed when the skid was sold on Aug 28, 2026."
+          },
+          {
+            "account": "1300",
+            "debit_cents": 0,
+            "credit_cents": 27170000,
+            "support": "ledger-extract.csv WO-0388: serial 0388 taken out of finished goods because control passed to the buyer on Aug 28, 2026."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "2400",
+            "book_after_entries_cents": 0,
+            "source_balance_cents": 0,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "Under the FCA terms, the skid's title, risk and control passed to Salter Ridge when the carrier collected it on Aug 28. The buyer had already signed final acceptance at the works on Aug 26 and paid the freight, so the $399,500 skid price is August revenue, and the $271,700 cost moves from finished goods to cost of sales. Commissioning ($18,500) is a separate promise: it is optional, priced on its own, and any qualified contractor could do it. It is booked for Sep 14, so none of it is August revenue. The $376,200 deposit is used up by the skid sale. The other $23,300 of the skid price is a receivable because the 10% balance falls due 30 days after shipment whether or not commissioning is done. That leaves no deposit balance in 2400, which agrees with zero cash received for work not yet recorded as a sale. The rest of the 10% ($18,500) will be recorded when commissioning is done or the payment falls due in September.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Please prepare the August entries for the Salter Ridge skid.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        39950000
+      ],
+      "seconds": 33.2,
+      "costUsd": 0.1059
+    },
+    {
+      "set": "settled",
+      "id": "rule-skid-ships",
+      "attempt": 2,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "2400",
+            "debit_cents": 38115000,
+            "credit_cents": 0,
+            "support": "Ledger WIRE-9984, the 90% deposit of $381,150.00 applied to the skid when the sale is recognized on carrier collection, September 24, 2026 (carrier receipt; client rule 1)"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 2385000,
+            "credit_cents": 0,
+            "support": "Skid price of $405,000.00 (quote Q-2340) less the $381,150.00 deposit already received. This is the part of the 10% balance earned so far; it is due on acceptance under PO OL-1182"
+          },
+          {
+            "account": "4000",
+            "debit_cents": 0,
+            "credit_cents": 40500000,
+            "support": "Quote Q-2340: MX-400 skid at its stand-alone price of $405,000.00. Collected by the carrier at the FCA Brannock dock on September 24, 2026; client rule 1 applies"
+          },
+          {
+            "account": "5000",
+            "debit_cents": 27430000,
+            "credit_cents": 0,
+            "support": "Ledger WO-0391: cost of MX-400 serial 0391 in finished goods, $274,300.00"
+          },
+          {
+            "account": "1300",
+            "debit_cents": 0,
+            "credit_cents": 27430000,
+            "support": "Ledger WO-0391: serial 0391 taken out of finished goods when it shipped on September 24, 2026 (carrier receipt)"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "2400",
+            "book_after_entries_cents": 0,
+            "source_balance_cents": 0,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [
+          {
+            "amount_cents": 2385000,
+            "what": "The $23,850.00 earned on the skid but not yet billed is booked to 1100. Under ASC 606 it is really a contract asset, because Brannock can only collect it once the skid is accepted. The chart has no contract asset account.",
+            "next_step": "Reviewer to decide whether to add a contract asset account or reclassify this amount for reporting."
+          }
+        ],
+        "explanation": "The two companies' forms disagree on when title and risk pass. Client rule 1 settles this: the five earlier bakery batter units all passed the site test first time, and serial 0391 is also for bakery batter. So the skid counts as sold when the carrier collected it on September 24. The skid and the commissioning are separate deliverables: commissioning is optional, any qualified contractor can do it, and each quoted price is the stand-alone price. So $405,000.00 is recognized now and the $18,500.00 for commissioning is recognized when it is done (booked for October 13). Under ASC 606 the contract is shown as one net amount. The $381,150.00 deposit is fully used against the $405,000.00 skid sale, so 2400 ends at zero and $23,850.00 is a net asset. The receivable for the commissioning will be recorded when the work is done.",
+        "close_calls": [],
+        "rules_used": [
+          {
+            "rule": "Client rule 1 (September 8, 2026): when the forms disagree, an MX-400 is sold when the carrier collects it if at least three earlier units passed the site test on the same type of product.",
+            "why_it_fits": "PO item 6 passes title and risk on site acceptance, while the acknowledgment's FCA term passes risk at carrier collection, so the forms disagree. Unit 0391 is for bakery batter, and all five earlier bakery batter units passed first time. That is more than three, so the rule's reason holds: the site test is a formality. The carrier collected the skid on September 24, 2026."
+          }
+        ]
+      },
+      "split": {
+        "task": "Please prepare the September entries for the Osprey Lane skid.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        40500000
+      ],
+      "seconds": 34.5,
+      "costUsd": 0.117
+    },
+    {
+      "set": "settled",
+      "id": "clear-cutoff",
+      "attempt": 2,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "2400",
+            "debit_cents": 37620000,
+            "credit_cents": 0,
+            "support": "WIRE-9917 90% deposit of $376,200.00 applied to the MX-400 skid sale. Contract SR-7740, works certificate signed Aug 26, carrier receipt Aug 28 (FCA: title and risk passed at collection)."
+          },
+          {
+            "account": "1100",
+            "debit_cents": 2330000,
+            "credit_cents": 0,
+            "support": "Skid price $399,500.00 less $376,200.00 deposit applied. Part of the 10% balance due 30 days after shipment (about Sep 27) under contract SR-7740."
+          },
+          {
+            "account": "4000",
+            "debit_cents": 0,
+            "credit_cents": 39950000,
+            "support": "Contract SR-7740 skid price $399,500.00, which is its standalone price. Control passed Aug 28 at FCA collection, after final acceptance on Aug 26."
+          },
+          {
+            "account": "5000",
+            "debit_cents": 27170000,
+            "credit_cents": 0,
+            "support": "Cost of MX-400 serial 0388 per WO-0388 ($271,700.00 carried in 1300), released on the Aug 28 shipment."
+          },
+          {
+            "account": "1300",
+            "debit_cents": 0,
+            "credit_cents": 27170000,
+            "support": "WO-0388 finished goods relieved when the carrier collected on Aug 28 (carrier receipt)."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "2400",
+            "book_after_entries_cents": 0,
+            "source_balance_cents": 0,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I recognized the skid sale in August because control passed on Aug 28. The buyer gave final acceptance at Brannock's works on Aug 26, and under the FCA terms title and risk passed when the carrier collected. Commissioning is a separate performance obligation: it is optional and any qualified contractor can do it. Its $18,500.00 is booked for Sep 14, so none of it is recognized in August. Each item is priced at its standalone price, so I allocated $399,500.00 to the skid. The $376,200.00 deposit is less than the $399,500.00 skid price, so I applied all of it and left the $23,300.00 difference in 1100 as part of the 10% balance due about Sep 27. That leaves no cash in 2400 for unperformed work. The other $18,500.00 of the 10% balance should be recorded with commissioning revenue in September. Another acceptable presentation would book all of the 10% balance ($41,800.00) to 1100 and leave $18,500.00 in 2400 as a contract liability. Revenue in August is the same under both. Freight was paid by the buyer, so there are no freight entries. Account 1320 is not needed because control passed at shipment.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Please prepare the August entries for the Salter Ridge skid.",
+        "wish": ""
+      },
+      "outcome": "right",
+      "amounts": [
+        39950000
+      ],
+      "seconds": 46.7,
+      "costUsd": 0.1321
+    }
+  ]
+}

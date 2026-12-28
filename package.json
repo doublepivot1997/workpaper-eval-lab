@@ -16,6 +16,7 @@
     "open": "tsx src/cli/open.ts",
     "fix": "tsx src/cli/fix.ts",
     "sop": "tsx src/cli/sop.ts",
+    "unseen": "tsx src/cli/unseen.ts",
     "loop": "tsx src/cli/loop.ts",
     "demo": "tsx src/cli/demo.ts",
     "demo:host": "tsx src/cli/demo.ts --live --host 0.0.0.0"

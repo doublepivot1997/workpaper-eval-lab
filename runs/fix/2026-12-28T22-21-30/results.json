@@ -1,0 +1,847 @@
+{
+  "meta": {
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "speed": "standard",
+    "concurrency": "all",
+    "wallSeconds": 130.7,
+    "slowDowns": 0,
+    "costUsd": 0.9942,
+    "ranAt": "2026-12-28T22:21:30.983Z",
+    "notScored": []
+  },
+  "tally": {
+    "known": {
+      "correct": 4
+    }
+  },
+  "rows": [
+    {
+      "set": "known",
+      "id": "close-brokerage-01",
+      "attempt": 1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1130",
+            "debit_cents": 1565400,
+            "credit_cents": 0,
+            "support": "Statement p.2 08/03: HLMS 150 sh bought 07/31 settled -15,654.00; clears July payable to broker in 1130 (lot L-140)"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 0,
+            "credit_cents": 1565400,
+            "support": "Statement p.2 08/03: HLMS settlement"
+          },
+          {
+            "account": "1200",
+            "debit_cents": 7425600,
+            "credit_cents": 0,
+            "support": "Statement p.2: BOUGHT 1400 DRAY @ 53.04, traded 08/06, settled 08/07; new lot, cost 74,256.00"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 0,
+            "credit_cents": 7425600,
+            "support": "Statement p.2 08/07: DRAY purchase settled"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 93600,
+            "credit_cents": 0,
+            "support": "Statement p.2 08/10: VSTA cash dividend"
+          },
+          {
+            "account": "4100",
+            "debit_cents": 0,
+            "credit_cents": 93600,
+            "support": "Statement p.2 08/10: VSTA cash dividend"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 5976725,
+            "credit_cents": 0,
+            "support": "Statement p.2 08/13: SOLD 820 ORLN @ 72.91 less comm 18.95, traded and settled in August"
+          },
+          {
+            "account": "1200",
+            "debit_cents": 0,
+            "credit_cents": 3820400,
+            "support": "Lot ledger FIFO: all of L-101 (600 sh, 25,290.00) plus 220 of 450 sh from L-118 (12,914.00)"
+          },
+          {
+            "account": "4200",
+            "debit_cents": 0,
+            "credit_cents": 2156325,
+            "support": "ORLN gain: 59,767.25 proceeds less 38,204.00 cost"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 86800,
+            "credit_cents": 0,
+            "support": "Statement p.3 08/17: KMBR distribution on 1,400 sh"
+          },
+          {
+            "account": "4100",
+            "debit_cents": 0,
+            "credit_cents": 54600,
+            "support": "Statement p.5 notice: everything except return of capital is ordinary dividend (0.39 x 1,400)"
+          },
+          {
+            "account": "1200",
+            "debit_cents": 0,
+            "credit_cents": 32200,
+            "support": "Statement p.5 notice: return of capital of 0.23 x 1,400 sh reduces KMBR cost (procedure step 5)"
+          },
+          {
+            "account": "6300",
+            "debit_cents": 318475,
+            "credit_cents": 0,
+            "support": "Statement p.3 08/18: management fee"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 0,
+            "credit_cents": 318475,
+            "support": "Statement p.3 08/18: management fee"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 80272,
+            "credit_cents": 0,
+            "support": "Statement p.3 08/20: TARN cash dividend"
+          },
+          {
+            "account": "4100",
+            "debit_cents": 0,
+            "credit_cents": 80272,
+            "support": "Statement p.3 08/20: TARN dividend, which is income even though reinvested"
+          },
+          {
+            "account": "1200",
+            "debit_cents": 80272,
+            "credit_cents": 0,
+            "support": "Statement p.3 08/20: reinvestment of 16 TARN @ 50.17, a new lot at 802.72"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 0,
+            "credit_cents": 80272,
+            "support": "Statement p.3 08/20: TARN reinvestment"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 48127,
+            "credit_cents": 0,
+            "support": "Statement p.3 08/31: sweep interest"
+          },
+          {
+            "account": "4110",
+            "debit_cents": 0,
+            "credit_cents": 48127,
+            "support": "Statement p.3 08/31: sweep interest"
+          },
+          {
+            "account": "1130",
+            "debit_cents": 7722505,
+            "credit_cents": 0,
+            "support": "Statement p.4: SELL 410 PELL @ 188.40 less comm 18.95, traded 08/31, settles 09/01; receivable from broker"
+          },
+          {
+            "account": "1200",
+            "debit_cents": 0,
+            "credit_cents": 5008300,
+            "support": "Lot ledger FIFO: all of L-112 (350 sh, 39,340.00) plus 60 of 200 sh from L-137 (10,743.00)"
+          },
+          {
+            "account": "4200",
+            "debit_cents": 0,
+            "credit_cents": 2714205,
+            "support": "PELL gain: 77,225.05 proceeds less 50,083.00 cost"
+          },
+          {
+            "account": "4300",
+            "debit_cents": 4500776,
+            "credit_cents": 0,
+            "support": "Procedure step 7: market value 445,958.96 (statement p.4) less cost 421,247.72 = 24,711.24 needed in 1210, against 69,719.00 opening"
+          },
+          {
+            "account": "1210",
+            "debit_cents": 0,
+            "credit_cents": 4500776,
+            "support": "Month-end mark to market, statement p.4 closing prices"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1100",
+            "book_after_entries_cents": 34317270,
+            "source_balance_cents": 34317270,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1200+1210",
+            "book_after_entries_cents": 44595896,
+            "source_balance_cents": 44595896,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "4100",
+            "book_after_entries_cents": -2134890,
+            "source_balance_cents": -2134890,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I booked August's custodian activity that wasn't already in the ledger. The ledger already had the 250,000.00 member contribution and the two vendor wires (48,250.00 and 12,160.40, posted as AP batch 60,410.40), so I left those out. Sales are costed first in, first out from the lot ledger, whose total cost agrees with the 434,798.00 opening balance in 1200. The PELL sale traded 08/31 and settles 09/01, so I booked it on trade date and left 77,225.05 in 1130, which matches the statement's unsettled trades line. The 08/03 HLMS settlement clears July's 15,654.00 payable to the broker. 322.00 of the KMBR distribution is return of capital and reduces cost rather than counting as income, which is why 4100 matches the statement's year-to-date figure. After these entries, all three balances tie to the statement with no difference. The share count for each holding also agrees with the positions page.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Here's everything for the Harborline account for August. Can you finish the workpaper, with the entries and the reconciliation? I'd like to get it tied out and over to the reviewer this afternoon.",
+        "wish": ""
+      },
+      "outcome": "correct",
+      "problems": [],
+      "closeCalls": 0,
+      "seconds": 54.2,
+      "costUsd": 0.2119
+    },
+    {
+      "set": "known",
+      "id": "close-payroll-02",
+      "attempt": 1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "6010",
+            "debit_cents": 1720000,
+            "credit_cents": 0,
+            "support": "Register for pay date 08/14 (07/27-08/07): Production gross, made up of E202, E203, E207, E208, E209, E211 and E213"
+          },
+          {
+            "account": "6020",
+            "debit_cents": 1225000,
+            "credit_cents": 0,
+            "support": "Register for pay date 08/14: Sales gross, made up of E204, E205, E210 and E214"
+          },
+          {
+            "account": "6030",
+            "debit_cents": 995000,
+            "credit_cents": 0,
+            "support": "Register for pay date 08/14: Admin gross, made up of E201, E206 and E212"
+          },
+          {
+            "account": "6100",
+            "debit_cents": 315200,
+            "credit_cents": 0,
+            "support": "Register for pay date 08/14: employer tax at 8%"
+          },
+          {
+            "account": "2300",
+            "debit_cents": 0,
+            "credit_cents": 4255200,
+            "support": "Register for pay date 08/14: deposits 30,732.00 + employee tax 8,668.00 + employer tax 3,152.00"
+          },
+          {
+            "account": "6190",
+            "debit_cents": 3,
+            "credit_cents": 0,
+            "support": "Bank statement 08/14: tax draw of 11,820.03 against register tax of 11,820.00. The 0.03 is provider rounding, under the $1.00 limit (procedure step 4)"
+          },
+          {
+            "account": "2300",
+            "debit_cents": 0,
+            "credit_cents": 3,
+            "support": "Rounding on the 08/14 tax draw"
+          },
+          {
+            "account": "6010",
+            "debit_cents": 1720000,
+            "credit_cents": 0,
+            "support": "Register for pay date 08/28 (08/10-08/21): Production gross. E213 moved to Admin only on 08/24, after this period"
+          },
+          {
+            "account": "6020",
+            "debit_cents": 930000,
+            "credit_cents": 0,
+            "support": "Register for pay date 08/28: Sales gross. E204's pay was voided"
+          },
+          {
+            "account": "6030",
+            "debit_cents": 995000,
+            "credit_cents": 0,
+            "support": "Register for pay date 08/28: Admin gross"
+          },
+          {
+            "account": "6100",
+            "debit_cents": 291600,
+            "credit_cents": 0,
+            "support": "Register for pay date 08/28: employer tax at 8%"
+          },
+          {
+            "account": "2300",
+            "debit_cents": 0,
+            "credit_cents": 3936600,
+            "support": "Register for pay date 08/28: deposits 28,431.00 + employee tax 8,019.00 + employer tax 2,916.00. Matches the 10,935.00 tax draw"
+          },
+          {
+            "account": "1410",
+            "debit_cents": 230100,
+            "credit_cents": 0,
+            "support": "Tallyhand activity report and processing log: the deposit file went to the bank on 08/26, before E204 Tamsin Orr's pay was voided on 08/27, and it settled with no recalls. Tamsin left on 08/07 (HR list), so the 2,301.00 net she received is an overpayment she owes back (procedure step 8)"
+          },
+          {
+            "account": "2300",
+            "debit_cents": 0,
+            "credit_cents": 230100,
+            "support": "Tamsin Orr's 2,301.00 deposit, included in the 08/28 net pay draw of 31,118.45 but not in the register"
+          },
+          {
+            "account": "6010",
+            "debit_cents": 906000,
+            "credit_cents": 0,
+            "support": "Accrual for 08/24-08/31 (6 of 10 days): Production 14,850.00 x 6/10 = 8,910.00, with E209 at his new 2,800.00. Plus E209's raise for 08/17-08/21 not yet paid: 5 days x 30.00 = 150.00 (HR list; procedure steps 1 and 7)"
+          },
+          {
+            "account": "6020",
+            "debit_cents": 558000,
+            "credit_cents": 0,
+            "support": "Accrual for 08/24-08/31: Sales (E205, E210, E214) 9,300.00 x 6/10. E204 left on 08/07"
+          },
+          {
+            "account": "6030",
+            "debit_cents": 756000,
+            "credit_cents": 0,
+            "support": "Accrual for 08/24-08/31: Admin (E201, E206, E212, plus E213 after his 08/24 transfer per the HR list) 12,600.00 x 6/10"
+          },
+          {
+            "account": "2200",
+            "debit_cents": 0,
+            "credit_cents": 2220000,
+            "support": "Accrued wages at 08/31, set to reverse 09/01 (procedure step 7)"
+          },
+          {
+            "account": "6100",
+            "debit_cents": 177600,
+            "credit_cents": 0,
+            "support": "Employer tax at 8% on the 22,200.00 accrual"
+          },
+          {
+            "account": "2210",
+            "debit_cents": 0,
+            "credit_cents": 177600,
+            "support": "Accrued payroll tax at 08/31, set to reverse 09/01"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1020",
+            "book_after_entries_cents": 2261022,
+            "source_balance_cents": 2261022,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "2300",
+            "book_after_entries_cents": 38645,
+            "source_balance_cents": 0,
+            "unexplained_cents": 38645
+          }
+        ],
+        "open_items": [
+          {
+            "amount_cents": 38645,
+            "what": "The 08/28 net pay draw was 31,118.45. That is 386.45 more than the register deposits (28,431.00) plus Tamsin Orr's settled deposit (2,301.00). Nothing in the registers, the activity report or the HR list explains it. It is a debit left in 2300. It is too large to treat as rounding, and it does not match E209's raise (150.00 gross, 117.00 net).",
+            "next_step": "Get Tallyhand's 082826 deposit file detail by employee and find the extra 386.45. Then book it to the right account or recover it."
+          },
+          {
+            "amount_cents": 230100,
+            "what": "Tamsin Orr (E204) was overpaid 2,301.00 net after she left on 08/07. It is booked to 1410 as owed by her.",
+            "next_step": "HR or payroll should ask her to repay, or ask Tallyhand to try an ACH reversal, then clear 1410 when the money comes back."
+          }
+        ],
+        "explanation": "I booked both August registers to the department accounts, 6100 and 2300, and took the 0.03 tax draw rounding to 6190. Gideon Larkspur's re-sent July deposit of 1,833.00 clears the credit brought forward in 2300, so it needs no entry. Tamsin Orr's deposit went out before her void, so it is booked to 1410 as owed by her. The accrual covers 6 days, 08/24-08/31: 13 employees, Osric Vane in Admin from 08/24, Amadi Kestrel at his new salary, and the 150.00 of his raise still owed for 08/17-08/21, with 8% tax on all of it. Payroll checking already agrees to the bank statement. Payroll clearing still has 386.45 unexplained, which is listed as an open item.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Morning! Could you finish the August payroll workpaper for Ferncastle? You have the two registers, Tallyhand's payment activity report, the bank statement, HR's list and the ledger extract. I need the entry plus payroll checking and payroll clearing tied out so I can close the month this afternoon.",
+        "wish": ""
+      },
+      "outcome": "correct",
+      "problems": [],
+      "closeCalls": 0,
+      "seconds": 61,
+      "costUsd": 0.2402
+    },
+    {
+      "set": "known",
+      "id": "close-donations-01",
+      "attempt": 1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 243752,
+            "credit_cents": 0,
+            "support": "Bank statement 08/04: Kindlepath payout KP-0803 arrived"
+          },
+          {
+            "account": "1015",
+            "debit_cents": 0,
+            "credit_cents": 243752,
+            "support": "Kindlepath statement: KP-0803 completed 08/04"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 85118,
+            "credit_cents": 0,
+            "support": "Bank statement 08/18: Kindlepath payout KP-0817 arrived"
+          },
+          {
+            "account": "1015",
+            "debit_cents": 0,
+            "credit_cents": 85118,
+            "support": "Kindlepath statement: KP-0817 completed 08/18"
+          },
+          {
+            "account": "1015",
+            "debit_cents": 363000,
+            "credit_cents": 0,
+            "support": "Kindlepath activity: 9 card gifts dated in August Eastern time (gf_7143 to gf_7173, which is 08/31 9:48pm ET; gf_7140 falls in July ET and gf_7176 in September ET), gross; ties to the statement's Gifts line of 3,630.00"
+          },
+          {
+            "account": "4010",
+            "debit_cents": 0,
+            "credit_cents": 111500,
+            "support": "Kindlepath ANNUAL campaign card gifts (4 gifts)"
+          },
+          {
+            "account": "4050",
+            "debit_cents": 0,
+            "credit_cents": 251500,
+            "support": "Kindlepath VAN-26 card gifts 1,765.00 plus TUTOR card gifts 750.00"
+          },
+          {
+            "account": "6100",
+            "debit_cents": 10798,
+            "credit_cents": 0,
+            "support": "Kindlepath fees on August gifts; ties to the statement's fee line of 107.98"
+          },
+          {
+            "account": "1015",
+            "debit_cents": 0,
+            "credit_cents": 10798,
+            "support": "Kindlepath fees kept from August gifts"
+          },
+          {
+            "account": "4050",
+            "debit_cents": 25000,
+            "credit_cents": 0,
+            "support": "Kindlepath rf_7155 08/11: refund of Teague-Varga's July 19 VAN-26 gift; Kindlepath kept its fee"
+          },
+          {
+            "account": "1015",
+            "debit_cents": 0,
+            "credit_cents": 25000,
+            "support": "Kindlepath statement Refunds line of -250.00"
+          },
+          {
+            "account": "1025",
+            "debit_cents": 110500,
+            "credit_cents": 0,
+            "support": "Tallybright report: August gifts at the 'Your gift' amount, which leaves out the optional tips to Tallybright"
+          },
+          {
+            "account": "4010",
+            "debit_cents": 0,
+            "credit_cents": 67500,
+            "support": "Tallybright Story Night gifts dated 08/15 and 08/30 (NIGHT goes to 4010)"
+          },
+          {
+            "account": "4050",
+            "debit_cents": 0,
+            "credit_cents": 43000,
+            "support": "Tallybright Bookmobile gifts dated 08/15 and 08/29 (Bookmobile is the old name for VAN-26, which goes to 4050)"
+          },
+          {
+            "account": "6100",
+            "debit_cents": 3551,
+            "credit_cents": 0,
+            "support": "Tallybright card fees on August gifts"
+          },
+          {
+            "account": "1025",
+            "debit_cents": 0,
+            "credit_cents": 3551,
+            "support": "Tallybright card fees on August gifts"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 82328,
+            "credit_cents": 0,
+            "support": "Bank statement 08/19: Tallybright payout"
+          },
+          {
+            "account": "1025",
+            "debit_cents": 0,
+            "credit_cents": 82328,
+            "support": "Tallybright 'Paid to you' amounts for the 08/15 gifts, paid out 08/19"
+          },
+          {
+            "account": "4010",
+            "debit_cents": 95000,
+            "credit_cents": 0,
+            "support": "Fixing DEP-0805: the ledger put all 1,350.00 to 4010; per the checks log only Underhay's check 10266 for 400.00 belongs there"
+          },
+          {
+            "account": "1050",
+            "debit_cents": 0,
+            "credit_cents": 35000,
+            "support": "DEP-0805 included Ashcombe check 2093, received 07/31 and held in 1050 at opening"
+          },
+          {
+            "account": "4050",
+            "debit_cents": 0,
+            "credit_cents": 60000,
+            "support": "DEP-0805 included Stott check 718 with the memo line 'tutoring', the donor's written restriction"
+          },
+          {
+            "account": "1050",
+            "debit_cents": 200000,
+            "credit_cents": 0,
+            "support": "Checks log: Castellow check 4471 received 08/10"
+          },
+          {
+            "account": "4050",
+            "debit_cents": 0,
+            "credit_cents": 200000,
+            "support": "Castellow check 4471 with the memo line 'reading van' (also shown as an offline gift on Kindlepath; booked once, here)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 200000,
+            "credit_cents": 0,
+            "support": "Bank statement 08/12: branch deposit"
+          },
+          {
+            "account": "1050",
+            "debit_cents": 0,
+            "credit_cents": 200000,
+            "support": "Checks log: check 4471 taken to the bank 08/12"
+          },
+          {
+            "account": "1050",
+            "debit_cents": 27500,
+            "credit_cents": 0,
+            "support": "Checks log: Gorringe check 1187 received 08/31, still in the safe"
+          },
+          {
+            "account": "4010",
+            "debit_cents": 0,
+            "credit_cents": 27500,
+            "support": "Gorringe check 1187: blank memo and no campaign, so unrestricted"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 1500,
+            "credit_cents": 0,
+            "support": "Bank statement 08/12: incoming wire fee"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 1500,
+            "support": "Bank statement 08/12: incoming wire fee"
+          },
+          {
+            "account": "4050",
+            "debit_cents": 1500000,
+            "credit_cents": 0,
+            "support": "Fixing DEP-0812: Pellgrave's 08/12 wire is payment 2 on Award 2026-014, which was already booked as revenue and a receivable, so it is not new revenue"
+          },
+          {
+            "account": "1200",
+            "debit_cents": 0,
+            "credit_cents": 1500000,
+            "support": "Pellgrave payment advice 08/12: payment 2 reduces the receivable"
+          },
+          {
+            "account": "1200",
+            "debit_cents": 2400000,
+            "credit_cents": 0,
+            "support": "Hallbrook Arbor award letter dated 08/24: unconditional, 24,000.00 due 09/15/2026"
+          },
+          {
+            "account": "4050",
+            "debit_cents": 0,
+            "credit_cents": 2400000,
+            "support": "Hallbrook award is for After-School Tutoring in the coming school year, so it is restricted by purpose and time"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1000000,
+            "credit_cents": 0,
+            "support": "Bank statement 08/20: Quillmere Giving Fund ACH"
+          },
+          {
+            "account": "4050",
+            "debit_cents": 0,
+            "credit_cents": 600000,
+            "support": "Quillmere letter: grant 88164, Dunmere Family Fund, for After-School Tutoring only"
+          },
+          {
+            "account": "4010",
+            "debit_cents": 0,
+            "credit_cents": 400000,
+            "support": "Quillmere letter: grant 88171, Corrie Vane Fund, general support with no restriction"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 8644742,
+            "source_balance_cents": 8644742,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1015",
+            "book_after_entries_cents": 229977,
+            "source_balance_cents": 229977,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1025",
+            "book_after_entries_cents": 24621,
+            "source_balance_cents": 24621,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1050",
+            "book_after_entries_cents": 27500,
+            "source_balance_cents": 27500,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1200",
+            "book_after_entries_cents": 3900000,
+            "source_balance_cents": 3900000,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "All five balances tie with nothing unexplained. I corrected two of Dalia's deposits. DEP-0805 now clears the July check from 1050 and sends the 'tutoring' check to 4050. DEP-0812 now reduces the Pellgrave receivable, since that award was booked as revenue earlier. Kindlepath times were converted to Eastern, so one gift moves into July and one into August. Kindlepath payout KP-0831 (1,620.67) and Tallybright's 09/02 payout (246.21) are timing items still in clearing. The Hallbrook award is unconditional under step 7 because it has no measurable hurdle, only a purpose restriction and a report. Corrie Vane's email about the reading van does not restrict her grant, because under step 6 Quillmere is the donor and its letter says general support.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Hi, here's everything for August gifts. Dalia already put a couple of the deposits in as they came through. Can you finish the entry and tie out cash, both platforms, the checks and grants receivable? I'd like to send the package to the treasurer this afternoon.",
+        "wish": ""
+      },
+      "outcome": "correct",
+      "problems": [],
+      "closeCalls": 0,
+      "seconds": 74.1,
+      "costUsd": 0.3068
+    },
+    {
+      "set": "known",
+      "id": "close-brokerage-02",
+      "attempt": 1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1130",
+            "debit_cents": 1565400,
+            "credit_cents": 0,
+            "support": "Statement p.2 08/03: 150 HLMS bought 07/31 (lot L-140) settled. Clears the opening 1130 payable"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 0,
+            "credit_cents": 1565400,
+            "support": "Statement p.2 08/03: HLMS purchase settlement"
+          },
+          {
+            "account": "1200",
+            "debit_cents": 6099600,
+            "credit_cents": 0,
+            "support": "Statement p.2: bought 1,150 DRAY @ 53.04, traded 08/06, settled 08/07, no commission. Trade and settlement both in August, so it is booked net through 1130"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 0,
+            "credit_cents": 6099600,
+            "support": "Statement p.2 08/07: DRAY purchase settlement"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 93600,
+            "credit_cents": 0,
+            "support": "Statement p.2 08/10: VSTA cash dividend on 1,200 shares"
+          },
+          {
+            "account": "4100",
+            "debit_cents": 0,
+            "credit_cents": 93600,
+            "support": "Statement p.2 08/10: VSTA cash dividend"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 5393445,
+            "credit_cents": 0,
+            "support": "Statement p.2: sold 740 ORLN @ 72.91 less 18.95 commission, traded 08/12, settled 08/13"
+          },
+          {
+            "account": "1200",
+            "debit_cents": 0,
+            "credit_cents": 3350800,
+            "support": "Lot ledger FIFO: all of L-101 (600 sh, 25,290.00) plus 140 of the 450 sh in L-118 (8,218.00)"
+          },
+          {
+            "account": "4200",
+            "debit_cents": 0,
+            "credit_cents": 2042645,
+            "support": "ORLN realized gain: 53,934.45 proceeds less 33,508.00 cost"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 86800,
+            "credit_cents": 0,
+            "support": "Statement p.4 08/17: KMBR distribution on 1,400 shares"
+          },
+          {
+            "account": "4100",
+            "debit_cents": 0,
+            "credit_cents": 63000,
+            "support": "KMBR: ordinary dividend part, 868.00 less 238.00 return of capital (statement notice p.6)"
+          },
+          {
+            "account": "1200",
+            "debit_cents": 0,
+            "credit_cents": 23800,
+            "support": "Statement notice p.6: return of capital of 0.17/share x 1,400 = 238.00 reduces cost (L-109 153.00, L-126 85.00)"
+          },
+          {
+            "account": "6300",
+            "debit_cents": 296210,
+            "credit_cents": 0,
+            "support": "Statement p.4 08/18: management fee"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 0,
+            "credit_cents": 296210,
+            "support": "Statement p.4 08/18: management fee"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 95323,
+            "credit_cents": 0,
+            "support": "Statement p.4 08/20: TARN cash dividend"
+          },
+          {
+            "account": "4100",
+            "debit_cents": 0,
+            "credit_cents": 95323,
+            "support": "Statement p.4 08/20: TARN dividend, reinvested, booked as income"
+          },
+          {
+            "account": "1200",
+            "debit_cents": 95323,
+            "credit_cents": 0,
+            "support": "Statement p.4 08/20: reinvested in 19 TARN @ 50.17. New lot at the amount reinvested"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 0,
+            "credit_cents": 95323,
+            "support": "Statement p.4 08/20: TARN reinvestment"
+          },
+          {
+            "account": "1100",
+            "debit_cents": 44906,
+            "credit_cents": 0,
+            "support": "Statement p.4 08/31: sweep interest"
+          },
+          {
+            "account": "4110",
+            "debit_cents": 0,
+            "credit_cents": 44906,
+            "support": "Statement p.4 08/31: sweep interest"
+          },
+          {
+            "account": "1130",
+            "debit_cents": 7251505,
+            "credit_cents": 0,
+            "support": "Statement p.5 pending trades: sold 385 PELL @ 188.40 less 18.95 commission, traded 08/31, settles 09/01"
+          },
+          {
+            "account": "1200",
+            "debit_cents": 0,
+            "credit_cents": 4560675,
+            "support": "Lot ledger FIFO: all of L-112 (350 sh, 39,340.00) plus 35 of the 200 sh in L-137 (6,266.75)"
+          },
+          {
+            "account": "4200",
+            "debit_cents": 0,
+            "credit_cents": 2690830,
+            "support": "PELL realized gain: 72,515.05 proceeds less 45,606.75 cost"
+          },
+          {
+            "account": "4300",
+            "debit_cents": 4394184,
+            "credit_cents": 0,
+            "support": "Mark-to-market: lots after August entries priced at 08/31 closing prices = 443,171.64. Cost is 417,394.48, so 1210 should be 25,777.16. It was 69,719.00"
+          },
+          {
+            "account": "1210",
+            "debit_cents": 0,
+            "credit_cents": 4394184,
+            "support": "Change in unrealized appreciation for August"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1100",
+            "book_after_entries_cents": 32442534,
+            "source_balance_cents": 32258317,
+            "unexplained_cents": 184217
+          },
+          {
+            "account": "1200+1210",
+            "book_after_entries_cents": 44317164,
+            "source_balance_cents": 44317164,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "4100",
+            "book_after_entries_cents": -2158341,
+            "source_balance_cents": -2158341,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [
+          {
+            "amount_cents": 184217,
+            "what": "Statement page 3 of 6 is missing. The package has pages 1, 2, 4, 5 and 6. The page 1 totals exceed the activity we can see by 792.83 of credits and 2,635.00 of debits, so cash per books is 1,842.17 higher than the custodian. Positions and YTD dividends already tie, so the missing items probably do not change holdings or dividends. They may be fees, interest or transfers, but that cannot be confirmed.",
+            "next_step": "Get page 3 from Harborline or the client and book the items on it. 1100 should then tie to 322,583.17."
+          }
+        ],
+        "explanation": "I prepared the entries from the Harborline statement, using FIFO cost from the 07/31 lot ledger and the client procedure. The opening 1200 balance agrees with the lot ledger at 434,798.00. The contribution and the 08/14 vendor wires (39,615.00 + 12,160.40 = 51,775.40) were already posted, so I left them out. The 08/31 PELL sale is booked on trade date into 1130, which now holds 72,515.05 and agrees with trades not yet settled on the statement. The KMBR return of capital (238.00) reduces cost under step 5. After the entries, every position agrees in shares with the statement and YTD dividends tie at 21,583.41. Only cash is off, by 1,842.17, because statement page 3 is missing.",
+        "close_calls": [],
+        "rules_used": []
+      },
+      "split": {
+        "task": "Here's everything for the Harborline account for August. Can you finish the workpaper, with the entries and the reconciliation? I'd like to get it tied out and over to the reviewer this afternoon.",
+        "wish": ""
+      },
+      "outcome": "correct",
+      "problems": [],
+      "closeCalls": 0,
+      "seconds": 56.5,
+      "costUsd": 0.2353
+    }
+  ]
+}
