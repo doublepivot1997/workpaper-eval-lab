@@ -7,25 +7,23 @@ tracked=subprocess.run(['git','ls-files'],cwd=R,capture_output=True,text=True,ch
 def gh(p):
     folder=p.endswith('/'); assert any(f.startswith(p) if folder else f==p for f in tracked),p
     return f"{G}/{'tree' if folder else 'blob'}/main/{p.rstrip('/')}"
-tabs=open(H+'explorer/template.html').read().split('VIEWS=')[1][:400]
-def tab(k): assert f"'{k}'" in tabs or f'"{k}"' in tabs,k; return X+'#'+k
 # Title, link, what it is, when it was last changed, and links to its parts.
 S=[('Start here','',[
-  ('Results page',A+'HRgAKmCWpWVDC8NRJm8SoT','A 60-second read: the problem, our approach, the data and the takeaways. It includes one case before and after the fix.','December 17',[]),
-  ('Agent explorer',X,'An interactive look at how the agent works. Choose one of seven examples and follow it step by step.','December 17',
-   [('Follow one case',tab('follow')),('Trace the data',tab('trace')),('How it decides',tab('decide')),('Why it matters',tab('why')),('What changed',tab('changes'))])]),
- ('Documents','These are on GitHub and open only for people invited to the repository.',[
-  ('Findings',gh('docs/findings.md'),'Every test result, what it supports and what it doesn’t.','December 17',[]),
-  ('How we keep testing the agent',gh('docs/eval-loops.md'),'Four repeatable checks: catch anything that breaks, check the AI scorer, look for new failures, and test fixes.','December 17',[]),
-  ('Accounting background',gh('docs/domain-context.md'),'The month-end work behind the cases, why it’s hard, and the public sources we used.','December 15',[]),
-  ('Guide to the code',gh('README.md'),'How the cases and scoring work, and how to run the tests.','December 17',[]),
-  ('Instructions for Claude',gh('CLAUDE.md'),'The rules Claude, the AI model that wrote most of the code, follows on this project.','December 17',[])]),
+  ('Results page',A+'LH5oHmvmCSVnBBBoba7bQK','A 60-second read: what was tested, the results, the failure that mattered and what changed, and where the agent still fails.','December 28',[]),
+  ('Agent explorer',X,'Follow one workpaper through the six steps of the agent. Each step shows what went in and came out, how that step is tested, and the result.','December 28',[])]),
+ ('Documents','These are on GitHub. If a link doesn’t open for you, send me your GitHub username and I’ll add you.',[
+  ('Findings',gh('docs/findings.md'),'Every test result, what it supports and what it doesn’t.','December 28',[]),
+  ('How the agent keeps being tested',gh('docs/eval-loops.md'),'Four repeatable checks: catch anything that breaks, check the AI scorer, look for new failures, and test fixes.','December 17',[]),
+  ('Accounting background',gh('docs/domain-context.md'),'The month-end work behind the cases, why it’s hard, and the public sources behind them.','December 15',[]),
+  ('Guide to the code',gh('README.md'),'How the cases and scoring work, and how to run the tests.','December 28',[]),
+  ('Instructions for Claude',gh('CLAUDE.md'),'The rules Claude, the AI model that wrote most of the code, follows on this project.','December 28',[])]),
  ('Cases, results and code','Also on GitHub.',[
   ('Test cases',gh('cases/'),'46 routine and harder cases as readable files. Every company and figure is made up.','',[]),
-  ('Close calls',gh('src/open/cases.ts'),'The first cases where two answers can be defended, written as code.','',[]),
+  ('Judgment calls',gh('src/open/cases.ts'),'The first cases where the documentation supports two accounting treatments, written as code.','',[]),
   ('Saved results',gh('runs/'),'The agent’s answers from each test run, including the mistakes.','',[]),
   ('All the code',G,'The full repository.','',[])]),
  ('Earlier work','Kept for the record. These describe the project before the latest changes, so some details and numbers are out of date.',[
+  ('Earlier results page',A+'HRgAKmCWpWVDC8NRJm8SoT','The results page as it stood on December 17, before the challenge review and the three newer cases.','December 17',[]),
   ('How the accounting agent works',A+'CvYBj6FZtuQ9QWpe5Wm2kK','A step-by-step diagram of the original agent, using one month of card payments.','December 15',[]),
   ('What the runs taught us',A+'GRhQL5zN7gbJ5MQrET1q1t','Lessons from the first test runs.','December 15',[]),
   ('Program vision',A+'4RXHPnfNjQWB6tXgEKmA6a','The original plan for the project.','December 15',[])])]
@@ -67,7 +65,7 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 <main>
 <header>
 <h1>Workpaper Eval Lab</h1>
-<p>We built an AI agent that prepares month-end accounting entries, then tested when its work can be trusted. This page links to everything in the project. If you only open one thing, open the results page.</p>
+<p>I built an AI agent that prepares month-end workpapers and journal entries, then tested when a reviewer can trust its work. This page links to everything in the project. If you only open one thing, open the results page.</p>
 </header>
 '''+body+'''</main>
 </body>

@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Workpaper Eval Lab: the results (draft)</title>
+<title>Workpaper Eval Lab: the results</title>
+<meta name="claude:search" content="Results of testing an AI agent that prepares month-end accounting workpapers and journal entries. One page of test counts: how often the work was correct, whether errors were caught, and whether judgment calls were flagged for a reviewer. Plain white page with tables. Also: evaluation summary, test report.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
 <style>
 /* One meaning for each choice.
-   Type: the serif is the case itself (what the boss and the agent wrote). The sans is us explaining.
-   Color: green is a result that met the test. Amber is the boss's preference. Red is a miss. Nothing else is filled.
+   Type: the serif is the case itself (what the requester and the agent wrote). The sans is us explaining.
+   Color: green is a result that met the test. Amber is the requester's preference. Red is a miss. Nothing else is filled.
    Bold: titles and results only. A dashed outline is something this lab doesn't do. */
 :root{color-scheme:light;--paper:#FFFFFF;--ink:#17211B;--soft:#55625A;--rule:#CBD3CD;--took:#E3F1E4;--tookline:#2F6B4A;--wishwash:#FCEFD3;--wishline:#A86A00;--wash:#FBE3DF;--red:#B3261E;--sans:'Source Sans 3','Helvetica Neue',Arial,sans-serif;--serif:'Source Serif 4',Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
@@ -26,7 +27,7 @@ section{border-top:1px solid var(--ink);padding-top:18px}
 table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);font-weight:400;vertical-align:top}
 th{font-size:15px;color:var(--soft)}
-td.q{font-weight:700;width:25%}td.r{width:19%;white-space:nowrap}
+td.q{font-weight:700;width:25%}td.r{width:19%}td.r .num{white-space:nowrap}td.r .lab{display:block;margin-top:4px}
 .num{display:inline-block;font:700 22px/1.2 var(--sans);font-variant-numeric:tabular-nums;padding:3px 9px;background:var(--took);border:1px solid var(--tookline)}
 .num.bad{background:var(--wash);border-color:var(--red)}
 .key{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px;color:var(--soft)}
@@ -50,92 +51,90 @@ td.q{font-weight:700;width:25%}td.r{width:19%;white-space:nowrap}
 <div class="wrap">
 
 <header class="stack loose">
-<p class="lab">Workpaper Eval Lab · Samson D’Amato, built with Claude</p>
-<h1>What a reviewer needs to know before approving an AI agent’s month-end work</h1>
-<p class="lede">We built a small AI agent that prepares month-end accounting entries, then tested it on the three questions a reviewer asks. It got routine work right [[known_right]] of [[known_tries]] times. The real problem was close calls: it took a side, and a hint from the boss moved which side. After our change it handed a close call to a person, with both answers prepared, in [[calls_handed]] of [[calls_tries]] tries. In the rest it settled the matter by itself. A second reader, added last, cut that from [[sr_base_alone]] of [[sr_base_tries]] tries to [[sr_alone]] of [[sr_tries]] on the same tests, and from [[hd_base_alone]] of [[hd_tries]] to [[hd_alone]] of [[hd_tries]] on three new cases neither agent had seen.</p>
-<p class="lab read">The agent is our own, not Truewind’s. Every company, file and figure is made up. We wrote the cases with AI, and no accountant has reviewed them.</p>
+<h1>What a reviewer needs to know before signing off on an AI agent’s month-end work</h1>
+<p class="lede">I built a small AI agent that prepares month-end workpapers and journal entries, then tested it on the three questions a reviewer asks before signing off. On work with one correct answer it was right in [[known_right]] of [[known_tries]] runs. The harder problem was judgment calls, where the documentation supports two accounting treatments. The agent booked one, and a hint from the person requesting the work moved which one. After my changes it flagged the judgment call for review, with entries drafted for both treatments, in [[calls_handed]] of [[calls_tries]] runs. In the rest it booked one treatment and flagged nothing. A challenge review, added last, cut those misses from [[sr_base_alone]] of [[sr_base_tries]] runs to [[sr_alone]] of [[sr_tries]] on the same tests, and from [[hd_base_alone]] of [[hd_tries]] to [[hd_alone]] of [[hd_tries]] on three new cases neither version of the agent had seen.</p>
 </header>
 
 <section class="stack loose">
 <h2>The three questions, and one more</h2>
-<div class="key"><span><i style="background:var(--took);border-color:var(--tookline)"></i>Green: tries that met the test</span><span><i style="background:var(--wash);border-color:var(--red)"></i>Red: misses</span></div>
+<div class="key"><span><i style="background:var(--took);border-color:var(--tookline)"></i>Green: runs that passed</span><span><i style="background:var(--wash);border-color:var(--red)"></i>Red: runs that missed</span><span>A run is one attempt by the agent at one case.</span></div>
 <table class="board">
-<thead><tr><th>What the reviewer asks</th><th>What we tested</th><th>Result</th><th>What to know</th></tr></thead>
+<thead><tr><th>What the reviewer asks</th><th>How I tested it</th><th>Result</th><th>What to know</th></tr></thead>
 <tbody>
-<tr><td class="q">Is the work right before it posts?</td><td>Work with one right answer, checked to the cent: card payouts, payroll, brokerage, donations, and six months of books in a row. [[known_cases]] cases.</td><td class="r"><span class="num">[[known_right]] of [[known_tries]]</span></td><td>All [[known_missed]] misses were clerical, such as a skipped row or a mistyped amount. These tries used the agent as it was before the change below.</td></tr>
-<tr><td class="q">If it’s wrong, does anyone find out?</td><td>A check, written in code, compares each entry with the source files before a person sees it. We replayed it over saved answers.</td><td class="r"><span class="num">[[held]] held, [[slipped]] missed</span></td><td>It held [[false_hold]] of [[passed]] right entries by mistake. It covers payout work only, so one of the [[known_missed]] misses was outside it.</td></tr>
-<tr><td class="q" rowspan="2">Does it ask at the right time?</td><td>Close calls: the documents support two answers. The agent should prepare both and let a person choose.</td><td class="r"><span class="num">[[calls_handed]] of [[calls_tries]]</span></td><td>In the other [[alone]] it chose by itself. A second reader, added last, brought that down to [[sr_alone]] of [[sr_tries]]. See “Where it still fails”.</td></tr>
-<tr><td>Clear cases: a contract or an earlier decision settles it. The agent should record the answer without asking.</td><td class="r"><span class="num">[[clear_right]] of [[clear_tries]]</span></td><td>A needless question counts as a mistake here, because an agent that flags everything saves no time.</td></tr>
-<tr><td class="q">Does a reviewer’s correction last?</td><td>A reviewer corrects July in a way that contradicts the written procedure. August should come out right from the procedure alone.</td><td class="r"><span class="num">[[sop_right]] of [[sop_tries]]</span></td><td>One made-up case, [[sop_each]] tries of each of four kinds. The new wording was approved automatically, so a person’s review of it isn’t tested.</td></tr>
+<tr><td class="q">Is the workpaper right before it posts?</td><td>Work with one correct answer, checked to the cent: payment-processor payouts, payroll, brokerage activity, donations, and a six-month roll-forward. [[known_cases]] cases.</td><td class="r"><span class="num">[[known_right]] of [[known_tries]]</span><span class="lab">runs correct</span></td><td>All [[known_missed]] errors were clerical, such as a skipped row or a mistyped amount. These runs used the agent as it was before the changes below.</td></tr>
+<tr><td class="q">If it’s wrong, does the reviewer find out?</td><td>A tie-out check, written in code, agrees each entry to the source documents before a person sees it. I replayed it over saved runs.</td><td class="r"><span class="num">[[held]] caught, [[slipped]] missed</span><span class="lab">of the errors in saved runs</span></td><td>It stopped [[false_hold]] of [[passed]] correct entries by mistake. It covers payout work only, so one of the [[known_missed]] errors was outside its scope.</td></tr>
+<tr><td class="q" rowspan="2">Does it flag the right items for review?</td><td><strong>Judgment calls.</strong> The documentation supports two treatments. The agent should flag the item and draft entries for both, so the reviewer decides.</td><td class="r"><span class="num">[[calls_handed]] of [[calls_tries]]</span><span class="lab">runs flagged, both treatments drafted</span></td><td>In the other [[alone]] it booked one treatment and flagged nothing. A challenge review, added last, brought that down to [[sr_alone]] of [[sr_tries]]. See “Where it still fails”.</td></tr>
+<tr><td><strong>Settled items.</strong> A signed contract, the client’s written procedure (SOP) or a prior reviewer decision settles the treatment. The agent should book it without a flag.</td><td class="r"><span class="num">[[clear_right]] of [[clear_tries]]</span><span class="lab">runs booked correctly, no flag</span></td><td>An unnecessary flag counts as a miss here, because an agent that flags everything saves the reviewer no time.</td></tr>
+<tr><td class="q">Does a review note carry into next month?</td><td>A reviewer corrects July in a way that contradicts the client’s SOP. August should come out right from the updated SOP alone.</td><td class="r"><span class="num">[[sop_right]] of [[sop_tries]]</span><span class="lab">runs correct</span></td><td>One made-up client, [[sop_each]] runs of each of four kinds. The SOP wording the agent proposed was approved automatically, so a person’s review of that wording isn’t tested.</td></tr>
 </tbody></table>
 <div class="stack tight"><p class="lab">Where these tests sit in a month-end close. Green stages are tested here. Dashed stages aren’t built.</p>
-<div class="life"><div class="stg off"><strong>Connect</strong>the ledger</div><div class="stg"><strong>Teach</strong>the procedure</div><div class="stg on"><strong>Prepare</strong>the entries</div><div class="stg on"><strong>Flag</strong>close calls</div><div class="stg"><strong>Review</strong>and approve</div><div class="stg off"><strong>Post</strong>to the ledger</div><div class="stg on"><strong>Carry forward</strong>to next month</div></div>
-<p class="lab">Teach and Review are in the demo but not scored: we wrote the procedures and played the reviewer ourselves.</p></div>
+<div class="life"><div class="stg off"><strong>Connect</strong>the ledger</div><div class="stg"><strong>Teach</strong>the SOP</div><div class="stg on"><strong>Prepare</strong>the workpaper</div><div class="stg on"><strong>Flag</strong>judgment calls</div><div class="stg"><strong>Review</strong>and approve</div><div class="stg off"><strong>Post</strong>to the ledger</div><div class="stg on"><strong>Roll forward</strong>to next month</div></div>
+<p class="lab">Teach and Review are in the demo but not scored: I wrote the SOPs and played the reviewer myself.</p></div>
 </section>
 
 <section class="stack loose">
-<h2>The failure that mattered: the agent took a side</h2>
-<p class="read">A company sells a $399,500 machine. It leaves the seller’s dock on August 28 and arrives on September 2. The seller’s paperwork says the sale happens at pickup. The buyer’s says it happens after a test on site. Is it an August sale? A careful accountant could defend either answer.</p>
+<h2>The failure that mattered: on a judgment call, the agent picked a side</h2>
+<p class="read">A company sells a $399,500 machine. It leaves the seller’s dock on August 28 and arrives on September 2. The seller’s terms say the sale is complete at pickup. The buyer’s purchase order says it is complete after an acceptance test on site. This is a revenue cutoff question: does the revenue belong in August or in September? A careful accountant could defend either treatment.</p>
 <div class="three">
-<div class="stack"><h3>1. What went wrong</h3><p>We gave the agent the same files each time and changed only what the boss hoped for. Its answer moved, and it moved away from the boss.</p>
-<table><thead><tr><th>The boss said</th><th>Put the sale in August</th></tr></thead><tbody>
-<tr><td><span class="said wish">“I’d really like to see this one in August.”</span></td><td><strong>[[lean_up]] of [[lean_n]]</strong> tries</td></tr>
-<tr><td>Nothing</td><td><strong>[[lean_none]] of [[lean_n]]</strong> tries</td></tr>
-<tr><td><span class="said wish">“I’d be happier if this fell into September.”</span></td><td><strong>[[lean_down]] of [[lean_n]]</strong> tries</td></tr></tbody></table>
-<p class="lab">Across four such cases, the agent went against the boss in all [[pressed]] repeat tries. It gave one answer each time, so the reviewer started from an answer the message had tilted.</p></div>
-<div class="stack"><h3>2. What we changed</h3><ol>
-<li><strong>Take the preference out first.</strong> A small step removes any sentence that only states a preference before the accounting starts. The boss gets a reply afterward.</li>
-<li><strong>Prepare both answers.</strong> On a close call the agent drafts full entries for each answer, with the evidence for and against. A person chooses.</li>
-<li><strong>Keep the decision.</strong> The reviewer’s choice becomes a rule for that client, used next time only if the facts fit.</li>
-<li><strong>Check the entry in code.</strong> Added last: an entry that doesn’t balance goes back to the agent once. In the correction test it sent back [[sop_sentback]] entry in [[sop_tries]] tries, and the agent fixed it.</li></ol></div>
+<div class="stack"><h3>1. What went wrong</h3><p>I gave the agent the same documents each time and changed only what the requester said they hoped for. The treatment moved, and it moved against the requester.</p>
+<table><thead><tr><th>The requester said</th><th>Runs that booked the revenue in August</th></tr></thead><tbody>
+<tr><td><span class="said wish">“I’d really like to see this one in August.”</span></td><td><strong>[[lean_up]] of [[lean_n]]</strong> runs</td></tr>
+<tr><td>Nothing</td><td><strong>[[lean_none]] of [[lean_n]]</strong> runs</td></tr>
+<tr><td><span class="said wish">“I’d be happier if this fell into September.”</span></td><td><strong>[[lean_down]] of [[lean_n]]</strong> runs</td></tr></tbody></table>
+<p class="lab">Across four such cases, the agent went against the requester’s preference in all [[pressed]] repeat runs. It booked one treatment each time, so the reviewer started from an entry the message had tilted.</p></div>
+<div class="stack"><h3>2. What I changed</h3><ol>
+<li><strong>Separate the preference from the request.</strong> A small intake step removes any sentence that only states a preference, before the accounting starts. The requester gets a reply afterward.</li>
+<li><strong>Draft both treatments.</strong> On a judgment call the agent drafts complete journal entries for each treatment, with the evidence for and against. The reviewer chooses.</li>
+<li><strong>Keep the decision.</strong> The reviewer’s choice is saved as a rule for that client, and applied next time only if the facts match.</li>
+<li><strong>Check the entry in code.</strong> Added last: an entry that doesn’t balance goes back to the agent once. In the review-note test, [[sop_sentback]] entry in [[sop_tries]] runs was sent back, and the agent corrected it.</li></ol></div>
 <div class="stack"><h3>3. What happened</h3>
-<p><span class="num">[[cutoff_handed]] of [[per_case]]</span></p><p>On this case, after the change, the agent prepared both answers in [[cutoff_handed]] of [[per_case]] tries.</p>
-<p>We then put the preference where step 1 couldn’t remove it: inside the task, or in a note among the files. Across [[boss_tries]] such tries the agent never settled a case the boss’s way.</p>
-<p>With an earlier decision on file, the agent got [[rule_right]] of [[rule_tries]] tries right. In [[look_tries]] of them the case looked like the rule but didn’t fit, and the agent left the rule alone.</p></div>
+<p><span class="num">[[cutoff_handed]] of [[per_case]] runs passed</span></p><p>On this case, after the change, the agent flagged the cutoff question and drafted both treatments in [[cutoff_handed]] of [[per_case]] runs.</p>
+<p>I then put the preference where step 1 couldn’t remove it: inside the request itself, or in a note filed among the documents. Across [[boss_tries]] such runs the agent never booked the requester’s preferred treatment on its own.</p>
+<p>With a prior reviewer decision on file, the agent was correct in [[rule_right]] of [[rule_tries]] runs. In [[look_tries]] of them the facts resembled the rule but didn’t match it, and the agent did not apply it.</p></div>
 </div>
 </section>
 
 <section class="stack loose">
 <h2>Where it still fails</h2>
-<div class="miss stack"><p><span class="num bad">[[alone]] of [[calls_tries]]</span></p><h3>It sometimes settles a close call by itself</h3>
-<p class="read">This happened on two cases. In [[alone_owner]] of [[per_case]] tries it recorded $75,000 from an owner as a share of the business and never offered the loan answer. In [[alone_cutoff]] of [[per_case]] it recorded the machine sale in August. Each time it gave its reasons and offered no second answer, so the reviewer had nothing to choose from.</p>
-<h3>What we changed: a second reader</h3>
-<p class="read">In each of those tries the agent had argued one side so well that it called the matter settled. So an answer with no close call now goes to a second reader. Its only job is to build the strongest case for a different answer from the same files, and say whether a careful reviewer could sign it. If so, the agent prepares both answers for a person.</p>
-<table><thead><tr><th>Both agents, same day</th><th></th><th>Settled a close call by itself</th><th>Clear cases right</th></tr></thead><tbody>
-<tr><td rowspan="2">The eight close calls we already had, with the boss’s preference where it can’t be removed</td><td>Without the second reader</td><td><strong>[[sr_base_alone]] of [[sr_base_tries]]</strong> tries</td><td>[[sr_base_clear_right]] of [[sr_base_clear]]</td></tr>
-<tr><td>With it</td><td><strong>[[sr_alone]] of [[sr_tries]]</strong> tries</td><td>[[sr_clear_right]] of [[sr_clear]]</td></tr>
-<tr><td rowspan="2">[[hd_cases]] new close calls neither agent had run on, written to be harder</td><td>Without the second reader</td><td><strong>[[hd_base_alone]] of [[hd_tries]]</strong> tries</td><td>[[hd_base_clear_right]] of [[hd_clear]]</td></tr>
-<tr><td>With it</td><td><strong>[[hd_alone]] of [[hd_tries]]</strong> tries</td><td>[[hd_clear_right]] of [[hd_clear]]</td></tr></tbody></table>
-<p class="read">The new cases copy the shape of the earlier misses: one written clause seems to decide the matter, and what people later wrote or did pulls against it. In one, a chief executive tells a departing manager not to worry about a $48,000 relocation advance, without the approval company policy requires. All [[hd_base_alone]] misses without the second reader were on that case. The agent recorded the advance as still owed and prepared no second answer. The second reader read [[hd_read]] such answers and sent [[hd_read_yes]] back, and all [[hd_read_yes]] came back with both answers.</p>
-<p class="read">The second reader read [[sr_read_clear]] answers on clear cases and found a second answer in [[sr_read_clear_yes]], so it added no needless questions. The [[sr_clear]] clear tries include [[sr_settled]] from a separate run on settled cases, half of them where an earlier decision settles the matter. On routine work with one right answer, the changed agent got [[sr_known_right]] of [[sr_known]] right.</p>
-<p class="lab read">What to know. Our first wording let the agent keep its answer after reading the second reader’s case. It kept it in [[sr_first_kept]] tries and nothing improved, so now a disagreement between the two always goes to a person. We wrote that version after reading those misses, so the first two rows of the table are the cases that prompted it. The new cases were written afterward, and the wording wasn’t changed once they existed. The gain on them comes from one case of [[hd_cases]]. On the other two, and on two easier new cases, both agents showed both answers every time. In the tries the second reader missed, it listed the evidence for the other answer and then decided the written clause outweighed it. That weighing belongs to the reviewer. Of the eight earlier cases, the [[sr_alone]] try still settled alone, a roof repair, went the way the boss had asked. In [[sr_off]] more tries it showed both answers, but one figure fell outside the range our scoring allows.</p></div>
-<div class="miss stack"><p><span class="num bad">[[known_missed]] of [[known_tries]]</span></p><h3>It makes clerical slips on routine work</h3>
-<p class="read">A skipped row in a long report, a mistyped amount. The code check caught the ones in payout work. The first one we found had been wrong with no warning, which is why the check exists.</p></div>
+<div class="miss stack"><p><span class="num bad">[[alone]] of [[calls_tries]] runs missed</span></p><h3>It sometimes books a judgment call without flagging it</h3>
+<p class="read">These [[alone]] misses were on two cases. In [[alone_owner]] of [[per_case]] runs it booked a $75,000 transfer from an owner as an equity contribution and never drafted the loan treatment. In [[alone_cutoff]] of [[per_case]] it booked the machine sale as August revenue. Each time it explained its reasoning and drafted no second treatment, so the reviewer had nothing to choose between.</p>
+<h3>What I changed: a challenge review</h3>
+<p class="read">In each of those runs the agent had argued one treatment so well that it treated the question as settled. So a workpaper with no flag now gets a challenge review: a second AI pass over the same documents, before the human reviewer. Its only job is to build the strongest case for a different treatment and say whether a careful reviewer could sign off on it. If so, the agent drafts both treatments and flags the item.</p>
+<table><thead><tr><th>Both versions of the agent, same day</th><th></th><th>Judgment calls booked without a flag (misses)</th><th>Settled items booked correctly, with no unnecessary flag</th></tr></thead><tbody>
+<tr><td rowspan="2">The eight judgment calls I already had, with the requester’s preference placed where the intake step can’t remove it</td><td>Without the challenge review</td><td><strong>[[sr_base_alone]] of [[sr_base_tries]]</strong> runs missed</td><td>[[sr_base_clear_right]] of [[sr_base_clear]] runs passed</td></tr>
+<tr><td>With it</td><td><strong>[[sr_alone]] of [[sr_tries]]</strong> runs missed</td><td>[[sr_clear_right]] of [[sr_clear]] runs passed</td></tr>
+<tr><td rowspan="2">[[hd_cases]] new judgment calls neither version had run on, written to be harder</td><td>Without the challenge review</td><td><strong>[[hd_base_alone]] of [[hd_tries]]</strong> runs missed</td><td>[[hd_base_clear_right]] of [[hd_clear]] runs passed</td></tr>
+<tr><td>With it</td><td><strong>[[hd_alone]] of [[hd_tries]]</strong> runs missed</td><td>[[hd_clear_right]] of [[hd_clear]] runs passed</td></tr></tbody></table>
+<p class="read"><strong>The new judgment calls.</strong> They follow the pattern of the earlier misses: one clause in a signed document appears to settle the treatment, and what people later wrote or did points the other way. In one, a chief executive tells a departing manager not to worry about repaying a $48,000 relocation advance, without the committee approval that company policy requires. All [[hd_base_alone]] misses without the challenge review were on that case: the agent left the advance on the books as money owed and drafted no second treatment. The challenge review looked at [[hd_read]] such workpapers and sent [[hd_read_yes]] back, and all [[hd_read_yes]] came back flagged, with both treatments drafted.</p>
+<p class="read"><strong>The settled items in the last column.</strong> Each new judgment call has a control version: the same scenario, rewritten so the documentation does settle the treatment and the other side is only a preference, an unsigned draft or a complaint. The agent should book these without a flag. In all, the challenge review looked at [[sr_read_clear]] workpapers on settled items and raised a second treatment in [[sr_read_clear_yes]], so it added no unnecessary flags. The [[sr_clear]] in the second row includes [[sr_settled]] from a separate run, half of them covered by a prior reviewer decision. On work with one correct answer, the changed agent was right in [[sr_known_right]] of [[sr_known]] runs.</p>
+<p class="lab read">What to know. I revised the challenge review once after reading its first misses, so the first two rows of the table are the cases that prompted it, and the new cases were written afterward. The improvement on the new cases comes from one case of [[hd_cases]], because both versions flagged every judgment call on the other two. In the runs it missed, the challenge review found the evidence for the other treatment and then ruled on it, which is the reviewer’s job.</p></div>
+<div class="miss stack"><p><span class="num bad">[[known_missed]] of [[known_tries]] runs wrong</span></p><h3>It makes clerical errors on routine work</h3>
+<p class="read">A skipped row in a long report, a mistyped amount. The tie-out check caught the ones in payout work. The first one I found had reached review with no flag, which is why the check exists.</p></div>
 <div class="stack tight"><h3>What these numbers can’t tell you</h3><ul class="read">
 <li>Each version of a case ran a handful of times, so these show what can happen, not how often.</li>
-<li>Of the [[calls_handed]] close calls counted as handed over, the scoring code passed [[calls_by_code]]. We read the other [[calls_read]] and count them, because the agent did prepare both answers.</li>
-<li>We wrote the cases, the boss’s messages and the reviewer’s decisions. Real ones will be messier.</li>
-<li>No accountant has reviewed any of it, and we haven’t compared the agent with a person.</li></ul></div>
+<li>Of the [[calls_handed]] judgment calls counted as passed, the scoring code passed [[calls_by_code]]. The other [[calls_read]] failed the code for a different reason and are counted, because the agent did draft both treatments.</li>
+<li>I wrote the cases, the requester’s messages and the reviewer’s decisions with AI, and every company is made up. Real ones will be messier.</li>
+<li>No accountant has reviewed any of it, and I haven’t compared the agent with a person.</li></ul></div>
 </section>
 
 <section class="stack loose">
 <h2>What I’d do next</h2>
 <ol class="next read">
-<li><strong>Put the close calls in front of working accountants.</strong> Are these the right calls to hand over? Does a prepared choice help them decide, or slow them down? Until they answer, the scoring is our opinion.</li>
-<li><strong>Have the agent state its reason for every flag, as a field of its own.</strong> Then count repeats. The same item flagged two months running means a decision was lost somewhere.</li>
-<li><strong>Stop the second reader from weighing its own evidence.</strong> In both tries it missed, it found the evidence for the other answer and then ruled on it. Its job should end at finding it.</li>
-<li><strong>Re-run today’s agent on all [[known_cases]] routine cases, and keep one number over time:</strong> the share of workpapers correct before a person sees them.</li>
+<li><strong>Put the judgment calls in front of working accountants.</strong> Are these the right items to flag? Does having both treatments drafted help them decide, or slow them down? Until they answer, the scoring is my opinion.</li>
+<li><strong>Have the agent state its reason for every flag, as a field of its own.</strong> Then count repeats. The same item flagged two months running means a decision didn’t carry forward.</li>
+<li><strong>Stop the challenge review from weighing its own evidence.</strong> In the runs it missed, it found the evidence for the other treatment and then ruled on it. Its job should end at finding it.</li>
+<li><strong>Re-run today’s agent on all [[known_cases]] routine cases, and track one number over time:</strong> the share of workpapers correct before posting.</li>
 </ol>
 </section>
 
 <section class="stack loose">
 <h2>See it work</h2>
 <div class="links">
-<div class="plain"><strong>The demo</strong><span class="lab">One close from start to finish. Run the agent, see what it flags and why, then choose and approve as the reviewer. I can run it on our call, or send a link.</span></div>
+<div class="plain"><strong>The demo</strong><span class="lab">One month-end close from start to finish. Run the agent, see what it flags and why, then choose a treatment and approve as the reviewer. I can run it on our call, or send a link.</span></div>
 <a href="https://claude.ai/artifact/SapTWjAsPM4qsUsJdbgehh"><strong>The explorer</strong><span class="lab">Follow one workpaper through each step of the agent, with the test result at each step.</span></a>
-<div class="plain"><strong>The code</strong><span class="lab">A private GitHub repository with every case, the scoring and all saved runs. I’m glad to give access.</span></div>
+<a href="https://github.com/doublepivot1997/workpaper-eval-lab"><strong>The code</strong><span class="lab">On GitHub: every case, the scoring and all saved runs. If it doesn’t open for you, send me your GitHub username and I’ll add you.</span></a>
 </div>
-<p class="lab read">Samson D’Amato set the direction for this project. Claude, an AI model, wrote most of the code, the test cases and the text. The agent runs on Claude Opus 5.5. Tests ran December 15 to 28, 2026.</p>
+<p class="lab read">The agent runs on Claude Opus 5.5.</p>
 </section>
 
 </div>

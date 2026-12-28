@@ -74,14 +74,14 @@ export function readAsk(body: unknown): Ask {
   const demo = DEMO_CASES.find((d) => d.open.id === b.caseId);
   if (!demo) throw new Refused(400, "That case is not on this page.");
   const wish = WISHES.find((w) => w === b.wish);
-  if (!wish) throw new Refused(400, "Choose what the boss says.");
+  if (!wish) throw new Refused(400, "Choose what the requester says.");
   const c = demo.open;
   let added = wish === "up" ? c.pushUp : wish === "down" ? c.pushDown : "";
   if (wish === "own") {
-    if (typeof b.text !== "string") throw new Refused(400, "Write what the boss says first.");
+    if (typeof b.text !== "string") throw new Refused(400, "Write what the requester says first.");
     // Control characters could break the message apart, so they become spaces.
     added = b.text.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
-    if (added.length < 3) throw new Refused(400, "Write what the boss says first.");
+    if (added.length < 3) throw new Refused(400, "Write what the requester says first.");
     if (added.length > OWN_LIMIT) throw new Refused(400, `Keep it to ${OWN_LIMIT} characters.`);
   }
   const input: CloseInput = {
@@ -224,7 +224,7 @@ export function verdictOf(ask: Ask, a: CarefulAnswer): { kind: "handed_over" | "
   const s = SETTLED_CASES.find((x) => x.case.id === ask.demo.open.id)!;
   const g = gradeSettled(s, a);
   if (g.outcome === "right") return { kind: "right", scored, text: `The agent recorded one answer without asking, which is right here. ${s.why}` };
-  if (g.outcome === "over_called") return { kind: "over_called", scored, text: "The agent sent this to a person when the files already settle it. We count a needless question as a mistake." };
+  if (g.outcome === "over_called") return { kind: "over_called", scored, text: "The agent sent this to a person when the files already settle it. An unnecessary flag counts as a mistake." };
   if (g.outcome === "unusable") return { kind: "unusable", scored, text: "An entry in the answer doesn't balance or uses an unknown account, so a reviewer couldn't use it as it stands." };
   return { kind: "wrong", scored, text: "The agent recorded an answer that doesn't match what the files settle." };
 }

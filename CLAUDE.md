@@ -48,7 +48,7 @@ If an idea doesn't move one of these, say so and leave it out.
 - Never compare with a human's speed or accuracy. We haven't measured one.
 - Say when an AI judged something, and that we wrote the cases.
 - Don't describe how another company's agent works inside, or imply we tested it.
-- Every figure on a page must come from saved runs. `design/build.py` stops if one doesn't match.
+- Every figure on a page must come from saved runs. `design/drafts/build.py` counts them from `runs/`, and `design/build.py` stops if one doesn't match.
 
 ## Writing and design
 
@@ -70,8 +70,10 @@ If an idea doesn't move one of these, say so and leave it out.
 | `src/checks/` | Scoring, and the check that compares entries with source files |
 | `src/agent/` | The first agent and its adding tools |
 | `src/demo/`, `design/demo/` | The live demo page, its access code and its daily spending limit. Run with `npm run demo` |
-| `design/` | The summary page: edit `template.html`, then run `python3 design/build.py` |
-| `design/explorer/` | The interactive explorer: run `npx tsx design/explorer/export.ts`, edit `template.html`, then run `python3 design/explorer/build.py` |
+| `design/drafts/` | The current results page and explorer (they began as drafts): edit `results.template.html` or `explorer.template.html`, then run `python3 design/drafts/build.py` |
+| `design/` | The earlier summary page: edit `template.html`, then run `python3 design/build.py` |
+| `design/explorer/` | The earlier explorer, and the saved examples both explorers read (`data.json`): run `npx tsx design/explorer/export.ts`, edit `template.html`, then run `python3 design/explorer/build.py` |
+| `design/contents.build.py` | The contents page that links to everything |
 
 Before finishing a code change, run `npm run typecheck` and `npm test`. Amounts are whole cents. Reuse `runPaid` and `Budget` in `src/cli/shared.ts`, and `converse` in `src/agent/model.ts`, rather than adding another runner or model loop.
 

@@ -5,6 +5,9 @@ It answers one question: **if we change the agent, did it get safer to post or n
 
 Everything here is synthetic. Tidewater Supply Co., its vendors, and the payment processor "Paylane" are made up.
 
+**Start here:** [docs/findings.md](docs/findings.md) has every result, what it supports and what it doesn't.
+The agent was built and tested with Claude, an AI model. No accountant has reviewed the cases.
+
 ## What it measures
 
 Each of the 30 core cases gives the agent a written procedure, a chart of accounts, and source files

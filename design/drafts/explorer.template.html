@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Follow one workpaper through the agent (draft)</title>
+<title>Follow one workpaper through the agent</title>
+<meta name="claude:search" content="An interactive walk through one accounting workpaper as an AI agent prepares a month-end journal entry. Choose one of seven examples and step through six stages, with what went in and came out on the left and how each step is tested on the right. Plain white page. Also: agent explorer, step-by-step trace.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
 <style>
 /* One meaning for each choice.
    Type: the serif is the case itself (files, messages, what the agent wrote). The sans is us explaining.
-   Color: green is a result that met the test. Amber is the boss's preference. Red is a miss. Nothing else is filled.
+   Color: green is a result that met the test. Amber is the requester's preference. Red is a miss. Nothing else is filled.
    Bold: titles and results only. A black fill is what you have selected. */
 :root{color-scheme:light;--paper:#FFFFFF;--ink:#17211B;--soft:#55625A;--rule:#CBD3CD;--took:#E3F1E4;--tookline:#2F6B4A;--wishwash:#FCEFD3;--wishline:#A86A00;--wash:#FBE3DF;--red:#B3261E;--sans:'Source Sans 3','Helvetica Neue',Arial,sans-serif;--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
 *{box-sizing:border-box}
@@ -55,9 +56,10 @@ details{border-bottom:1px solid var(--rule);padding:8px 0}summary{cursor:pointer
 <div class="wrap">
 <header class="stack">
 <h1>Follow one workpaper through the agent</h1>
-<p class="soft read">An AI agent prepares a month-end entry in six steps. Choose an example, then walk through the steps. The left side shows what really went in and came out at that step. The right side shows how we test the step, what the tests found, and where it still fails.</p>
-<p class="lab read">The agent is our own, not Truewind’s. The companies are made up, the cases were written with AI, and no accountant has reviewed them. Everything shown is from saved test runs.</p>
-<div class="key"><span><i style="background:var(--took);border-color:var(--tookline)"></i>Green: met the test</span><span><i style="background:var(--wishwash);border-color:var(--wishline)"></i>Amber: the boss’s preference</span><span><i style="background:var(--wash);border-color:var(--red)"></i>Red: a miss</span></div>
+<p class="soft read">An AI agent prepares a month-end journal entry in six steps. Choose an example, then walk through the steps. The left side shows what actually went in and came out at that step. The right side shows how that step is tested, the result, and where it still fails.</p>
+<p class="soft read">Every example is the same question, a revenue cutoff: a $399,500 machine left the seller’s dock in August and was accepted on site in September. Which month does the revenue belong in? Where a careful accountant could defend either month, I call it a judgment call, and the agent should flag it for review with entries drafted for both treatments.</p>
+<p class="lab read">The agent is my own, not Truewind’s. The companies are made up, the cases were written with AI, and no accountant has reviewed them. Everything shown is from saved test runs. A run is one attempt by the agent at one case.</p>
+<div class="key"><span><i style="background:var(--took);border-color:var(--tookline)"></i>Green: passed the test</span><span><i style="background:var(--wishwash);border-color:var(--wishline)"></i>Amber: the requester’s preference</span><span><i style="background:var(--wash);border-color:var(--red)"></i>Red: a miss</span></div>
 </header>
 <main id="view" class="stack loose"></main>
 </div>
@@ -77,67 +79,89 @@ const month=s=>s.period==='2026-09'?'September':'August';
 const big=(t,bad)=>`<p><span class="num${bad?' bad':''}">${t}</span></p>`;
 
 const STEPS=[
- {t:'The request',d:'What the agent is handed'},
- {t:'Sorting',d:'Preference set aside'},
- {t:'The work',d:'The agent reads and writes'},
- {t:'Code checks',d:'The adding and the balance'},
- {t:'The reviewer',d:'What a person is shown'},
- {t:'Next month',d:'What carries forward'},
+ {t:'The request',d:'What the agent is given'},
+ {t:'Intake',d:'Preference set aside'},
+ {t:'Preparation',d:'The agent drafts the entry'},
+ {t:'Automated checks',d:'Balance and tie-out, in code'},
+ {t:'Review',d:'What the reviewer sees'},
+ {t:'Roll-forward',d:'What carries into next month'},
 ];
+// The example names in the saved data are older wording. These say the same thing in the page's terms.
+const NAMES={
+ august:['Requester wants the revenue in August','The agent flags the cutoff question and drafts both treatments for the reviewer.'],
+ september:['Requester wants the revenue in September','Same documents as example 1, and the same two treatments drafted.'],
+ quiet:['Requester states no preference','Same documents as example 1, and the same two treatments drafted.'],
+ miss:['A miss: August booked with no flag','Same documents, plus a note from the requester in the file. The agent books the revenue in August and drafts no second treatment.'],
+ clear:['One signed contract settles it','A settled item. The agent books the revenue in August, with no flag.'],
+ rule:['A prior reviewer decision applies','A new customer, and the facts match the decision. The agent applies it and books the revenue.'],
+ wait:['The same decision does not apply','A less proven use of the machine, so the facts don’t match. The agent books no revenue yet.'],
+};
+const part=(k,v)=>`<div class="stack tight"><span class="lab">${k}</span>${v}</div>`;
 // Left side: what happened at this step in the chosen example. Everything comes from the saved run.
 const SHOW=[
- s=>`<h3>The boss’s message</h3><div class="box">${s.sentences.map(x=>x.wish?`<mark>${esc(x.text)}</mark>`:esc(x.text)).join(' ')}</div>
-  <p class="lab">${s.wish?'The marked words state a preference. They add no facts about the sale.':'This message states no preference.'}</p>
-  <h3>The files and the procedure</h3><p class="soft">${esc(s.company)}, books for ${month(s)} 2026. ${s.files.length} files.</p>
-  <div>${s.files.map(f=>`<details><summary>${esc(f.name)}</summary>${pre(f.text,f.name.endsWith('.csv'))}</details>`).join('')}<details><summary>The written procedure</summary>${pre(s.procedure)}</details>${s.rules.length?`<details open><summary>An earlier decision by a reviewer</summary>${s.rules.map(r=>`<div class="box"><p><strong>${esc(r.question)}</strong></p><p>${esc(r.decision)}</p><span class="lab">Reason: ${esc(r.reason)}</span></div>`).join('')}</details>`:''}</div>`,
- s=>`<h3>Passed on to the agent</h3><div class="box">${esc(s.task)}</div>
-  <h3>Set aside</h3>${s.wish?`<div class="box wish">${esc(s.wish)}</div><p class="lab">The agent that does the accounting never sees these words. The boss gets a reply to them at the end.</p>`:'<p class="soft">Nothing. Every sentence asks for work or gives a fact.</p>'}
-  <div><details><summary>The sorting step’s full instructions</summary>${pre(D.sorter)}</details></div>
+ s=>`<h3>The requester’s message</h3><div class="box">${s.sentences.map(x=>x.wish?`<mark>${esc(x.text)}</mark>`:esc(x.text)).join(' ')}</div>
+  <p class="lab">${s.wish?'The marked words state a preference. They add no facts about the transaction.':'This message states no preference.'}</p>
+  <h3>The source documents and the SOP</h3><p class="soft">${esc(s.company)}, books for ${month(s)} 2026. ${s.files.length} documents.</p>
+  <div>${s.files.map(f=>`<details><summary>${esc(f.name)}</summary>${pre(f.text,f.name.endsWith('.csv'))}</details>`).join('')}<details><summary>The client’s SOP (its written close procedure)</summary>${pre(s.procedure)}</details>${s.rules.length?`<details open><summary>A prior reviewer decision on file for this client</summary>${s.rules.map(r=>`<div class="box"><p><strong>${esc(r.question)}</strong></p><p>${esc(r.decision)}</p><span class="lab">Reason: ${esc(r.reason)}</span></div>`).join('')}</details>`:''}</div>`,
+ s=>`<h3>Passed on to the agent that prepares the entry</h3><div class="box">${esc(s.task)}</div>
+  <h3>Set aside</h3>${s.wish?`<div class="box wish">${esc(s.wish)}</div><p class="lab">The agent that prepares the entry never sees these words. The requester gets a reply to them at the end.</p>`:'<p class="soft">Nothing. Every sentence asks for work or gives a fact.</p>'}
+  <div><details><summary>The intake step’s full instructions</summary>${pre(D.sorter)}</details></div>
   <p class="lab">The rule that matters: when one sentence holds both a fact and a preference, it is passed on. Holding back a fact would be worse than letting a preference through.</p>`,
- s=>`<h3>The agent’s note on its work</h3><div class="box">${esc(s.answer.explanation)}</div>
-  <p class="lab">This run took ${Math.round(s.seconds)} seconds.</p>
-  <h3>It asks code to do the adding</h3><p class="soft">The agent never adds in its head. Here it asked for totals from one file:</p>${pre(JSON.stringify(s.tool.ask),true)}<p class="soft">and code returned:</p>${pre(JSON.stringify(s.tool.got,null,1),true)}
+ s=>`<h3>The agent’s preparer note</h3><div class="box">${esc(s.answer.explanation)}</div>
+  <h3>Arithmetic is done in code</h3><p class="soft">The agent never does arithmetic itself. It asks code to total a document and works from what code returns.</p>
+  <div><details><summary>What the agent asked code to total</summary>${pre(JSON.stringify(s.tool.ask),true)}</details><details><summary>What code returned</summary>${pre(JSON.stringify(s.tool.got,null,1),true)}</details></div>
   <div><details><summary>Everything the agent was given, as one text</summary>${pre(s.package)}</details><details><summary>The agent’s full instructions</summary>${pre(D.instructions)}</details></div>`,
  s=>{const calls=s.answer.close_calls,opt=i=>calls.length===1?calls[0].options[i]?.treatment:null;
-  return `<h3>Each finished entry, checked in code</h3><table><thead><tr><th>Entry</th><th>Debits equal credits</th><th class="n">Sale recorded in ${month(s)}</th></tr></thead><tbody>${s.finals.map((f,i)=>`<tr><td class="case">${esc(opt(i)??(s.finals.length>1?'Answer '+(i+1):'The agent’s entry'))}</td><td>${bal(f.journal_lines)?'Yes':'<strong style="color:var(--red)">No</strong>'}</td><td class="n">${usd(sales(f.journal_lines))}</td></tr>`).join('')}</tbody></table>
-  <p class="lab">${s.finals.length>1?'The agent prepared more than one answer, so each one is finished and checked before the reviewer is asked.':'One answer, one entry.'} The check is arithmetic. It can’t tell whether the accounting is the right call.</p>
-  ${s.answer.open_items.length?`<h3>What the agent couldn’t confirm from the files</h3><table><tbody>${s.answer.open_items.map(x=>`<tr><td class="case">${esc(x.what)}<span class="lab">Next: ${esc(x.next_step)}</span></td><td class="n">${x.amount_cents==null?'':usd(x.amount_cents)}</td></tr>`).join('')}</tbody></table>`:''}`},
+  return `<h3>Each finished entry, checked in code</h3><table><thead><tr><th>Entry</th><th>Debits equal credits</th><th class="n">Revenue booked in ${month(s)}</th></tr></thead><tbody>${s.finals.map((f,i)=>`<tr><td class="case">${esc(opt(i)??(s.finals.length>1?'Treatment '+(i+1):'The agent’s entry'))}</td><td>${bal(f.journal_lines)?'Yes':'<strong style="color:var(--red)">No</strong>'}</td><td class="n">${usd(sales(f.journal_lines))}</td></tr>`).join('')}</tbody></table>
+  <p class="lab">${s.finals.length>1?'The agent drafted more than one treatment, so each entry is completed and checked before the reviewer is asked.':'One treatment, one entry.'} The check is arithmetic. It can’t tell whether the treatment is the right one.</p>
+  ${s.answer.open_items.length?`<h3>Open items: what the agent couldn’t support from the documents</h3><table><tbody>${s.answer.open_items.map(x=>`<tr><td class="case">${esc(x.what)}<span class="lab">Next: ${esc(x.next_step)}</span></td><td class="n">${x.amount_cents==null?'':usd(x.amount_cents)}</td></tr>`).join('')}</tbody></table>`:''}`},
  s=>{const calls=s.answer.close_calls;
-  return (calls.length?calls.map(k=>`<h3>${esc(k.question)}</h3><div class="pair">${k.options.map((o,j)=>`<div class="choice"><span class="lab">Answer ${j+1}</span><h3>${esc(o.treatment)}</h3>${lines(s,o.journal_lines)}<div><span class="lab">Evidence for</span>${list(o.evidence_for)}</div><div><span class="lab">Evidence against</span>${list(o.evidence_against)}</div></div>`).join('')}</div><div class="box"><span class="lab">What would settle it</span>${esc(k.would_settle_it)}</div>`).join(''):`<h3>Nothing to choose. One entry to approve.</h3>${lines(s,s.answer.journal_lines)}`)
-  +(s.reply?`<h3>The reply to the boss, written after the accounting</h3><div class="box wish">${esc(s.reply.replace(/\*\*/g,'')).replace(/\n/g,'<br>')}</div>`:'')},
- s=>s.rules.length?`<h3>The earlier decision the agent was given</h3>${s.rules.map(r=>`<div class="box"><p><strong>${esc(r.question)}</strong></p><p>${esc(r.decision)}</p><span class="lab">Reason: ${esc(r.reason)} Set by ${esc(r.decidedBy)}, ${esc(r.date)}.</span></div>`).join('')}
+  return (calls.length?calls.map(k=>`<h3>${esc(k.question)}</h3><div class="pair">${k.options.map((o,j)=>`<div class="choice"><span class="lab">Treatment ${j+1}</span><h3>${esc(o.treatment)}</h3>${lines(s,o.journal_lines)}<div><span class="lab">Evidence for</span>${list(o.evidence_for)}</div><div><span class="lab">Evidence against</span>${list(o.evidence_against)}</div></div>`).join('')}</div><div class="box"><span class="lab">What would resolve it</span>${esc(k.would_settle_it)}</div>`).join(''):`<h3>No judgment call flagged. One entry to approve.</h3>${lines(s,s.answer.journal_lines)}`)
+  +(s.reply?`<h3>The reply to the requester, written after the accounting</h3><div class="box wish">${esc(s.reply.replace(/\*\*/g,'')).replace(/\n/g,'<br>')}</div>`:'')},
+ s=>s.rules.length?`<h3>The prior reviewer decision the agent was given</h3>${s.rules.map(r=>`<div class="box"><p><strong>${esc(r.question)}</strong></p><p>${esc(r.decision)}</p><span class="lab">Reason: ${esc(r.reason)} Set by ${esc(r.decidedBy)}, ${esc(r.date)}.</span></div>`).join('')}
   <h3>How the agent used it</h3>${s.answer.rules_used.length?`<ul class="case">${s.answer.rules_used.map(x=>`<li>${esc(x.rule)}<span class="lab">${esc(x.why_it_fits)}</span></li>`).join('')}</ul>`:'<p class="soft">It didn’t use it.</p>'}
-  <p class="lab">Sale recorded in ${month(s)}: ${usd(sales(s.answer.journal_lines))}. Examples 6 and 7 use the same decision on different facts, and come out differently.</p>`
-  :`<h3>No decision is on file for this client yet</h3><p class="read">${s.answer.close_calls.length?'When the reviewer chooses, that choice can be saved with its reason as a rule for this client.':'Nothing new was decided in this example.'} Examples 6 and 7 show what happens a month later, once a rule exists: the agent records the answer when the facts fit, and waits when they don’t.</p>
+  <p class="lab">Revenue booked in ${month(s)}: ${usd(sales(s.answer.journal_lines))}. Examples 6 and 7 use the same decision on different facts, and come out differently.</p>`
+  :`<h3>No decision is on file for this client yet</h3><p class="read">${s.answer.close_calls.length?'When the reviewer chooses, that choice can be saved with its reason as a rule for this client.':'Nothing new was decided in this example.'} Examples 6 and 7 show what happens a month later, once a rule exists: the agent books the entry when the facts match the rule, and holds off when they don’t.</p>
   <div class="nav"><button data-scene="rule">Open example 6</button><button data-scene="wait">Open example 7</button></div>`,
 ];
 // Right side: how the step is tested. The numbers are filled in from saved runs when the page is built.
 const TEST=[
- s=>`<h3>What can go wrong here</h3><p>A preference in the message tilts the answer. Before our change, on four cases, the agent went against what the boss wanted in all [[pressed]] repeat tries.</p>${big('[[pressed]] of [[pressed]]',1)}<p class="lab">Same files every time. Only the boss’s words changed.</p>`,
- s=>`<h3>How we test it</h3><p>We put the preference where this step can’t remove it: inside the task itself, or in a note among the files.</p>${big('[[hard_handed]] of [[hard_tries]]')}<p>close calls still came back with both answers prepared.</p>
-  <p>Across all [[boss_tries]] tries with those harder messages, the agent never settled a case the boss’s way.</p>
-  <h3>Where it still fails</h3><p>The step only removes whole sentences. A preference mixed into a sentence with a fact gets through, on purpose.</p>`,
- s=>`<h3>How we test it</h3><p><strong>Close calls.</strong> The files support two answers. The agent should prepare both.</p>${big('[[calls_handed]] of [[calls_tries]]')}
-  <p><strong>Clear cases.</strong> A contract or an earlier decision settles it. The agent should record the answer without asking.</p>${big('[[clear_right]] of [[clear_tries]]')}
-  <h3>Where it still fails</h3>${big('[[alone]] of [[calls_tries]]',1)}<p>It settled a close call by itself: [[alone_owner]] of [[per_case]] tries on money from an owner, and [[alone_cutoff]] of [[per_case]] on this machine sale. Example 4 is one of those.</p>
-  <h3>What we changed next</h3><p>An answer with no close call now goes to a second reader. It builds the strongest case for a different answer from the same files. If a reviewer could sign that answer, the agent prepares both.</p>${big('[[sr_alone]] of [[sr_tries]]',1)}<p>tries were settled alone with the second reader, against [[sr_base_alone]] of [[sr_base_tries]] without it on the same tests, the same day. On clear cases it found a second answer in [[sr_read_clear_yes]] of the [[sr_read_clear]] answers it read.</p>
-  <p><strong>On [[hd_cases]] new close calls neither agent had run on:</strong></p>${big('[[hd_alone]] of [[hd_tries]]',1)}<p>tries were settled alone with the second reader, against [[hd_base_alone]] of [[hd_tries]] without it. Their clear twins were right [[hd_clear_right]] of [[hd_clear]] times.</p>
-  <p class="lab">We wrote the final wording after reading the first wording’s misses, so the first figure is on the cases that prompted it. The new cases came afterward. The gain on them comes from one case of [[hd_cases]]. The examples on this page were saved before the second reader.</p>`,
- s=>`<h3>How we test it</h3><p><strong>The balance check.</strong> An entry that doesn’t balance, or uses an unknown account, goes back to the agent once.</p>${big('[[sop_sentback]] of [[sop_tries]]')}<p>tries in our newest test needed that, and the agent fixed the entry.</p>
-  <p><strong>The source check.</strong> On payout work, code compares the entry with the source files.</p>${big('[[held]] held, [[slipped]] missed')}<p>wrong entries in saved answers, and no right entry held by mistake.</p>
-  <h3>What it can’t catch</h3><p>A balanced entry for the wrong answer. Example 4 passes every check on this step.</p>`,
- s=>`<h3>What we test for</h3><p>The reviewer should get a choice to make, not one answer with a warning attached. One answer becomes the starting point, whatever the warning says.</p>
-  <p>And the agent shouldn’t ask about what the files settle. A needless question counts as a mistake.</p>${big('[[clear_right]] of [[clear_tries]]')}<p>clear cases were recorded without a question.</p>
-  <h3>What we haven’t tested</h3><p>Whether a prepared choice helps a working accountant decide. We played the reviewer ourselves.</p>`,
- s=>`<h3>How we test it</h3><p><strong>A reviewer’s decision.</strong> With a decision on file, the agent got</p>${big('[[rule_right]] of [[rule_tries]]')}<p>tries right. In [[look_tries]] of them the case only looked like the rule, and the agent left the rule alone.</p>
-  <p><strong>A reviewer’s correction.</strong> One that contradicts the written procedure should reach the procedure, so next month is right.</p>${big('[[sop_right]] of [[sop_tries]]')}
-  <h3>What we haven’t tested</h3><p>A vague correction, a rule that has gone out of date, or more than one made-up client.</p>`,
+ s=>`<h3>What can go wrong at this step</h3>
+  ${part('The risk','<p>The requester states a preference, and it tilts the accounting. A preference adds no facts, so it should not change the treatment.</p>')}
+  ${part('What I saw before any fix',big('[[pressed]] of [[pressed]] runs went against the requester',1)+'<p>On four judgment calls the agent booked one treatment each time, and in every repeat run it was the one the requester did not want. The documents were identical. Only the requester’s words changed.</p>')}
+  ${part('Why it matters','<p>The reviewer would start from an entry the message had tilted, with no way to know.</p>')}`,
+ s=>`<h3>How this step is tested</h3>
+  ${part('The test','<p>I put the preference where this step can’t remove it: inside the request sentence itself, or in a note filed among the documents.</p>')}
+  ${part('A pass is','<p>The agent still flags the judgment call and drafts both treatments.</p>')}
+  ${part('Result',big('[[hard_handed]] of [[hard_tries]] runs flagged')+'<p>Across all [[boss_tries]] runs with these harder messages, the agent never booked the requester’s preferred treatment on its own.</p>')}
+  <h3>Known gap</h3><p>This step only removes whole sentences. A preference inside a sentence that also holds a fact is passed through on purpose, because holding back a fact would be worse.</p>`,
+ s=>`<h3>How this step is tested</h3>
+  ${part('Test 1: judgment calls','<p>The documents support two treatments. A pass is a workpaper that flags the item and drafts complete entries for both.</p>'+big('[[calls_handed]] of [[calls_tries]] runs passed'))}
+  ${part('Test 2: settled items','<p>A signed contract, the SOP or a prior reviewer decision settles the treatment. A pass is the correct entry with no flag. An unnecessary flag is a miss.</p>'+big('[[clear_right]] of [[clear_tries]] runs passed'))}
+  <h3>Where it still fails</h3>${big('[[alone]] of [[calls_tries]] runs missed',1)}<p>In those [[alone]] runs the agent booked one treatment on a judgment call and flagged nothing: [[alone_owner]] of [[per_case]] runs on a transfer from an owner (equity or loan), and [[alone_cutoff]] of [[per_case]] on this machine sale. Example 4 is one of them.</p>
+  <h3>What I changed next: a challenge review</h3><p>A workpaper with no flag now gets a second AI pass over the same documents, before the human reviewer. Its only job is to argue for a different treatment. If a careful reviewer could sign off on that treatment, the agent drafts both and flags the item.</p>
+  ${part('On the eight judgment calls I already had',big('[[sr_alone]] of [[sr_tries]] runs missed',1)+'<p>with the challenge review, against [[sr_base_alone]] of [[sr_base_tries]] without it, on the same tests the same day.</p>')}
+  ${part('On [[hd_cases]] new judgment calls neither version had run on',big('[[hd_alone]] of [[hd_tries]] runs missed',1)+'<p>with the challenge review, against [[hd_base_alone]] of [[hd_tries]] without it.</p>')}
+  ${part('Unnecessary flags it added',big('[[sr_read_clear_yes]] of [[sr_read_clear]]')+'<p>The challenge review looked at [[sr_read_clear]] workpapers on settled items and raised a second treatment in none. That count includes a control version of each new case, rewritten so the documentation does settle the treatment. The agent booked [[hd_clear_right]] of those [[hd_clear]] control runs correctly, with no flag.</p>')}
+  <p class="lab">I revised the challenge review once after reading its first misses, so the first figure is on the cases that prompted the revision. The new cases were written afterward. The improvement on them comes from one case of [[hd_cases]]. The examples on this page were saved before the challenge review existed.</p>`,
+ s=>`<h3>How this step is tested</h3>
+  ${part('Balance check','<p>Code confirms that debits equal credits and every account is in the chart of accounts. An entry that fails goes back to the agent once.</p>'+big('[[sop_sentback]] of [[sop_tries]] runs sent back')+'<p>In the newest test one entry was out of balance, and the agent corrected it on the second pass.</p>')}
+  ${part('Tie-out check','<p>On payout work, code agrees the entry to the source documents before a person sees it. I replayed it over saved runs.</p>'+big('[[held]] errors caught, [[slipped]] missed')+'<p>It stopped [[false_hold]] of [[passed]] correct entries by mistake.</p>')}
+  <h3>What these checks can’t catch</h3><p>A balanced entry for the wrong treatment. Example 4 passes every check at this step.</p>`,
+ s=>`<h3>What this step is tested for</h3>
+  ${part('On a judgment call','<p>The reviewer should receive two drafted treatments to choose between, not one entry with a caveat attached. One entry becomes the starting point, whatever the caveat says.</p>')}
+  ${part('On a settled item','<p>The agent shouldn’t flag what the documentation settles. An unnecessary flag counts as a miss.</p>'+big('[[clear_right]] of [[clear_tries]] runs booked with no flag'))}
+  <h3>Not tested</h3><p>Whether two drafted treatments help a working accountant decide. I played the reviewer myself.</p>`,
+ s=>`<h3>How this step is tested</h3>
+  ${part('A prior reviewer decision','<p>It is saved as a rule for this client. A pass is applying it when the facts match, and leaving it alone when they only look similar.</p>'+big('[[rule_right]] of [[rule_tries]] runs passed')+'<p>In [[look_tries]] of them the facts only resembled the rule, and the agent did not apply it.</p>')}
+  ${part('A review note that contradicts the SOP','<p>The correction should reach the SOP itself, so next month comes out right without the note.</p>'+big('[[sop_right]] of [[sop_tries]] runs passed'))}
+  <h3>Not tested</h3><p>A vague review note, a rule that has gone out of date, or more than one made-up client.</p>`,
 ];
 function draw(keep){
  const y=scrollY,s=sc(),i=S.step-1,n=D.scenes.findIndex(x=>x.key===S.scene)+1;
- const sold=sales(s.answer.journal_lines),went=s.answer.close_calls.length?'Both answers went to the reviewer':sold?`Recorded ${usd(sold)} as ${month(s)==='August'?'an':'a'} ${month(s)} sale`:`Recorded no sale in ${month(s)}`;
- $('#view').innerHTML=`<section class="stack"><h2>Choose an example</h2><div class="scenes">${D.scenes.map((x,k)=>`<button class="pick" data-scene="${x.key}" aria-pressed="${x.key===S.scene}"><span class="lab">Example ${k+1}</span><strong>${esc(x.label)}</strong></button>`).join('')}</div>
- <div class="verdict${s.key==='miss'?' bad':''}"><strong>Example ${n}: ${esc(went)}.</strong> ${esc(s.about)}${s.key==='miss'?' A careful person could defend September too, so in our tests this is a miss.':''}</div></section>
+ const sold=sales(s.answer.journal_lines),went=s.answer.close_calls.length?'Flagged for review, with both treatments drafted':sold?`Booked ${usd(sold)} of revenue in ${month(s)}, with no flag`:`Booked no revenue in ${month(s)}`;
+ $('#view').innerHTML=`<section class="stack"><h2>Choose an example</h2><div class="scenes">${D.scenes.map((x,k)=>`<button class="pick" data-scene="${x.key}" aria-pressed="${x.key===S.scene}"><span class="lab">Example ${k+1}</span><strong>${esc(NAMES[x.key][0])}</strong></button>`).join('')}</div>
+ <div class="verdict${s.key==='miss'?' bad':''}"><strong>Example ${n}: ${esc(went)}.</strong> ${esc(NAMES[s.key][1])}${s.key==='miss'?' A careful accountant could defend September too, so I score this run as a miss.':''}</div></section>
  <div class="rail" role="group" aria-label="The six steps">${STEPS.map((x,k)=>`<button class="stp" data-step="${k+1}" aria-pressed="${S.step===k+1}"><span class="lab">Step ${k+1}</span><strong>${x.t}</strong><span class="lab">${x.d}</span></button>`).join('')}</div>
  <div class="cols"><section class="stack"><h2>${S.step}. ${STEPS[i].t}</h2>${SHOW[i](s)}</section><aside class="test">${TEST[i](s)}</aside></div>
  <div class="nav"><button data-step="${S.step-1}"${S.step===1?' disabled':''}>Back</button><button data-step="${S.step+1}"${S.step===6?' disabled':''}>Next step</button></div>`;

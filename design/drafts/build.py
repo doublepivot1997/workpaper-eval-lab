@@ -1,4 +1,4 @@
-"""Builds the two draft pages for comparison with the current ones. Calls no model and spends nothing:
+"""Builds the results page and the explorer that are shared (they began as drafts, hence the folder name). Calls no model and spends nothing:
     python3 design/drafts/build.py
 Every figure on the drafts is counted here from the saved runs and dropped into a [[name]] slot. Nothing is typed in."""
 import glob, json, os, re, subprocess
