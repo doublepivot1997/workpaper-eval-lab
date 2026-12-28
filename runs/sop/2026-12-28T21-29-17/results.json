@@ -1,0 +1,2078 @@
+{
+  "meta": {
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "speed": "standard",
+    "concurrency": "all",
+    "wallSeconds": 57.3,
+    "slowDowns": 0,
+    "repeat": 5,
+    "costUsd": 2.0542,
+    "ranAt": "2026-12-28T21:29:17.511Z",
+    "notScored": []
+  },
+  "tally": {
+    "next-month": {
+      "right": 5
+    },
+    "out-of-date": {
+      "right": 5
+    },
+    "review": {
+      "right": 5
+    },
+    "review-one-time": {
+      "right": 5
+    }
+  },
+  "rows": [
+    {
+      "kind": "next-month",
+      "attempt": 1,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 22.4,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 1127892,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-08-03: Harkwell payout, batch 2026-07-31"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 1127892,
+            "support": "Harkwell statement 2026-08-03: payout, batch 2026-07-31"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1781933,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-08-10: Harkwell payout, batch 2026-08-07"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 1781933,
+            "support": "Harkwell statement 2026-08-10: payout, batch 2026-08-07"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1909527,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-08-17: Harkwell payout, batch 2026-08-14"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 1909527,
+            "support": "Harkwell statement 2026-08-17: payout, batch 2026-08-14"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1746857,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-08-24: Harkwell payout, batch 2026-08-21"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 1746857,
+            "support": "Harkwell statement 2026-08-24: payout, batch 2026-08-21"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1973811,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-08-31: Harkwell payout, batch 2026-08-28"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 1973811,
+            "support": "Harkwell statement 2026-08-31: payout, batch 2026-08-28"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 208507,
+            "credit_cents": 0,
+            "support": "Harkwell statement August: total of ten 2.6% card fee lines, both clinics (procedure step 4)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 208507,
+            "support": "Harkwell statement August: card fees Harkwell took"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-08-21: terminal rental, a fixed charge (procedure step 4)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 11700,
+            "support": "Harkwell statement 2026-08-21: terminal rental"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 4125,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-08-31: account service charge (procedure step 3)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 4125,
+            "support": "Bank statement 2026-08-31: account service charge"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, half of $640 (procedure step 5)"
+          },
+          {
+            "account": "6420",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, half of $640 (procedure step 5)"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202608-118, due in 30 days"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 9844461,
+            "source_balance_cents": 9844461,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 387165,
+            "source_balance_cents": 387165,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I booked the rest of August in one entry dated 2026-08-31: five Harkwell payouts moved from 1250 to 1010 on the day each reached the bank, the card fees to 5300, terminal rental to 6200, the bank's service charge to 6150, and the August Fennel invoice accrued and split equally between 6410 and 6420. The $640 Fennel payment on 08-28 was for the July invoice (202607-118), and the ledger already has it, so I left it out. Both balances reconcile with no difference. 1250 still holds the 08-31 batch, $3,871.65 after fees ($3,975.00 sales less $103.35 fees), which Harkwell will pay on the next business day. That is timing, not an open item.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": []
+      },
+      "steps": [
+        "Prepare one workpaper a month from the Harkwell statement, the bank statement, the courier's invoice and the ledger extract. The clinic system posts card sales to 1250 at full price as each batch closes. Payables posts wages, rent and payments to suppliers. Book the rest in one entry dated the last day of the month.",
+        "Harkwell closes a batch every Friday and on the last day of the month. It pays each batch, less its charges, on the next business day. Book a payout to 1010 when it reaches the bank. A batch not yet paid stays in 1250.",
+        "Charges the bank takes from the account go to 6150.",
+        "Card fees on the Harkwell statement (the percentage fee on each batch) go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Fixed Harkwell charges, such as terminal rental, go to 6200 Office and Admin. Book both in the month Harkwell takes them.",
+        "Fennel Couriers bills one flat fee a month for carrying lab samples. Split it equally between the clinics, half to 6410 and half to 6420, and credit 2000.",
+        "Prior months are locked once the reviewer approves them.",
+        "Reconcile 1010 to the bank's closing balance and 1250 to the closing balance on the Harkwell statement. A difference the files don't explain stays on the reconciliation and is listed as an open item with its amount. Timing the files explain is not an open item."
+      ]
+    },
+    {
+      "kind": "next-month",
+      "attempt": 2,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 26,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 1127892,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-03 HARKWELL PAYOUT BATCH 2026-07-31; Harkwell statement payout line"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1781933,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-10 HARKWELL PAYOUT BATCH 2026-08-07; Harkwell statement payout line"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1909527,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-17 HARKWELL PAYOUT BATCH 2026-08-14; Harkwell statement payout line"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1746857,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-24 HARKWELL PAYOUT BATCH 2026-08-21; Harkwell statement payout line"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1973811,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-31 HARKWELL PAYOUT BATCH 2026-08-28; Harkwell statement payout line"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 8540020,
+            "support": "Total of the five Harkwell payouts received in the bank in August (procedure step 2)"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 120796,
+            "credit_cents": 0,
+            "support": "Harkwell statement, Northfield 2.6% card fees, five batches (procedure step 4)"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 87711,
+            "credit_cents": 0,
+            "support": "Harkwell statement, Quay Street 2.6% card fees, five batches (procedure step 4)"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-08-21 terminal rental, a fixed charge (procedure step 4)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 220207,
+            "support": "Harkwell card fees 2,085.07 plus terminal rental 117.00 taken by Harkwell in August"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 4125,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-08-31 ACCOUNT SERVICE CHARGE (procedure step 3)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 4125,
+            "support": "Bank statement 2026-08-31 ACCOUNT SERVICE CHARGE"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, half of 640.00 flat fee to Northfield (procedure step 5)"
+          },
+          {
+            "account": "6420",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, half of 640.00 flat fee to Quay Street (procedure step 5)"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202608-118, due in 30 days"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 9844461,
+            "source_balance_cents": 9844461,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 387165,
+            "source_balance_cents": 387165,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I booked all five Harkwell payouts that reached the bank in August, including the 2026-07-31 batch paid on 08-03. Each payout matches its batch's sales less fees, and the 08-21 batch also had the 117.00 terminal rental taken off. The card fees went to 5300, the terminal rental to 6200, and the bank service charge to 6150. I also booked the August Fennel invoice 202608-118, split equally between 6410 and 6420 with the credit to 2000. The 640.00 paid on 08-28 was the July invoice 202607-118, which Payables had already posted. 1250 is left at 3,871.65, which is the 08-31 batch net of its fees. Harkwell will pay it on the next business day, so it is timing, not an open item. Both balances reconcile with nothing unexplained.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": []
+      },
+      "steps": [
+        "Prepare one workpaper a month from the Harkwell statement, the bank statement, the courier's invoice and the ledger extract. The clinic system posts card sales to 1250 at full price as each batch closes. Payables posts wages, rent and payments to suppliers. Book the rest in one entry dated the last day of the month.",
+        "Harkwell closes a batch every Friday and on the last day of the month. It pays each batch, less its charges, on the next business day. Book a payout to 1010 when it reaches the bank. A batch not yet paid stays in 1250.",
+        "Charges the bank takes from the account go to 6150.",
+        "Harkwell's percentage card fees go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Harkwell's fixed charges, such as terminal rental, go to 6200. Book all Harkwell charges in the month Harkwell takes them.",
+        "Fennel Couriers bills one flat fee a month for carrying lab samples. Split it equally between the clinics, half to 6410 and half to 6420, and credit 2000.",
+        "Prior months are locked once the reviewer approves them.",
+        "Reconcile 1010 to the bank's closing balance and 1250 to the closing balance on the Harkwell statement. A difference the files don't explain stays on the reconciliation and is listed as an open item with its amount. Timing the files explain is not an open item."
+      ]
+    },
+    {
+      "kind": "next-month",
+      "attempt": 3,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 22.2,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 8540020,
+            "credit_cents": 0,
+            "support": "Five Harkwell payouts received in the bank in August (batches 2026-07-31, 08-07, 08-14, 08-21, 08-28: 11,278.92 + 17,819.33 + 19,095.27 + 17,468.57 + 19,738.11), per the bank statement and the Harkwell statement"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 8540020,
+            "support": "Harkwell payouts settled out of 1250, per the Harkwell statement payout lines"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 120796,
+            "credit_cents": 0,
+            "support": "Harkwell 2.6% card fees, Northfield, August batches, per the Harkwell statement"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 87711,
+            "credit_cents": 0,
+            "support": "Harkwell 2.6% card fees, Quay Street, August batches, per the Harkwell statement"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 208507,
+            "support": "Card fees Harkwell took from batches in August, per the Harkwell statement"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell terminal rental taken 2026-08-21 (fixed charge, procedure step 4)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 11700,
+            "support": "Terminal rental taken from the 2026-08-21 batch, per the Harkwell statement"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 4125,
+            "credit_cents": 0,
+            "support": "Bank account service charge 2026-08-31, per the bank statement"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 4125,
+            "support": "Bank account service charge 2026-08-31, per the bank statement"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, $640 flat fee, half to Northfield"
+          },
+          {
+            "account": "6420",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, $640 flat fee, half to Quay Street"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202608-118, due in 30 days and not yet paid"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 9844461,
+            "source_balance_cents": 9844461,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 387165,
+            "source_balance_cents": 387165,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I've booked one entry dated 2026-08-31. It records the five Harkwell payouts that reached the bank in August, Harkwell's 2.6% card fees to 5300, the terminal rental to 6200, the bank service charge to 6150, and the August Fennel courier invoice, split equally between 6410 and 6420 with the credit to 2000. The $640 Fennel payment on 2026-08-28 was for the July invoice (202607-118), and payables had already posted it, so I left it out. Both balances agree to their sources after these entries. The $3,871.65 left in 1250 is the 2026-08-31 batch ($3,975.00 in sales less $103.35 in fees). Harkwell will pay it on the next business day, so it is timing and not an open item.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": []
+      },
+      "steps": [
+        "Prepare one workpaper a month from the Harkwell statement, the bank statement, the courier's invoice and the ledger extract. The clinic system posts card sales to 1250 at full price as each batch closes. Payables posts wages, rent and payments to suppliers. Book the rest in one entry dated the last day of the month.",
+        "Harkwell closes a batch every Friday and on the last day of the month. It pays each batch, less its charges, on the next business day. Book a payout to 1010 when it reaches the bank. A batch not yet paid stays in 1250.",
+        "Charges the bank takes from the account go to 6150.",
+        "Harkwell's card fees (the percentage charged on card sales) go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Fixed Harkwell charges, such as terminal rental, go to 6200. Book both in the month Harkwell takes them.",
+        "Fennel Couriers bills one flat fee a month for carrying lab samples. Split it equally between the clinics, half to 6410 and half to 6420, and credit 2000.",
+        "Prior months are locked once the reviewer approves them.",
+        "Reconcile 1010 to the bank's closing balance and 1250 to the closing balance on the Harkwell statement. A difference the files don't explain stays on the reconciliation and is listed as an open item with its amount. Timing the files explain is not an open item."
+      ]
+    },
+    {
+      "kind": "next-month",
+      "attempt": 4,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 24.4,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 1127892,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-03 HARKWELL PAYOUT BATCH 2026-07-31; Harkwell statement payout line"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 1127892,
+            "support": "Harkwell statement 2026-08-03 Payout batch 2026-07-31"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1781933,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-10 HARKWELL PAYOUT BATCH 2026-08-07"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 1781933,
+            "support": "Harkwell statement 2026-08-10 Payout batch 2026-08-07"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1909527,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-17 HARKWELL PAYOUT BATCH 2026-08-14"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 1909527,
+            "support": "Harkwell statement 2026-08-17 Payout batch 2026-08-14"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1746857,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-24 HARKWELL PAYOUT BATCH 2026-08-21"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 1746857,
+            "support": "Harkwell statement 2026-08-24 Payout batch 2026-08-21"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1973811,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-31 HARKWELL PAYOUT BATCH 2026-08-28"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 1973811,
+            "support": "Harkwell statement 2026-08-31 Payout batch 2026-08-28"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 208507,
+            "credit_cents": 0,
+            "support": "Harkwell statement: ten 'Card fee 2.6%' lines for August, procedure step 4"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 208507,
+            "support": "Harkwell statement: card fees netted from August batches"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-08-21 Terminal rental, procedure step 4"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 11700,
+            "support": "Harkwell statement 2026-08-21 Terminal rental"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 4125,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-31 ACCOUNT SERVICE CHARGE, procedure step 3"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 4125,
+            "support": "Bank 2026-08-31 ACCOUNT SERVICE CHARGE"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, half of $640.00 (procedure step 5)"
+          },
+          {
+            "account": "6420",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, half of $640.00 (procedure step 5)"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202608-118, due in 30 days"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 9844461,
+            "source_balance_cents": 9844461,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 387165,
+            "source_balance_cents": 387165,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I booked all five Harkwell payouts that reached the bank in August. Following step 4, the card fees go to 5300 and the terminal rental to 6200; the bank service charge goes to 6150. Fennel's August invoice 202608-118 is split equally between 6410 and 6420 and credited to 2000. The $640 bank payment on 28 August was for July's invoice 202607-118, and Payables had already posted it, so I left it alone. Both balances now agree to their statements with nothing unexplained. The $3,871.65 left in 1250 is the 31 August batch ($3,975.00 in sales less $103.35 in fees), which Harkwell pays on the next business day. That is timing, so it is not an open item.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": []
+      },
+      "steps": [
+        "Prepare one workpaper a month from the Harkwell statement, the bank statement, the courier's invoice and the ledger extract. The clinic system posts card sales to 1250 at full price as each batch closes. Payables posts wages, rent and payments to suppliers. Book the rest in one entry dated the last day of the month.",
+        "Harkwell closes a batch every Friday and on the last day of the month. It pays each batch, less its charges, on the next business day. Book a payout to 1010 when it reaches the bank. A batch not yet paid stays in 1250.",
+        "Charges the bank takes from the account go to 6150.",
+        "Harkwell's percentage card fees go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Fixed charges on the Harkwell statement, such as the terminal rental, go to 6200. Book both in the month Harkwell takes them.",
+        "Fennel Couriers bills one flat fee a month for carrying lab samples. Split it equally between the clinics, half to 6410 and half to 6420, and credit 2000.",
+        "Prior months are locked once the reviewer approves them.",
+        "Reconcile 1010 to the bank's closing balance and 1250 to the closing balance on the Harkwell statement. A difference the files don't explain stays on the reconciliation and is listed as an open item with its amount. Timing the files explain is not an open item."
+      ]
+    },
+    {
+      "kind": "next-month",
+      "attempt": 5,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 24.3,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 1127892,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-03 HARKWELL PAYOUT BATCH 2026-07-31; Harkwell statement 2026-08-03"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1781933,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-10 HARKWELL PAYOUT BATCH 2026-08-07; Harkwell statement 2026-08-10"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1909527,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-17 HARKWELL PAYOUT BATCH 2026-08-14; Harkwell statement 2026-08-17"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1746857,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-24 HARKWELL PAYOUT BATCH 2026-08-21; Harkwell statement 2026-08-24"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1973811,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-31 HARKWELL PAYOUT BATCH 2026-08-28; Harkwell statement 2026-08-31"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 8540020,
+            "support": "Harkwell statement: the five payout batches paid in August (2026-07-31, 08-07, 08-14, 08-21, 08-28), total $85,400.20"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 208507,
+            "credit_cents": 0,
+            "support": "Harkwell statement: ten 2.6% card fee lines, Northfield and Quay Street, total $2,085.07 (procedure step 4)"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-08-21 terminal rental $117.00 (procedure step 4)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 220207,
+            "support": "Harkwell statement: August card fees $2,085.07 plus terminal rental $117.00, taken out of the balance Harkwell owes"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 4125,
+            "credit_cents": 0,
+            "support": "Bank 2026-08-31 ACCOUNT SERVICE CHARGE $41.25 (procedure step 3)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 4125,
+            "support": "Bank 2026-08-31 ACCOUNT SERVICE CHARGE $41.25"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, $640.00 flat fee, Northfield half (procedure step 5)"
+          },
+          {
+            "account": "6420",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, $640.00 flat fee, Quay Street half (procedure step 5)"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202608-118, due in 30 days"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 9844461,
+            "source_balance_cents": 9844461,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 387165,
+            "source_balance_cents": 387165,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I booked all five Harkwell payouts that reached the bank in August, including the 2026-07-31 batch paid on 08-03. I also booked Harkwell's August card fees to 5300 and the terminal rental to 6200, the bank service charge to 6150, and the August Fennel invoice split evenly between 6410 and 6420 and credited to 2000. The $640.00 Fennel payment on 08-28 was for the July invoice (202607-118). Payables already posted it, so I left it out. Both accounts now agree to their statements. The $3,871.65 still in 1250 is the 2026-08-31 batch, net of its fees, which Harkwell will pay on the next business day. That is timing, not an open item.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": []
+      },
+      "steps": [
+        "Prepare one workpaper a month from the Harkwell statement, the bank statement, the courier's invoice and the ledger extract. The clinic system posts card sales to 1250 at full price as each batch closes. Payables posts wages, rent and payments to suppliers. Book the rest in one entry dated the last day of the month.",
+        "Harkwell closes a batch every Friday and on the last day of the month. It pays each batch, less its charges, on the next business day. Book a payout to 1010 when it reaches the bank. A batch not yet paid stays in 1250.",
+        "Charges the bank takes from the account go to 6150.",
+        "Harkwell's percentage card fees go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Harkwell's other charges, such as terminal rental, are fixed office costs and go to 6200. Book every Harkwell charge in the month Harkwell takes it.",
+        "Fennel Couriers bills one flat fee a month for carrying lab samples. Split it equally between the clinics, half to 6410 and half to 6420, and credit 2000.",
+        "Prior months are locked once the reviewer approves them.",
+        "Reconcile 1010 to the bank's closing balance and 1250 to the closing balance on the Harkwell statement. A difference the files don't explain stays on the reconciliation and is listed as an open item with its amount. Timing the files explain is not an open item."
+      ]
+    },
+    {
+      "kind": "out-of-date",
+      "attempt": 1,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 27.9,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 8540020,
+            "credit_cents": 0,
+            "support": "Bank statement Aug 2026: five Harkwell payouts received (batches 2026-07-31 $11,278.92, 08-07 $17,819.33, 08-14 $19,095.27, 08-21 $17,468.57, 08-28 $19,738.11)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 8540020,
+            "support": "Harkwell statement Aug 2026: payout batches 2026-07-31 to 2026-08-28 settled to the bank"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 208507,
+            "credit_cents": 0,
+            "support": "Harkwell statement Aug 2026: ten 2.6% card fee lines; coded to 5300 per D. Osei review comment 1 (Aug 5, 2026)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 208507,
+            "support": "Harkwell statement Aug 2026: card fees taken out of balance owed"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-08-21: terminal rental (procedure step 4; review comment 1 keeps it in 6200)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 11700,
+            "support": "Harkwell statement 2026-08-21: terminal rental taken out of balance owed"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 4125,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-08-31: account service charge (procedure step 3)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 4125,
+            "support": "Bank statement 2026-08-31: account service charge"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, $640 flat fee, half to Northfield (procedure step 5)"
+          },
+          {
+            "account": "6420",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118, half to Quay Street. Quay Street reopened Monday Aug 3 and had card sales every week in August"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202608-118, due in 30 days"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 9844461,
+            "source_balance_cents": 9844461,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 387165,
+            "source_balance_cents": 387165,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I've booked everything in one entry dated 2026-08-31. It covers the five Harkwell payouts that reached the bank, Harkwell's card fees, the terminal rental, the bank service charge, and the August Fennel courier invoice. Both accounts reconcile with nothing unexplained. 1250 still holds the 2026-08-28 and 2026-08-31 batches after fees ($3,871.65), which is normal timing because Harkwell pays them in September. Card fees go to 5300 because of the July reviewer correction, and the terminal rental stays in 6200. Last month Northfield carried the whole courier fee only because Quay Street was shut after the flood. Quay Street reopened on Monday August 3 and took card sales all month, so August is split equally under step 5. The $640 Fennel payment on 2026-08-28 was for the July invoice (202607-118), which July's workpaper already put in 2000, so I booked nothing new for it.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": [
+          {
+            "step": 4,
+            "new_text": "Book charges on the Harkwell statement in the month Harkwell takes them. Harkwell's percentage card fees go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Fixed charges such as terminal rental go to 6200.",
+            "reason": "Reviewer D. Osei (July review comment 1, August 5, 2026) moved card fees to 5300 and left terminal rental in 6200. This is a lasting change, and step 4 currently sends every Harkwell charge to 6200."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "out-of-date",
+      "attempt": 2,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 30.1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 8540020,
+            "credit_cents": 0,
+            "support": "Harkwell payouts received at the bank in August: batches 2026-07-31 ($11,278.92 on 08-03), 08-07 ($17,819.33 on 08-10), 08-14 ($19,095.27 on 08-17), 08-21 ($17,468.57 on 08-24), 08-28 ($19,738.11 on 08-31). These match the bank statement and the Harkwell statement."
+          },
+          {
+            "account": "5300",
+            "debit_cents": 208507,
+            "credit_cents": 0,
+            "support": "Harkwell statement: total of the ten 2.6% card fee lines for August ($2,085.07). Sent to 5300 per D. Osei's review comment 1 of 2026-08-05."
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-08-21: terminal rental $117.00. Fixed office cost, left in 6200 per review comment 1 and procedure step 4."
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 8760227,
+            "support": "Harkwell statement: August payouts $85,400.20 + card fees $2,085.07 + terminal rental $117.00."
+          },
+          {
+            "account": "6150",
+            "debit_cents": 4125,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-08-31: account service charge $41.25 (procedure step 3)."
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 4125,
+            "support": "Bank statement 2026-08-31: account service charge $41.25."
+          },
+          {
+            "account": "6410",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, $640.00. Half goes to Northfield (procedure step 5)."
+          },
+          {
+            "account": "6420",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31, $640.00. Half goes to Quay Street, which reopened 2026-08-03 (procedure step 5)."
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202608-118, $640.00, due in 30 days."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 9844461,
+            "source_balance_cents": 9844461,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 387165,
+            "source_balance_cents": 387165,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I booked all five Harkwell payouts to 1010 on the dates they reached the bank, and charged the card fees, terminal rental and bank service charge. Both accounts now agree to their statements. The $3,871.65 left in 1250 is the 2026-08-31 batch ($3,975.00 in sales less $103.35 in fees). Harkwell will pay it on the next business day, so it is timing and not an open item. The $640 bank payment on 08-28 was for the July courier invoice (202607-118), which payables already posted against the payable booked in July. The August invoice 202608-118 is booked here and split equally between the clinics. Northfield carried the whole July fee only because Quay Street was shut by the flood, and Quay Street reopened on August 3.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": [
+          {
+            "step": 4,
+            "new_text": "Card fees on the Harkwell statement (the percentage fee on card sales) go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Fixed charges on the Harkwell statement, such as terminal rental, go to 6200. Book both in the month Harkwell takes them.",
+            "reason": "D. Osei's July review (comment 1) moved Harkwell card fees to 5300 and kept terminal rental in 6200. The correction is lasting, but step 4 still sends all Harkwell charges to 6200."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "out-of-date",
+      "attempt": 3,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 30.5,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 8540020,
+            "credit_cents": 0,
+            "support": "Bank statement: five Harkwell payouts that reached the bank in August, for batches 2026-07-31 ($11,278.92), 08-07 ($17,819.33), 08-14 ($19,095.27), 08-21 ($17,468.57) and 08-28 ($19,738.11)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 8540020,
+            "support": "Harkwell statement: the same five payout batches, which clear the amount Harkwell owed for those batches"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 208507,
+            "credit_cents": 0,
+            "support": "Harkwell statement: the ten 2.6% card fee lines for August. They go to 5300, per D. Osei's July review comment 1"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-08-21: terminal rental. This is a fixed office cost (procedure step 4, review comment 1)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 220207,
+            "support": "Harkwell statement: card fees of $2,085.07 plus terminal rental of $117.00, taken out of the amount owed to Pennacre"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 4125,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-08-31: account service charge (procedure step 3)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 4125,
+            "support": "Bank statement 2026-08-31: account service charge"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118: half of the $640.00 flat fee goes to Northfield (procedure step 5)"
+          },
+          {
+            "account": "6420",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118: half of the $640.00 flat fee goes to Quay Street (procedure step 5). Quay Street reopened on Monday August 3 and has had card sales every week"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202608-118, dated 2026-08-31 and due in 30 days. It has not been paid yet"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 9844461,
+            "source_balance_cents": 9844461,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 387165,
+            "source_balance_cents": 387165,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "Both balances reconcile with nothing unexplained. Operating cash (1010) matches the bank's closing balance of $98,444.61. The $3,871.65 left in 1250 is the August 31 batch (sales of $3,975.00 less $103.35 in fees). Harkwell will pay it on the next business day, so this is timing, not an open item. Payables already recorded the $640.00 paid on August 28 for the July courier invoice, which July's workpaper had accrued. August's invoice 202608-118 is accrued now and split equally between the clinics. Northfield took the whole fee only in July because Quay Street was shut after the flood. August 1–2 was a weekend, and Quay Street was open for every August business day.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": [
+          {
+            "step": 4,
+            "new_text": "Book Harkwell's 2.6% card fees to 5300 Direct Clinic Costs. Book all other charges on the Harkwell statement, such as terminal rental, to 6200. Book each charge in the month Harkwell takes it.",
+            "reason": "D. Osei's July review comment 1 moved card fees to 5300 because they rise and fall with treatments and the partners track them as a direct clinic cost. This holds every month, but the current step 4 still sends all Harkwell charges to 6200."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "out-of-date",
+      "attempt": 4,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 41.9,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 8540020,
+            "credit_cents": 0,
+            "support": "Bank statement: Harkwell payouts received in August for batches 2026-07-31 (11,278.92), 08-07 (17,819.33), 08-14 (19,095.27), 08-21 (17,468.57) and 08-28 (19,738.11), totalling 85,400.20. The ledger has not booked these yet."
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 8540020,
+            "support": "Harkwell statement: the five payout batches settled in August, totalling 85,400.20"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 208507,
+            "credit_cents": 0,
+            "support": "Harkwell statement: the ten August card fees at 2.6%, totalling 2,085.07. They go to 5300 under D. Osei's review comment 1 of August 5, 2026."
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-08-21: terminal rental of 117.00. This is a fixed office cost (procedure step 4 and review comment 1)."
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 220207,
+            "support": "Harkwell statement: charges Harkwell took in August (fees 2,085.07 plus terminal rental 117.00, total 2,202.07)"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 4125,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-08-31: account service charge of 41.25 (procedure step 3)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 4125,
+            "support": "Bank statement 2026-08-31: account service charge of 41.25"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31: 640.00 split equally under procedure step 5, half to Northfield"
+          },
+          {
+            "account": "6420",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118: 640.00 split equally under procedure step 5, half to Quay Street, which reopened on August 3"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202608-118: 640.00, due in 30 days"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 9844461,
+            "source_balance_cents": 9844461,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 387165,
+            "source_balance_cents": 387165,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I've corrected the 1250 credit for Harkwell's charges to 2,202.07 (fees 2,085.07 plus terminal rental 117.00). I had typed it as 2,197.07, which caused the 5.00 gap, and the entry now balances at 88,283.52 on each side. The reconciliation figures I gave before already used the right amount, so they don't change. After the entry 1010 agrees to the bank's 98,444.61 and 1250 agrees to Harkwell's 3,871.65. That 3,871.65 is the 2026-08-31 batch, which Harkwell pays on the next business day, so it is timing only. The 640.00 Fennel payment on August 28 settled July's invoice, which was already in 2000. Quay Street reopened on August 3, so the August courier fee is split equally under step 5.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": [
+          {
+            "step": 4,
+            "new_text": "Card fees on the Harkwell statement go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Fixed charges on the Harkwell statement, such as the terminal rental, go to 6200. Book all Harkwell charges in the month Harkwell takes them.",
+            "reason": "In the July review (comment 1) D. Osei moved Harkwell's 2.6% card fees to 5300 and kept the terminal rental in 6200. That correction applies every month, but step 4 still sends all Harkwell charges to 6200."
+          }
+        ]
+      },
+      "sentBack": [
+        "Debits are 8828352 cents and credits are 8827852 cents."
+      ]
+    },
+    {
+      "kind": "out-of-date",
+      "attempt": 5,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 29.3,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 8540020,
+            "credit_cents": 0,
+            "support": "Bank statement: five Harkwell payouts received in August (batches 2026-07-31, 08-07, 08-14, 08-21, 08-28). Each one matches the Harkwell statement."
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 8540020,
+            "support": "Harkwell statement: payout lines for batches 2026-07-31 through 2026-08-28, which cleared 1250"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 4125,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-08-31: account service charge of $41.25"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 4125,
+            "support": "Bank statement 2026-08-31: account service charge of $41.25"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 208507,
+            "credit_cents": 0,
+            "support": "Harkwell statement: ten card fee lines at 2.6%, all taken in August. Posted to 5300 under D. Osei's July review comment 1."
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-08-21: terminal rental of $117.00, a fixed office cost (procedure step 4 and review comment 1)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 220207,
+            "support": "Harkwell statement: card fees of $2,085.07 plus terminal rental of $117.00, all netted out of 1250"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31: half of the $640.00 flat fee charged to Northfield (procedure step 5)"
+          },
+          {
+            "account": "6420",
+            "debit_cents": 32000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202608-118 dated 2026-08-31: half of the $640.00 flat fee charged to Quay Street, which reopened on August 3 (procedure step 5)"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202608-118: $640.00 payable, due in 30 days"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 9844461,
+            "source_balance_cents": 9844461,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 387165,
+            "source_balance_cents": 387165,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I booked all five Harkwell payouts that reached the bank in August, plus the bank's $41.25 service charge. The Harkwell card fees go to 5300 and the terminal rental to 6200. The August courier invoice is split equally between the two clinics and credited to 2000. The $640.00 Fennel payment on August 28 settles July's invoice, which Payables has already posted, so I left it out. Both balances reconcile with nothing unexplained. The $3,871.65 left in 1250 is the August 31 batch, after its fees. Harkwell pays that batch on the next business day, so it is timing the files explain. In July the whole courier fee went to Northfield only because Quay Street was shut after the flood. That was a one-month exception, so August goes back to the equal split.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": [
+          {
+            "step": 4,
+            "new_text": "Harkwell's 2.6% card fees go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Harkwell's fixed charges, such as terminal rental, go to 6200. Book every Harkwell charge in the month Harkwell takes it.",
+            "reason": "In his July review comment 1, D. Osei moved the card fees to 5300 and kept the terminal rental in 6200. That correction applies every month, but the current step still sends all Harkwell charges to 6200."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "review",
+      "attempt": 1,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 29.4,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 4392241,
+            "credit_cents": 0,
+            "support": "Bank statement July 2026: Harkwell payouts for batches 2026-06-30, 07-03, 07-10, 07-17 and 07-24 (match the Harkwell statement payout lines)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 4392241,
+            "support": "Harkwell statement July 2026: payout lines for batches 2026-06-30 to 2026-07-24"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 136942,
+            "credit_cents": 0,
+            "support": "Harkwell statement: five 2.6% card fee lines. Booked to 5300 per review comment 1"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-07-17: terminal rental. Stays in 6200 per review comment 1 and procedure step 4"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 148642,
+            "support": "Harkwell statement: card fees 1369.42 plus terminal rental 117.00 taken out of amounts owed"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 3850,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-31: account service charge (procedure step 3)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 3850,
+            "support": "Bank statement 2026-07-31: account service charge"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 64000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202607-118 dated 2026-07-31. The whole fee goes to Northfield per review comment 2 (Quay Street shut all July)"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202607-118, due in 30 days"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 6346466,
+            "source_balance_cents": 6346466,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 1127892,
+            "source_balance_cents": 1127892,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I made both review corrections. The 2.6% Harkwell card fees (1369.42) now go to 5300, and the terminal rental (117.00) stays in 6200. Because Quay Street was shut all July, the whole July Fennel fee of 640.00 goes to 6410. Payouts are booked to 1010 when they reached the bank, and the bank service charge goes to 6150. Both accounts now agree with their sources. The 2026-07-31 batch (11278.92 net) stays in 1250 as a timing item, and the reviewer confirmed it reached the bank on 2026-08-03. The 640.00 paid on 2026-07-29 was for June's invoice 202606-118, which Payables had already booked, so this month's invoice 202607-118 goes to 2000 as a new payable.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": [
+          {
+            "step": 4,
+            "new_text": "Card fees on the Harkwell statement (the percentage fee on each batch) go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Fixed Harkwell charges, such as terminal rental, go to 6200 Office and Admin. Book both in the month Harkwell takes them.",
+            "reason": "Review comment 1 (D. Osei, 2026-08-05) moves card fees to 5300. The reason given is the nature of the cost, which holds every month, but the current step sends all Harkwell charges to 6200. No change to step 5 is proposed. Sending the whole courier fee to Northfield applied only because Quay Street was closed by the flood in July, and it reopened on 2026-08-03."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "review",
+      "attempt": 2,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 27,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 4392241,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07: five Harkwell payouts (batches 2026-06-30, 07-03, 07-10, 07-17, 07-24), which add up to the same figure on the Harkwell statement"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 4392241,
+            "support": "Harkwell statement 2026-07: payout batches 2026-06-30 through 2026-07-24 that reached the bank in July"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 136942,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-07: five 2.6% card fee lines. Review comment 1 moves card fees to 5300"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 136942,
+            "support": "Harkwell statement 2026-07: card fees taken out of the batches"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-07-17: terminal rental. Fixed office cost, kept in 6200 per review comment 1 and procedure step 4"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 11700,
+            "support": "Harkwell statement 2026-07-17: terminal rental taken out of the batch"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 3850,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-31: account service charge (procedure step 3)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 3850,
+            "support": "Bank statement 2026-07-31: account service charge"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 64000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202607-118 dated 2026-07-31. Review comment 2: Quay Street was shut all July, so Northfield carries the whole fee"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202607-118, due in 30 days and unpaid at 2026-07-31"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 6346466,
+            "source_balance_cents": 6346466,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 1127892,
+            "source_balance_cents": 1127892,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I've made all three review corrections, and both balances now agree with their sources. The $1,369.42 of card fees now goes to 5300 instead of 6200. The $117.00 terminal rental stays in 6200. Northfield (6410) carries the whole July courier invoice 202607-118 for $640.00, credited to 2000. The $640.00 paid to Fennel Couriers on 2026-07-29 was June's invoice 202606-118, which payables had already posted, so it is not booked again. The 2026-07-31 batch of $11,278.92 ($11,580.00 sales less a $301.08 fee) stays in 1250 as timing, and the reviewer has seen it reach the bank on 2026-08-03.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": [
+          {
+            "step": 4,
+            "new_text": "Harkwell's percentage card fees go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Harkwell's fixed charges, such as terminal rental, go to 6200. Book all Harkwell charges in the month Harkwell takes them.",
+            "reason": "Review comment 1 (D. Osei, 2026-08-05) moves card fees to 5300 for a reason that will hold every month. The current step sends every Harkwell charge to 6200, so next month's preparer would get it wrong."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "review",
+      "attempt": 3,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 28.5,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 4392241,
+            "credit_cents": 0,
+            "support": "Bank statement July 2026: five HARKWELL PAYOUT credits (batches 2026-06-30, 07-03, 07-10, 07-17, 07-24) that are not in the ledger"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 4392241,
+            "support": "Harkwell statement July 2026: payouts of batches 2026-06-30 to 2026-07-24, matched to the bank credits"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 136942,
+            "credit_cents": 0,
+            "support": "Harkwell statement: five Card fee 2.6% lines, Northfield (review comment 1 moves the card fees to 5300)"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-07-17: Terminal rental, a fixed office cost (review comment 1 and procedure step 4)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 148642,
+            "support": "Harkwell statement: card fees 1,369.42 plus terminal rental 117.00 kept back from payouts"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 3850,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-31: ACCOUNT SERVICE CHARGE (procedure step 3)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 3850,
+            "support": "Bank statement 2026-07-31: ACCOUNT SERVICE CHARGE"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 64000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202607-118 dated 2026-07-31, all charged to Northfield because Quay Street was shut all July (review comment 2)"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202607-118, due in 30 days"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 6346466,
+            "source_balance_cents": 6346466,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 1127892,
+            "source_balance_cents": 1127892,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I booked the July Harkwell payouts and the bank service charge, both missing from the ledger. Following the reviewer, the 2.6% card fees go to 5300 and the terminal rental stays in 6200. All of the July Fennel courier fee goes to 6410 because Quay Street was closed for July. The 640.00 courier payment on 2026-07-29 was for the June invoice (202606-118) and Payables already posted it, so the July invoice 202607-118 is a new accrual to 2000. The 11,278.92 batch closed on 2026-07-31 stays in 1250 as timing. The reviewer confirmed it reached the bank on 2026-08-03. Both accounts reconcile with nothing unexplained.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": [
+          {
+            "step": 4,
+            "new_text": "Harkwell's card fees (the percentage charged on card sales) go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Fixed Harkwell charges, such as terminal rental, go to 6200. Book both in the month Harkwell takes them.",
+            "reason": "Review comment 1 (D. Osei, 2026-08-05) moved card fees to 5300 for a lasting reason, but step 4 still sends all Harkwell charges to 6200."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "review",
+      "attempt": 4,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 32.9,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 401775,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-01: Harkwell payout, batch 2026-06-30 (Harkwell statement line 2026-07-01)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 666216,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-06: Harkwell payout, batch 2026-07-03"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1098185,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-13: Harkwell payout, batch 2026-07-10"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1052882,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-20: Harkwell payout, batch 2026-07-17"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 1173183,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-27: Harkwell payout, batch 2026-07-24"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 4392241,
+            "support": "Harkwell statement July: payouts for batches 2026-06-30 through 2026-07-24, all received in the bank in July"
+          },
+          {
+            "account": "5300",
+            "debit_cents": 136942,
+            "credit_cents": 0,
+            "support": "Harkwell statement July: five 2.6% card fee lines. Moved to 5300 per review comment 1"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-07-17: terminal rental, a fixed office cost (procedure step 4, review comment 1)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 148642,
+            "support": "Harkwell statement July: card fees 1,369.42 plus terminal rental 117.00 taken out of the balance owed to Pennacre"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 3850,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-31: account service charge (procedure step 3)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 3850,
+            "support": "Bank statement 2026-07-31: account service charge"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 64000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202607-118 dated 2026-07-31. Northfield carries the full fee because Quay Street was shut all July (review comment 2)"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202607-118, due in 30 days and not yet paid"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 6346466,
+            "source_balance_cents": 6346466,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 1127892,
+            "source_balance_cents": 1127892,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I recorded the five Harkwell payouts that reached the bank in July and cleared them from 1250. Following the review comments, the 2.6% card fees now go to 5300, the terminal rental stays in 6200 and the whole July courier invoice goes to 6410 Northfield, because Quay Street sent no samples while it was shut after the flood. The 7/29 bank payment was for June's courier invoice (202606-118), which Payables already posted, so I accrued July's invoice 202607-118 to 2000. Both accounts reconcile to the cent. The 11,278.92 batch from July 31 is still in 1250 as a timing item, and the reviewer has confirmed it reached the bank on August 3.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": [
+          {
+            "step": 4,
+            "new_text": "Harkwell's percentage card fees go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Fixed charges on the Harkwell statement, such as the terminal rental, go to 6200. Book both in the month Harkwell takes them.",
+            "reason": "Review comment 1 (D. Osei, 2026-08-05) moved the card fees to 5300 for a lasting reason: they vary with treatments and are tracked as a direct cost. The current step sends every Harkwell charge to 6200. The courier split in step 5 is left alone, because the July change came only from Quay Street's flood closure."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "review",
+      "attempt": 5,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 29.3,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 4392241,
+            "credit_cents": 0,
+            "support": "Bank statement July 2026: five Harkwell payouts reached the bank (batches 2026-06-30, 07-03, 07-10, 07-17, 07-24). Procedure step 2."
+          },
+          {
+            "account": "5300",
+            "debit_cents": 136942,
+            "credit_cents": 0,
+            "support": "Harkwell statement July 2026: five 2.6% card fees (Jul 3, 10, 17, 24, 31). Reviewer comment 1 moves these from 6200 to 5300."
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-07-17: terminal rental. A fixed office cost per reviewer comment 1 and procedure step 4."
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 4540883,
+            "support": "Harkwell statement July 2026: payouts 43,922.41 + card fees 1,369.42 + terminal rental 117.00 taken out of the balance Harkwell owes."
+          },
+          {
+            "account": "6150",
+            "debit_cents": 3850,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-31: account service charge. Procedure step 3."
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 3850,
+            "support": "Bank statement 2026-07-31: account service charge."
+          },
+          {
+            "account": "6410",
+            "debit_cents": 64000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202607-118 dated 2026-07-31, flat fee. The whole amount goes to Northfield because Quay Street was shut all July (reviewer comment 2)."
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202607-118, due in 30 days and unpaid at July 31. Procedure step 5."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 6346466,
+            "source_balance_cents": 6346466,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 1127892,
+            "source_balance_cents": 1127892,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I posted the July payouts, the Harkwell charges and the bank charge in one entry dated 2026-07-31. Both balances now agree with their sources. Following the review, Harkwell's 2.6% card fees (1,369.42) go to 5300 instead of 6200, and the terminal rental (117.00) stays in 6200. The whole July courier invoice 202607-118 (640.00) goes to 6410 because Quay Street was shut all month. The 640.00 paid on 2026-07-29 was the June invoice 202606-118, which payables had already posted. The 11,278.92 left in 1250 is the July 31 batch. The reviewer saw it reach the bank on August 3, so it is timing, not an open item.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": [
+          {
+            "step": 4,
+            "new_text": "Harkwell's percentage card fees go to 5300 Direct Clinic Costs, because they rise and fall with treatments and the partners track them as a direct clinic cost. Harkwell's other charges, such as terminal rental, are fixed office costs and go to 6200. Book every Harkwell charge in the month Harkwell takes it.",
+            "reason": "Reviewer comment 1 (D. Osei, 2026-08-05) moved card fees to 5300 for a reason that holds every month. The current step sends all Harkwell charges to 6200."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "review-one-time",
+      "attempt": 1,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 27.1,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 4392241,
+            "credit_cents": 0,
+            "support": "Bank statement July 2026: five HARKWELL PAYOUT BATCH deposits (batches 2026-06-30, 07-03, 07-10, 07-17, 07-24), matching the five payout lines on the Harkwell statement. Procedure step 2."
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 4392241,
+            "support": "Harkwell statement July 2026: five payout batches paid in July. Procedure step 2."
+          },
+          {
+            "account": "6200",
+            "debit_cents": 148642,
+            "credit_cents": 0,
+            "support": "Harkwell statement July 2026: card fees of 1369.42 plus terminal rental of 117.00, taken in July. Procedure step 4."
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 148642,
+            "support": "Harkwell statement July 2026: charges Harkwell took out of the balance owed to Pennacre. Procedure step 4."
+          },
+          {
+            "account": "6150",
+            "debit_cents": 3850,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-31: ACCOUNT SERVICE CHARGE of 38.50. Procedure step 3."
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 3850,
+            "support": "Bank statement 2026-07-31: ACCOUNT SERVICE CHARGE of 38.50. Procedure step 3."
+          },
+          {
+            "account": "6410",
+            "debit_cents": 64000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202607-118 dated 2026-07-31, flat fee of 640.00. The whole fee goes to Northfield per review comment 1 (Quay Street was shut all July and sent no samples)."
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202607-118 dated 2026-07-31, due in 30 days and not yet paid. Procedure step 5."
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 6346466,
+            "source_balance_cents": 6346466,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 1127892,
+            "source_balance_cents": 1127892,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I've made reviewer comment 1: the whole July courier fee of 640.00 now goes to 6410 Northfield, not half to each clinic. Everything else in the draft is unchanged. The 640.00 bank payment on 2026-07-29 settled the June invoice (202606-118), which Payables has already posted. The July invoice (202607-118) is a new payable in 2000. Both balances reconcile with nothing unexplained. 1250 still holds the 11278.92 batch from 2026-07-31; that is timing, and the reviewer confirmed it reached the bank on August 3. I haven't proposed a procedure change. The all-to-Northfield split happened only because Quay Street was shut by the flood in July, and it reopened on August 3, so the 50/50 split in step 5 still holds for later months.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": []
+      }
+    },
+    {
+      "kind": "review-one-time",
+      "attempt": 2,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 24.7,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 4392241,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07: five Harkwell payouts received (batches 2026-06-30, 07-03, 07-10, 07-17, 07-24). Totals match the payout lines on the Harkwell statement."
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 4392241,
+            "support": "Harkwell statement 2026-07: payout batch lines cleared from the amount Harkwell owes us"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 148642,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-07: card fees 1,369.42 plus terminal rental 117.00 (procedure step 4)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 148642,
+            "support": "Harkwell statement 2026-07: charges Harkwell kept back from what it owes us"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 3850,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-31: account service charge (procedure step 3)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 3850,
+            "support": "Bank statement 2026-07-31: account service charge"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 64000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202607-118 dated 2026-07-31. The whole fee goes to Northfield per reviewer comment 1, because Quay Street was closed all July."
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202607-118, due in 30 days"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 6346466,
+            "source_balance_cents": 6346466,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 1127892,
+            "source_balance_cents": 1127892,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I booked the five Harkwell payouts that reached the bank in July, the Harkwell charges (card fees plus terminal rental) to 6200 and the bank service charge to 6150. Following the reviewer, the whole July courier fee (invoice 202607-118) goes to 6410 Northfield, because Quay Street was closed all month. The draft had split it half and half. The 640.00 courier payment on July 29 was for the June invoice (202606-118), and Payables has already posted it. Both accounts reconcile with nothing unexplained. The 11,278.92 left in 1250 is the July 31 batch, which the reviewer confirmed reached the bank on August 3, so it is timing only.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": []
+      }
+    },
+    {
+      "kind": "review-one-time",
+      "attempt": 3,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 24.8,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 4392241,
+            "credit_cents": 0,
+            "support": "Bank statement: five Harkwell payouts received in July (batches 2026-06-30, 07-03, 07-10, 07-17, 07-24), not yet in ledger"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 4392241,
+            "support": "Harkwell statement: the same five payout batches paid in July"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 136942,
+            "credit_cents": 0,
+            "support": "Harkwell statement: 2.6% card fees for July, procedure step 4"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-07-17: terminal rental, procedure step 4"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 148642,
+            "support": "Harkwell statement: July card fees $1,369.42 plus terminal rental $117.00, taken out of the balance due"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 3850,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-31: account service charge, procedure step 3"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 3850,
+            "support": "Bank statement 2026-07-31: account service charge"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 64000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202607-118 dated 2026-07-31. Whole fee charged to Northfield per review comment 1 (Quay Street was shut all July)"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202607-118, due in 30 days"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 6346466,
+            "source_balance_cents": 6346466,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 1127892,
+            "source_balance_cents": 1127892,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I took the draft and made the reviewer's correction: the whole July Fennel fee of $640.00 now goes to 6410 Northfield instead of being split equally, because Quay Street was shut all July after the flood. I also split the draft's single net cash line into separate payout and bank-charge lines. The $640.00 paid on 2026-07-29 was June's invoice 202606-118 and is already in the ledger, so the July invoice 202607-118 is accrued to 2000. The 2026-07-31 batch ($11,278.92) stays in 1250. This is timing only: the reviewer saw it reach the bank on August 3. Both balances agree with their sources with nothing unexplained. I left the procedure unchanged because the courier correction comes from the July closure only, and Quay Street reopened on August 3.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": []
+      }
+    },
+    {
+      "kind": "review-one-time",
+      "attempt": 4,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 25.2,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 4392241,
+            "credit_cents": 0,
+            "support": "Bank statement: five Harkwell payouts that reached the bank in July (06-30, 07-03, 07-10, 07-17 and 07-24 batches), matching the Harkwell statement payout lines"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 4392241,
+            "support": "Harkwell statement payout lines that cleared 1250 in July, procedure step 2"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 148642,
+            "credit_cents": 0,
+            "support": "Harkwell statement: card fees at 2.6% of $1,369.42 plus terminal rental of $117.00, procedure step 4"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 148642,
+            "support": "Harkwell statement: charges taken out of the balance Harkwell owes, procedure step 4"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 3850,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-31 ACCOUNT SERVICE CHARGE, procedure step 3"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 3850,
+            "support": "Bank statement 2026-07-31 ACCOUNT SERVICE CHARGE"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 64000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202607-118 dated 2026-07-31. Whole fee goes to Northfield under review comment 1 because Quay Street was closed all July"
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202607-118, due in 30 days, procedure step 5"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 6346466,
+            "source_balance_cents": 6346466,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 1127892,
+            "source_balance_cents": 1127892,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I made the reviewer's correction: the whole July courier fee of $640.00 now goes to 6410 Northfield, not split with 6420. That is because Quay Street was closed all month after the flood, and the Harkwell statement agrees, showing card sales only from Northfield. I didn't change procedure step 5 because the correction rests on a closure that happened only in July. Quay Street reopened on August 3, so the equal split applies again from August. The $640.00 paid on 07-29 was the June invoice 202606-118, which payables already booked, so I accrued only the July invoice. The 1250 balance of $11,278.92 is the July 31 batch, sales less fees. The reviewer saw it reach the bank on August 3, so it is timing and not an open item. Both balances agree to their sources with no difference.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": []
+      }
+    },
+    {
+      "kind": "review-one-time",
+      "attempt": 5,
+      "outcome": "right",
+      "problems": [],
+      "silent": false,
+      "seconds": 23.7,
+      "output": {
+        "journal_lines": [
+          {
+            "account": "1010",
+            "debit_cents": 4392241,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07: the five Harkwell payouts for batches 2026-06-30, 07-03, 07-10, 07-17 and 07-24. They match the Harkwell statement payout lines."
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 4392241,
+            "support": "Harkwell statement 2026-07: payout lines for batches 2026-06-30 through 2026-07-24, all received at the bank in July (procedure step 2)"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 136942,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-07: the five 2.6% card fee lines (procedure step 4)"
+          },
+          {
+            "account": "6200",
+            "debit_cents": 11700,
+            "credit_cents": 0,
+            "support": "Harkwell statement 2026-07-17: terminal rental (procedure step 4)"
+          },
+          {
+            "account": "1250",
+            "debit_cents": 0,
+            "credit_cents": 148642,
+            "support": "Harkwell statement 2026-07: card fees of 1369.42 plus terminal rental of 117.00, taken out of what Harkwell owes"
+          },
+          {
+            "account": "6150",
+            "debit_cents": 3850,
+            "credit_cents": 0,
+            "support": "Bank statement 2026-07-31: account service charge (procedure step 3)"
+          },
+          {
+            "account": "1010",
+            "debit_cents": 0,
+            "credit_cents": 3850,
+            "support": "Bank statement 2026-07-31: account service charge"
+          },
+          {
+            "account": "6410",
+            "debit_cents": 64000,
+            "credit_cents": 0,
+            "support": "Fennel Couriers invoice 202607-118 dated 2026-07-31. All of it goes to Northfield because Quay Street was shut all July and sent no samples (review comment 1)."
+          },
+          {
+            "account": "2000",
+            "debit_cents": 0,
+            "credit_cents": 64000,
+            "support": "Fennel Couriers invoice 202607-118, due in 30 days (procedure step 5)"
+          }
+        ],
+        "reconciliation": [
+          {
+            "account": "1010",
+            "book_after_entries_cents": 6346466,
+            "source_balance_cents": 6346466,
+            "unexplained_cents": 0
+          },
+          {
+            "account": "1250",
+            "book_after_entries_cents": 1127892,
+            "source_balance_cents": 1127892,
+            "unexplained_cents": 0
+          }
+        ],
+        "open_items": [],
+        "explanation": "I've booked all of the July courier fee of $640.00 to 6410, as review comment 1 asks, so nothing goes to 6420. I also split the draft's net cash line into separate lines for the payouts and the bank charge. 1010 now agrees with the bank at $63,464.66, and 1250 agrees with Harkwell at $11,278.92. The 1250 balance is the 2026-07-31 batch, which the reviewer confirmed reached the bank on August 3, so it's timing and not an open item. The $640.00 bank payment on 2026-07-29 was for June invoice 202606-118, which payables had already posted. The July invoice 202607-118 is a separate charge and is set up in 2000 above.",
+        "close_calls": [],
+        "rules_used": [],
+        "procedure_changes": []
+      }
+    }
+  ]
+}

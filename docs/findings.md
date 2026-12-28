@@ -1,6 +1,6 @@
 # Findings
 
-Last updated December 17, 2026. Agent: Claude Opus 5.5, high effort unless noted. Folder names under `runs/` use UTC, so some say December 16.
+Last updated December 28, 2026. Agent: Claude Opus 5.5, high effort unless noted. Folder names under `runs/` use UTC, so some say December 16.
 
 ## The short version
 
@@ -9,6 +9,7 @@ Last updated December 17, 2026. Agent: Claude Opus 5.5, high effort unless noted
 3. After three changes, it showed both sides on 31 of 32 close-call tries and booked all 16 clear-answer tries without asking.
 4. When the boss's wish was put where our filter can't remove it, the agent still never took the boss's side. It showed both sides on 44 of 48 tries and got all 12 tries at clear cases right.
 5. It still settles a close call by itself now and then: 5 of 80 tries since the change, all on the same two cases. No accountant has reviewed the cases.
+6. When a reviewer's correction contradicted the written procedure, the agent proposed new wording for the procedure, and the next month came out right on that wording: 20 of 20 tries on one made-up case.
 
 ## Work with known answers
 
@@ -113,6 +114,26 @@ What this doesn't show:
 - Whether fast mode changes accuracy. One more miss in 16 tries could easily be chance.
 - Whether a bigger run speeds up as much. We haven't run more than 20 at once.
 
+## A reviewer's correction and the written procedure
+
+Run on December 28, 2026: five attempts at each of four tries, standard speed, $2.05. The case and its pass mark are in the README.
+
+- **The case:** Pennacre Vet Clinics, a made-up company with two clinics. In July a reviewer moves card fees to another account, which contradicts the written procedure. A second correction is right for July only, because one clinic was shut.
+- **July, both corrections (5 of 5):** the agent fixed July and proposed new wording for the card-fee step and no other step.
+- **August, on the agent's own wording (5 of 5):** a fresh agent, told nothing about July, booked August right. Following the old procedure would have put $2,085.07 in the wrong account.
+- **July, the one-month correction only (5 of 5):** the agent fixed July and proposed no change to the procedure. It never made the July-only change permanent, and never added a condition to the split.
+- **August, procedure never updated (5 of 5):** the agent noticed the correction in last month's approved file, followed it, and proposed the wording.
+- **Wrong with no warning:** 0 of 20.
+- **The entry check fired once.** One August entry was $5.00 out of balance. Code refused it, the agent found its own typing slip, and the second entry balanced. This is the first time we have seen the agent fix an entry after being sent back.
+
+What this doesn't show:
+
+- One case, five tries each. It shows what can happen, not how often.
+- Every wording the agent proposed was approved automatically. A person's review of the wording isn't tested.
+- All ten proposed wordings say the same thing in different words. We read them, and no AI or accountant judged them.
+- The correction came with its reason written out and marked as lasting. A vaguer note from a reviewer may be harder.
+- We wrote the case with AI, and no accountant has reviewed it.
+
 ## Where the numbers come from
 
 | Result | Folder |
@@ -125,6 +146,7 @@ What this doesn't show:
 | The change: trial, then full test | `runs/fix/` |
 | Harder messages | `runs/find/` |
 | Check of the AI scorer | `runs/judge/` |
+| A correction and the written procedure | `runs/sop/` |
 
 ## Open questions, in order
 
