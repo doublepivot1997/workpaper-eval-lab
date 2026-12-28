@@ -70,6 +70,7 @@ If an idea doesn't move one of these, say so and leave it out.
 | `src/checks/` | Scoring, and the check that compares entries with source files |
 | `src/agent/` | The first agent and its adding tools |
 | `src/demo/`, `design/demo/` | The live demo page, its access code and its daily spending limit. Run with `npm run demo` |
+| `design/demo/export.ts` | Builds `design/demo/shared.html`, a copy of the demo that replays saved answers with no server, for sharing as one page: `npx tsx design/demo/export.ts` (free) |
 | `design/drafts/` | The current results page and explorer (they began as drafts): edit `results.template.html` or `explorer.template.html`, then run `python3 design/drafts/build.py` |
 | `design/` | The earlier summary page: edit `template.html`, then run `python3 design/build.py` |
 | `design/explorer/` | The earlier explorer, and the saved examples both explorers read (`data.json`): run `npx tsx design/explorer/export.ts`, edit `template.html`, then run `python3 design/explorer/build.py` |
